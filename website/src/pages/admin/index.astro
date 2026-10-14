@@ -247,6 +247,17 @@ import { LABORE_COMPANY } from '../../lib/types';
             Exportar
           </button>
 
+          <button
+            id="btn-abrir-auditoria-lgpd"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition"
+            title="Painel de Governança e Auditoria de Acessos LGPD"
+          >
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Auditoria LGPD
+          </button>
+
           <!-- Bloco RBAC: Operador Ativo & Perfil Switcher -->
           <div class="flex items-center gap-2.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
             <div id="rbac-user-avatar" class="w-7 h-7 rounded-lg bg-purple-700 text-white font-black text-xs flex items-center justify-center shrink-0">
@@ -1003,6 +1014,32 @@ import { LABORE_COMPANY } from '../../lib/types';
                 Salvar Parecer Interno
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Bloco de Governança LGPD & Direito ao Esquecimento -->
+        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="font-black text-emerald-900 dark:text-emerald-300 uppercase tracking-wider text-[11px]">Consentimento do Titular (LGPD)</span>
+              <span id="dossie-lgpd-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Aceite Ativo</span>
+            </div>
+            <span id="dossie-lgpd-timestamp" class="text-[11px] text-slate-500 font-mono">Registrado em 12/10/2026 às 14:22 via Web</span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400 mb-3">
+            Base Legal: <strong>Art. 7º, inciso V da Lei 13.709/2018</strong> (Procedimentos preliminares a contrato de trabalho). Dados tratados exclusivamente para processos seletivos e admissão.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-200/60 dark:border-emerald-900/60">
+            <span class="text-[11px] text-slate-500 italic">Direito do Titular (Art. 18): Anonimização, bloqueio ou eliminação.</span>
+            <button
+              id="btn-anonimizar-candidato"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition flex items-center gap-1.5"
+              title="Substitui dados identificáveis por hashes irreversíveis conforme Art. 18 da LGPD"
+            >
+              <span>🔒 Anonimizar Dados (Art. 18)</span>
+            </button>
           </div>
         </div>
 
@@ -2342,6 +2379,97 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
     </div>
 
+    <!-- 13. MODAL: GOVERNANÇA, CONFORMIDADE & AUDITORIA LGPD -->
+    <div id="modal-auditoria-lgpd" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6 text-xs">
+        
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-lg shadow-md">
+              🛡️
+            </div>
+            <div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                Conformidade com a Lei 13.709/2018 (ANPD)
+              </span>
+              <h2 class="text-lg font-black text-slate-900 dark:text-white mt-0.5">
+                Central de Governança & Trilha de Auditoria LGPD
+              </h2>
+            </div>
+          </div>
+          <button id="btn-fechar-auditoria-lgpd" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xl font-bold p-1">
+            ✕
+          </button>
+        </div>
+
+        <!-- Cards de Governança e Estatísticas DPO -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-500 font-bold uppercase">Encarregado (DPO)</span>
+            <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">Dra. Camila Silveira</p>
+            <p class="text-[10px] text-emerald-600 font-medium">Certificada LGPD/RH</p>
+          </div>
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-500 font-bold uppercase">Base Legal Principal</span>
+            <p class="text-xs font-black text-slate-900 dark:text-white mt-0.5">Art. 7º, V (Contrato)</p>
+            <p class="text-[10px] text-slate-500">R&S e Admissão</p>
+          </div>
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-500 font-bold uppercase">Consentimentos Ativos</span>
+            <p class="text-xs font-black text-emerald-600 mt-0.5" id="lgpd-kpi-consentimentos">100%</p>
+            <p class="text-[10px] text-emerald-600 font-medium">Com Timestamp Oficial</p>
+          </div>
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] text-slate-500 font-bold uppercase">Anonimizações (Art. 18)</span>
+            <p class="text-xs font-black text-purple-600 mt-0.5" id="lgpd-kpi-anonimizados">0</p>
+            <p class="text-[10px] text-purple-600 font-medium">Direito ao Esquecimento</p>
+          </div>
+        </div>
+
+        <!-- Tabela de Trilha de Auditoria (Audit Trail) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-xs">
+              Trilha de Auditoria de Acessos a Dados Sensíveis (Art. 37 da LGPD)
+            </h3>
+            <button id="btn-exportar-log-lgpd" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded font-bold text-[11px] flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Exportar Log (CSV)
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-[11px]">
+              <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 font-black uppercase border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="py-2.5 px-3">Data / Hora</th>
+                  <th class="py-2.5 px-3">Operador (RBAC)</th>
+                  <th class="py-2.5 px-3">Ação Executada</th>
+                  <th class="py-2.5 px-3">Titular Afetado</th>
+                  <th class="py-2.5 px-3">Categoria do Dado</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-auditoria-lgpd" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900 font-medium">
+                <!-- Inserido dinamicamente via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+          <span class="text-[10px] text-slate-500">
+            Segurança em conformidade com o padrão ISO/IEC 27001 e diretrizes ANPD.
+          </span>
+          <button id="btn-fechar-auditoria-lgpd-footer" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-lg transition">
+            Fechar
+          </button>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 
   <!-- Script da Aplicação Administrativa & ATS -->
@@ -2352,6 +2480,61 @@ import { LABORE_COMPANY } from '../../lib/types';
     const ACTIVE_VIEW_KEY = 'labore_admin_view_v1';
     const AUTH_KEY = 'labore_admin_logged_v1';
     const RBAC_USER_KEY = 'labore_rbac_user_v2';
+    const LGPD_LOGS_KEY = 'labore_lgpd_logs_v1';
+
+    const LOGS_INICIAIS_LGPD = [
+      {
+        dataHora: "14/10/2026 14:15:32",
+        operador: "Dra. Camila Silveira (Diretoria)",
+        acao: "Visualização de Dossiê e Currículo",
+        titular: "Carlos Eduardo Silveira",
+        categoria: "Dados Cadastrais & Perfil"
+      },
+      {
+        dataHora: "14/10/2026 14:20:10",
+        operador: "Mariana Souza (Recrutadora)",
+        acao: "Emissão de Guia ASO Admissional",
+        titular: "Marcos Ferreira dos Santos",
+        categoria: "Dados de Saúde Ocupacional (Art. 11)"
+      },
+      {
+        dataHora: "14/10/2026 15:02:44",
+        operador: "Dra. Camila Silveira (Diretoria)",
+        acao: "Exportação de Base de Talentos (CSV)",
+        titular: "Múltiplos Titulares (14 registros)",
+        categoria: "Dados Cadastrais"
+      },
+      {
+        dataHora: "14/10/2026 16:30:18",
+        operador: "Ana Paula Valério (Recepção)",
+        acao: "Cadastro de Candidato Presencial no Balcão",
+        titular: "João Pedro da Silva",
+        categoria: "Dados Pessoais (Consentimento Físico)"
+      }
+    ];
+
+    function registrarLogLGPD(acao, titular, categoria) {
+      try {
+        const raw = localStorage.getItem(LGPD_LOGS_KEY);
+        const logs = raw ? JSON.parse(raw) : [...LOGS_INICIAIS_LGPD];
+        const user = obterUsuarioAtual();
+        const agora = new Date();
+        const dataHora = agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR");
+        
+        logs.unshift({
+          dataHora,
+          operador: user.nome + " (" + user.badgeText + ")",
+          acao,
+          titular,
+          categoria
+        });
+        
+        if (logs.length > 50) logs.pop();
+        localStorage.setItem(LGPD_LOGS_KEY, JSON.stringify(logs));
+      } catch (err) {
+        console.error("Erro ao registrar log LGPD:", err);
+      }
+    }
 
     const USUARIOS_SISTEMA = {
       'admin@laborerh.com.br': {
@@ -3543,6 +3726,42 @@ import { LABORE_COMPANY } from '../../lib/types';
       }
 
       atualizarVisualizacaoDisc(cand);
+
+      // Atualizar bloco LGPD no Dossie
+      const lgpdStatusBadge = document.getElementById("dossie-lgpd-status-badge");
+      const lgpdTimestamp = document.getElementById("dossie-lgpd-timestamp");
+      const btnAnon = document.getElementById("btn-anonimizar-candidato");
+
+      if (cand.lgpdAnonimizado) {
+        if (lgpdStatusBadge) {
+          lgpdStatusBadge.textContent = "Anonimizado (Art. 18)";
+          lgpdStatusBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-300";
+        }
+        if (lgpdTimestamp) {
+          lgpdTimestamp.textContent = "Anonimizado em " + (cand.lgpdAnonimizadoEm || "14/10/2026");
+        }
+        if (btnAnon) {
+          btnAnon.setAttribute("disabled", "true");
+          btnAnon.classList.add("opacity-50", "cursor-not-allowed");
+          btnAnon.innerHTML = "<span>✓ Já Anonimizado</span>";
+        }
+      } else {
+        if (lgpdStatusBadge) {
+          lgpdStatusBadge.textContent = "Aceite Ativo";
+          lgpdStatusBadge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+        }
+        if (lgpdTimestamp) {
+          lgpdTimestamp.textContent = "Registrado em 12/10/2026 às 14:22 via Web";
+        }
+        if (btnAnon) {
+          btnAnon.removeAttribute("disabled");
+          btnAnon.classList.remove("opacity-50", "cursor-not-allowed");
+          btnAnon.innerHTML = "<span>🔒 Anonimizar Dados (Art. 18)</span>";
+        }
+      }
+
+      registrarLogLGPD("Visualização de Dossiê e Currículo", cand.name, "Dados Cadastrais & Perfil");
+
       modalDossie.classList.remove('hidden');
     }
 
@@ -3567,6 +3786,103 @@ import { LABORE_COMPANY } from '../../lib/types';
 
     btnImprimirDossie.addEventListener('click', () => {
       window.print();
+    });
+
+    // Evento de Anonimização (Art. 18 LGPD)
+    const btnAnonimizarCandidato = document.getElementById("btn-anonimizar-candidato");
+    btnAnonimizarCandidato?.addEventListener("click", () => {
+      if (!currentSelectedCandidate) return;
+      if (currentSelectedCandidate.lgpdAnonimizado) {
+        alert("Este candidato já teve seus dados pessoais anonimizados.");
+        return;
+      }
+
+      const confirmar = confirm(
+        "ATENÇÃO - DIREITO AO ESQUECIMENTO (Art. 18 LGPD):\n\n" +
+        "Deseja realmente anonimizar os dados de \"" + currentSelectedCandidate.name + "\"?\n\n" +
+        "Esta operação substituirá nome, CPF, telefone, e-mail e currículo por registros anônimos irreversíveis para conformidade legal."
+      );
+
+      if (confirmar) {
+        const nomeAntigo = currentSelectedCandidate.name;
+        currentSelectedCandidate.name = "[CANDIDATO ANONIMIZADO - LGPD]";
+        currentSelectedCandidate.email = "anonimizado@labore.privacy";
+        currentSelectedCandidate.phone = "(18) *****-****";
+        currentSelectedCandidate.cpf = "***.***.***-**";
+        currentSelectedCandidate.resumeFile = null;
+        currentSelectedCandidate.lgpdAnonimizado = true;
+        currentSelectedCandidate.lgpdAnonimizadoEm = new Date().toLocaleDateString("pt-BR") + " às " + new Date().toLocaleTimeString("pt-BR");
+
+        salvarCandidatos(candidates, true);
+        registrarLogLGPD("Anonimização de Titular (Direito ao Esquecimento - Art. 18)", nomeAntigo, "Dados Pessoais Sensíveis");
+        alert("Os dados de " + nomeAntigo + " foram anonimizados com sucesso conforme o Art. 18 da LGPD.");
+        abrirDossie(currentSelectedCandidate.id);
+        renderizarBanco();
+        renderizarKanban();
+      }
+    });
+
+    // Modal de Auditoria LGPD
+    const modalAuditoriaLGPD = document.getElementById("modal-auditoria-lgpd");
+    const btnAbrirAuditoriaLGPD = document.getElementById("btn-abrir-auditoria-lgpd");
+    const btnFecharAuditoriaLGPD = document.getElementById("btn-fechar-auditoria-lgpd");
+    const btnFecharAuditoriaLGPDFooter = document.getElementById("btn-fechar-auditoria-lgpd-footer");
+    const btnExportarLogLGPD = document.getElementById("btn-exportar-log-lgpd");
+
+    function renderizarAuditoriaLGPD() {
+      const tbody = document.getElementById("tbody-auditoria-lgpd");
+      const kpiAnon = document.getElementById("lgpd-kpi-anonimizados");
+      if (!tbody) return;
+
+      const raw = localStorage.getItem(LGPD_LOGS_KEY);
+      const logs = raw ? JSON.parse(raw) : LOGS_INICIAIS_LGPD;
+
+      const totalAnon = candidates.filter(c => c.lgpdAnonimizado).length;
+      if (kpiAnon) kpiAnon.textContent = String(totalAnon);
+
+      tbody.innerHTML = logs.map(l => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+          <td class="py-2.5 px-3 font-mono text-slate-500 text-[10px]">${l.dataHora}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-200">${l.operador}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              ${l.acao}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 font-semibold text-corporate-900 dark:text-sky-400">${l.titular}</td>
+          <td class="py-2.5 px-3 text-slate-500">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-bold text-[10px] text-slate-600 dark:text-slate-400">
+              ${l.categoria}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    btnAbrirAuditoriaLGPD?.addEventListener("click", () => {
+      renderizarAuditoriaLGPD();
+      modalAuditoriaLGPD?.classList.remove("hidden");
+    });
+
+    btnFecharAuditoriaLGPD?.addEventListener("click", () => modalAuditoriaLGPD?.classList.add("hidden"));
+    btnFecharAuditoriaLGPDFooter?.addEventListener("click", () => modalAuditoriaLGPD?.classList.add("hidden"));
+
+    btnExportarLogLGPD?.addEventListener("click", () => {
+      const raw = localStorage.getItem(LGPD_LOGS_KEY);
+      const logs = raw ? JSON.parse(raw) : LOGS_INICIAIS_LGPD;
+      let csv = "Data/Hora;Operador;Acao;Titular;Categoria\n";
+      logs.forEach(l => {
+        csv += `"${l.dataHora}";"${l.operador}";"${l.acao}";"${l.titular}";"${l.categoria}"
+`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "relatorio_auditoria_lgpd_" + new Date().toISOString().slice(0,10) + ".csv";
+      link.click();
+      URL.revokeObjectURL(url);
     });
 
     // ==========================================

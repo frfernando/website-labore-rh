@@ -4,10 +4,10 @@ import { LABORE_COMPANY } from '../../lib/types';
 ---
 
 <Layout
-  title="Painel Administrativo de Gestão de Currículos | Labore RH & Engenharia"
-  description="Painel interno para visualização, triagem, edição, cadastro manual e importação em lote de currículos via Planilha, XML, CSV e PDF."
+  title="Painel Cockpit RH & ATS Kanban | Labore Recursos Humanos & Engenharia"
+  description="Painel interno para gestão de talentos, recrutamento e seleção (ATS Kanban), triagem, dossiê com parecer e importação em lote."
 >
-  <div id="admin-app" class="min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 sm:px-6 lg:px-8">
+  <div id="admin-app" class="min-h-screen bg-slate-100 dark:bg-slate-950 py-6 px-3 sm:px-6 lg:px-8">
 
     <!-- 1. TELA DE LOGIN (Se não autenticado) -->
     <div id="login-screen" class="max-w-md mx-auto my-12 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8">
@@ -17,7 +17,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
         <h1 class="text-2xl font-black text-slate-900 dark:text-white">Acesso Administrativo</h1>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          {LABORE_COMPANY.name} • Gestão de Talentos & SST
+          {LABORE_COMPANY.name} • Gestão de Talentos & ATS SST
         </p>
       </div>
 
@@ -58,7 +58,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           type="submit"
           class="w-full rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0284c7] to-[#075985] hover:from-[#0284c7] hover:to-[#0c4a6e] text-white font-bold py-3 text-sm shadow-md transition"
         >
-          Entrar no Painel RH
+          Entrar no Painel RH & ATS
         </button>
       </form>
     </div>
@@ -73,7 +73,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-xl font-extrabold text-slate-900 dark:text-white leading-none">
-                Gestão de Currículos & Talentos
+                Cockpit Labore • RH & ATS
               </h1>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#468a0a]/20 text-[#366d14] dark:bg-[#468a0a]/30 dark:text-[#84cc16] border border-[#468a0a]/40">
                 Online
@@ -85,11 +85,11 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
         </div>
 
-        <!-- Ações do Cabeçalho -->
+        <!-- Ações Globais do Cabeçalho -->
         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
           <button
             id="btn-abrir-manual"
-            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0284c7] text-white text-xs font-bold shadow-sm transition"
+            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -127,165 +127,427 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
       </div>
 
-      <!-- Métricas / KPIs Rápidos -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Total no Banco</span>
-          <span id="metric-total" class="text-2xl font-black text-[#0284c7] mt-1 block">0</span>
-          <span class="text-[11px] text-[#0284c7] font-medium">Currículos ativos</span>
+      <!-- Alternador de Modos (Mode Switcher): Banco de Talentos vs. Pipeline Kanban ATS -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center gap-2">
+          <button
+            id="tab-banco"
+            type="button"
+            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Banco de Talentos Geral
+            <span id="tab-badge-banco" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-white/20 text-white">0</span>
+          </button>
+
+          <button
+            id="tab-kanban"
+            type="button"
+            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <svg class="w-4 h-4 text-[#d86606]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+            </svg>
+            Pipeline Kanban ATS (Por Vagas)
+            <span id="tab-badge-kanban" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-orange-100 text-[#d86606] dark:bg-orange-950/80 dark:text-[#fed7aa]">0 vagas</span>
+          </button>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Novos / Triagem</span>
-          <span id="metric-novos" class="text-2xl font-black text-[#d86606] mt-1 block">0</span>
-          <span class="text-[11px] text-slate-400">Aguardando análise</span>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Entrevistados</span>
-          <span id="metric-entrevistados" class="text-2xl font-black text-[#0284c7] mt-1 block">0</span>
-          <span class="text-[11px] text-slate-400">Em processo seletivo</span>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Aprovados</span>
-          <span id="metric-aprovados" class="text-2xl font-black text-[#468a0a] mt-1 block">0</span>
-          <span class="text-[11px] text-slate-400">Prontos / Encaminhados</span>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm col-span-2 lg:col-span-1">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Banco de Talentos</span>
-          <span id="metric-banco" class="text-2xl font-black text-[#075985] mt-1 block">0</span>
-          <span class="text-[11px] text-slate-400">Disponíveis p/ futuras vagas</span>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 pr-2 hidden lg:block">
+          ⚡ <strong>Labore ATS Pro</strong> • Gestão Visual de Processos Seletivos
         </div>
       </div>
 
-      <!-- Barra de Filtros e Busca Interativa -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <!-- Campo de Busca em Tempo Real -->
-          <div class="lg:col-span-1">
-            <label for="filtro-busca" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Buscar Candidato
-            </label>
-            <div class="relative">
-              <input
-                type="text"
-                id="filtro-busca"
-                placeholder="Nome, cargo, cidade, habilidade..."
-                class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+      <!-- ========================================== -->
+      <!-- ABA 1: BANCO DE TALENTOS GERAL (TABELA)   -->
+      <!-- ========================================== -->
+      <div id="view-banco-talentos" class="space-y-6">
+
+        <!-- Métricas / KPIs Rápidos -->
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Total no Banco</span>
+            <span id="metric-total" class="text-2xl font-black text-[#0284c7] mt-1 block">0</span>
+            <span class="text-[11px] text-[#0284c7] font-medium">Currículos ativos</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Novos / Triagem</span>
+            <span id="metric-novos" class="text-2xl font-black text-[#d86606] mt-1 block">0</span>
+            <span class="text-[11px] text-slate-400">Aguardando análise</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Entrevistados</span>
+            <span id="metric-entrevistados" class="text-2xl font-black text-[#0284c7] mt-1 block">0</span>
+            <span class="text-[11px] text-slate-400">Em processo seletivo</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Aprovados</span>
+            <span id="metric-aprovados" class="text-2xl font-black text-[#468a0a] mt-1 block">0</span>
+            <span class="text-[11px] text-slate-400">Prontos / Encaminhados</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm col-span-2 lg:col-span-1">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Banco de Talentos</span>
+            <span id="metric-banco" class="text-2xl font-black text-[#075985] mt-1 block">0</span>
+            <span class="text-[11px] text-slate-400">Disponíveis p/ futuras vagas</span>
+          </div>
+        </div>
+
+        <!-- Barra de Filtros e Busca Interativa -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Campo de Busca em Tempo Real -->
+            <div class="lg:col-span-1">
+              <label for="filtro-busca" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Buscar Candidato
+              </label>
+              <div class="relative">
+                <input
+                  type="text"
+                  id="filtro-busca"
+                  placeholder="Nome, cargo, cidade, habilidade..."
+                  class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
             </div>
-          </div>
 
-          <!-- Filtro por Área -->
-          <div>
-            <label for="filtro-area" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Área Profissional
-            </label>
-            <select
-              id="filtro-area"
-              class="w-full py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            >
-              <option value="all">Todas as Áreas</option>
-              <option value="Recursos Humanos">Recursos Humanos</option>
-              <option value="Segurança do Trabalho (SST)">Segurança do Trabalho (SST)</option>
-              <option value="Engenharia Civil / Produção">Engenharia Civil / Produção</option>
-              <option value="Administrativo / Financeiro">Administrativo / Financeiro</option>
-              <option value="Comercial / Vendas">Comercial / Vendas</option>
-              <option value="Operacional / Logística">Operacional / Logística</option>
-              <option value="Tecnologia / TI">Tecnologia / TI</option>
-              <option value="Saúde / Enfermagem">Saúde / Enfermagem</option>
-              <option value="Outros">Outras Áreas</option>
-            </select>
-          </div>
-
-          <!-- Filtro por Status -->
-          <div>
-            <label for="filtro-status" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-              Status da Seleção
-            </label>
-            <select
-              id="filtro-status"
-              class="w-full py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            >
-              <option value="all">Todos os Status</option>
-              <option value="novo">Novo (Recebido)</option>
-              <option value="em_analise">Em Análise / Triagem</option>
-              <option value="entrevistado">Entrevistado</option>
-              <option value="aprovado">Aprovado</option>
-              <option value="banco_talentos">Banco de Talentos</option>
-              <option value="arquivado">Arquivado</option>
-            </select>
-          </div>
-
-          <!-- Filtro por Escolaridade / Reset -->
-          <div class="flex items-end gap-2">
-            <div class="flex-grow">
-              <label for="filtro-escolaridade" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Escolaridade
+            <!-- Filtro por Área -->
+            <div>
+              <label for="filtro-area" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Área Profissional
               </label>
               <select
-                id="filtro-escolaridade"
+                id="filtro-area"
                 class="w-full py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
-                <option value="all">Qualquer Nível</option>
-                <option value="Médio">Ensino Médio</option>
-                <option value="Técnico">Ensino Técnico</option>
-                <option value="Superior">Ensino Superior</option>
-                <option value="Pós">Pós-Graduação</option>
+                <option value="all">Todas as Áreas</option>
+                <option value="Recursos Humanos">Recursos Humanos</option>
+                <option value="Segurança do Trabalho (SST)">Segurança do Trabalho (SST)</option>
+                <option value="Engenharia Civil / Produção">Engenharia Civil / Produção</option>
+                <option value="Administrativo / Financeiro">Administrativo / Financeiro</option>
+                <option value="Comercial / Vendas">Comercial / Vendas</option>
+                <option value="Operacional / Logística">Operacional / Logística</option>
+                <option value="Tecnologia / TI">Tecnologia / TI</option>
+                <option value="Saúde / Enfermagem">Saúde / Enfermagem</option>
+                <option value="Outros">Outras Áreas</option>
               </select>
             </div>
-            <button
-              id="btn-limpar-filtros"
-              class="py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-              title="Limpar todos os filtros"
-            >
-              Limpar
+
+            <!-- Filtro por Status -->
+            <div>
+              <label for="filtro-status" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Status da Seleção
+              </label>
+              <select
+                id="filtro-status"
+                class="w-full py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              >
+                <option value="all">Todos os Status</option>
+                <option value="novo">Novo (Recebido)</option>
+                <option value="em_analise">Em Análise / Triagem</option>
+                <option value="entrevistado">Entrevistado</option>
+                <option value="aprovado">Aprovado</option>
+                <option value="banco_talentos">Banco de Talentos</option>
+                <option value="arquivado">Arquivado</option>
+              </select>
+            </div>
+
+            <!-- Filtro por Escolaridade / Reset -->
+            <div class="flex items-end gap-2">
+              <div class="flex-grow">
+                <label for="filtro-escolaridade" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Escolaridade
+                </label>
+                <select
+                  id="filtro-escolaridade"
+                  class="w-full py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                >
+                  <option value="all">Qualquer Nível</option>
+                  <option value="Médio">Ensino Médio</option>
+                  <option value="Técnico">Ensino Técnico</option>
+                  <option value="Superior">Ensino Superior</option>
+                  <option value="Pós">Pós-Graduação</option>
+                </select>
+              </div>
+              <button
+                id="btn-limpar-filtros"
+                class="py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                title="Limpar todos os filtros"
+              >
+                Limpar
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span>Mostrando <strong id="count-exibidos" class="text-slate-900 dark:text-white">0</strong> de <strong id="count-total" class="text-slate-900 dark:text-white">0</strong> currículos</span>
+            <button id="btn-reset-demo" class="text-[11px] text-[#0284c7] hover:underline">
+              Restaurar Base de Demonstração
             </button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span>Mostrando <strong id="count-exibidos" class="text-slate-900 dark:text-white">0</strong> de <strong id="count-total" class="text-slate-900 dark:text-white">0</strong> currículos</span>
-          <button id="btn-reset-demo" class="text-[11px] text-[#0284c7] hover:underline">
-            Restaurar Base de Demonstração
-          </button>
+        <!-- Tabela de Currículos -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4">Candidato</th>
+                  <th class="py-3 px-4">Cargo Pretendido & Área</th>
+                  <th class="py-3 px-4">Cidade</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Data</th>
+                  <th class="py-3 px-4 text-right">Ações Rápidas</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-corpo" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Renderizado via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Estado Vazio -->
+          <div id="tabela-vazia" class="hidden py-16 text-center text-slate-500">
+            <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="font-semibold text-slate-700 dark:text-slate-300">Nenhum currículo encontrado para os filtros selecionados.</p>
+            <p class="text-xs text-slate-400 mt-1">Tente remover os filtros ou cadastre um novo candidato.</p>
+          </div>
         </div>
       </div>
 
-      <!-- Tabela de Currículos -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 font-bold uppercase tracking-wider">
-              <tr>
-                <th class="py-3 px-4">Candidato</th>
-                <th class="py-3 px-4">Cargo Pretendido & Área</th>
-                <th class="py-3 px-4">Cidade</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4">Data</th>
-                <th class="py-3 px-4 text-right">Ações Rápidas</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-corpo" class="divide-y divide-slate-100 dark:divide-slate-800">
-              <!-- Renderizado via JavaScript -->
-            </tbody>
-          </table>
+      <!-- ========================================== -->
+      <!-- ABA 2: PIPELINE KANBAN ATS (POR VAGAS)     -->
+      <!-- ========================================== -->
+      <div id="view-kanban-ats" class="hidden space-y-6">
+
+        <!-- Barra de Seleção e Gestão de Vagas -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex-1 w-full md:w-auto flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="w-full sm:w-auto">
+              <label for="kanban-vaga-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Selecione a Vaga Aberta (Funil Ativo)
+              </label>
+              <div class="flex items-center gap-2">
+                <select
+                  id="kanban-vaga-select"
+                  class="w-full sm:min-w-[320px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                >
+                  <!-- Populado via JS com as vagas disponíveis -->
+                </select>
+                <span id="kanban-vaga-status-badge" class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  Aberta
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões de Ação do ATS -->
+          <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+            <button
+              id="btn-abrir-vincular-candidato"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
+              title="Puxar candidatos do banco geral para esta vaga"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              ➕ Vincular Candidato do Banco
+            </button>
+
+            <button
+              id="btn-abrir-nova-vaga"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#d86606] hover:bg-[#c25704] text-white text-xs font-bold shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              Nova Vaga
+            </button>
+          </div>
         </div>
 
-        <!-- Estado Vazio -->
-        <div id="tabela-vazia" class="hidden py-16 text-center text-slate-500">
-          <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <p class="font-semibold text-slate-700 dark:text-slate-300">Nenhum currículo encontrado para os filtros selecionados.</p>
-          <p class="text-xs text-slate-400 mt-1">Tente remover os filtros ou cadastre um novo candidato.</p>
+        <!-- Card de Detalhes da Vaga Selecionada -->
+        <div id="kanban-vaga-card" class="bg-gradient-to-r from-slate-900 via-[#091e3a] to-[#075985] text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-700/50">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="vaga-card-area" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/30 text-sky-200 border border-sky-400/30">
+                  Segurança do Trabalho (SST)
+                </span>
+                <span id="vaga-card-type" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">
+                  CLT Efetivo
+                </span>
+              </div>
+              <h2 id="vaga-card-title" class="text-xl sm:text-2xl font-black text-white">
+                Técnico em Segurança do Trabalho
+              </h2>
+              <p id="vaga-card-company" class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">
+                Empresa Contratante: <strong class="text-white">Construtora Constrix</strong> • Presidente Prudente - SP
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:items-end text-left sm:text-right">
+              <span class="text-[11px] text-slate-300 font-semibold uppercase tracking-wider">Salário Oferecido</span>
+              <span id="vaga-card-salary" class="text-xl font-black text-amber-300">R$ 3.850,00</span>
+              <span id="vaga-card-deadline" class="text-[11px] text-slate-300 mt-0.5">Prazo: até 30/10/2026</span>
+            </div>
+          </div>
+
+          <!-- Requisitos & NRs da Vaga -->
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-300 font-semibold text-[11px]">NRs Obrigatórias:</span>
+              <div id="vaga-card-nrs" class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">NR-35 (Altura)</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">NR-18 (Construção)</span>
+              </div>
+            </div>
+
+            <p id="vaga-card-desc" class="text-[11px] text-slate-300 italic max-w-xl line-clamp-1">
+              Acompanhamento de obras verticais, liberação de PT e controle de EPIs.
+            </p>
+          </div>
         </div>
+
+        <!-- QUADRO KANBAN: 5 COLUNAS OFICIAIS LABORE ATS -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 items-start">
+
+          <!-- COLUNA 1: TRIAGEM / INSCRITOS -->
+          <div class="kanban-column bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col min-h-[580px]">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 rounded-t-2xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <h3 class="font-extrabold text-xs text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+                  1. Triagem
+                </h3>
+              </div>
+              <span id="kanban-count-triagem" class="px-2 py-0.5 rounded-full text-xs font-black bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                0
+              </span>
+            </div>
+            <div
+              id="kanban-col-triagem"
+              data-stage="triagem"
+              class="kanban-dropzone flex-1 p-2.5 space-y-2.5 transition-colors overflow-y-auto max-h-[700px]"
+            >
+              <!-- Cards injetados via JS -->
+            </div>
+          </div>
+
+          <!-- COLUNA 2: ENTREVISTA LABORE -->
+          <div class="kanban-column bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col min-h-[580px]">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-sky-50 dark:bg-sky-950/40 rounded-t-2xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0284c7]"></span>
+                <h3 class="font-extrabold text-xs text-[#0284c7] dark:text-sky-300 uppercase tracking-wider">
+                  2. Entrevista
+                </h3>
+              </div>
+              <span id="kanban-count-entrevista" class="px-2 py-0.5 rounded-full text-xs font-black bg-sky-100 text-[#0284c7] dark:bg-sky-900 dark:text-sky-200">
+                0
+              </span>
+            </div>
+            <div
+              id="kanban-col-entrevista"
+              data-stage="entrevista"
+              class="kanban-dropzone flex-1 p-2.5 space-y-2.5 transition-colors overflow-y-auto max-h-[700px]"
+            >
+              <!-- Cards injetados via JS -->
+            </div>
+          </div>
+
+          <!-- COLUNA 3: APRESENTADOS AO CLIENTE -->
+          <div class="kanban-column bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col min-h-[580px]">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-orange-50 dark:bg-orange-950/40 rounded-t-2xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#d86606]"></span>
+                <h3 class="font-extrabold text-xs text-[#d86606] dark:text-orange-300 uppercase tracking-wider">
+                  3. No Cliente
+                </h3>
+              </div>
+              <span id="kanban-count-cliente" class="px-2 py-0.5 rounded-full text-xs font-black bg-orange-100 text-[#d86606] dark:bg-orange-900 dark:text-orange-200">
+                0
+              </span>
+            </div>
+            <div
+              id="kanban-col-cliente"
+              data-stage="cliente"
+              class="kanban-dropzone flex-1 p-2.5 space-y-2.5 transition-colors overflow-y-auto max-h-[700px]"
+            >
+              <!-- Cards injetados via JS -->
+            </div>
+          </div>
+
+          <!-- COLUNA 4: EXAME MÉDICO / ASO / SST -->
+          <div class="kanban-column bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col min-h-[580px]">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-purple-50 dark:bg-purple-950/40 rounded-t-2xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                <h3 class="font-extrabold text-xs text-purple-700 dark:text-purple-300 uppercase tracking-wider">
+                  4. Exame ASO
+                </h3>
+              </div>
+              <span id="kanban-count-aso" class="px-2 py-0.5 rounded-full text-xs font-black bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-200">
+                0
+              </span>
+            </div>
+            <div
+              id="kanban-col-aso"
+              data-stage="aso"
+              class="kanban-dropzone flex-1 p-2.5 space-y-2.5 transition-colors overflow-y-auto max-h-[700px]"
+            >
+              <!-- Cards injetados via JS -->
+            </div>
+          </div>
+
+          <!-- COLUNA 5: CONTRATADO / FECHADO -->
+          <div class="kanban-column bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col min-h-[580px]">
+            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-emerald-50 dark:bg-emerald-950/40 rounded-t-2xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#468a0a]"></span>
+                <h3 class="font-extrabold text-xs text-[#366d14] dark:text-emerald-300 uppercase tracking-wider">
+                  5. Contratado
+                </h3>
+              </div>
+              <span id="kanban-count-contratado" class="px-2 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-[#366d14] dark:bg-emerald-900 dark:text-emerald-200">
+                0
+              </span>
+            </div>
+            <div
+              id="kanban-col-contratado"
+              data-stage="contratado"
+              class="kanban-dropzone flex-1 p-2.5 space-y-2.5 transition-colors overflow-y-auto max-h-[700px]"
+            >
+              <!-- Cards injetados via JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Legenda e Instruções do ATS -->
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+          <div class="flex items-center gap-3">
+            <span>💡 <strong>Dica ATS:</strong> Arraste os cards entre as colunas ou use as setas (⬅️ ➡️) para mover o candidato no funil seletivo.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#468a0a]"></span>
+            <span>Ao mover para <strong>5. Contratado</strong>, o status do candidato é aprovado automaticamente.</span>
+          </div>
+        </div>
+
       </div>
+
     </div>
 
     <!-- 3. MODAL: DOSSIÊ COMPLETO DO CANDIDATO -->
@@ -308,61 +570,76 @@ import { LABORE_COMPANY } from '../../lib/types';
         <!-- Grade de Contato & Detalhes -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs">
           <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">Telefone / WhatsApp</span>
-            <span id="dossie-telefone" class="font-bold text-slate-900 dark:text-white block mt-0.5">-</span>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">WhatsApp / Fone</span>
+            <span id="dossie-telefone" class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">Não informado</span>
           </div>
           <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">E-mail</span>
-            <span id="dossie-email" class="font-bold text-slate-900 dark:text-white block mt-0.5">-</span>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">E-mail</span>
+            <span id="dossie-email" class="font-medium text-slate-800 dark:text-slate-200 mt-0.5 block truncate">Não informado</span>
           </div>
           <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">CPF</span>
-            <span id="dossie-cpf" class="font-bold text-slate-900 dark:text-white block mt-0.5">-</span>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">CPF</span>
+            <span id="dossie-cpf" class="font-mono text-slate-700 dark:text-slate-300 mt-0.5 block">Não informado</span>
+          </div>
+
+          <div>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">Localidade</span>
+            <span id="dossie-local" class="font-medium text-slate-800 dark:text-slate-200 mt-0.5 block">Presidente Prudente</span>
           </div>
           <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">Cidade / Bairro</span>
-            <span id="dossie-local" class="font-bold text-slate-900 dark:text-white block mt-0.5">-</span>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">Escolaridade</span>
+            <span id="dossie-escolaridade" class="font-medium text-slate-800 dark:text-slate-200 mt-0.5 block">Ensino Médio</span>
           </div>
           <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">Escolaridade</span>
-            <span id="dossie-escolaridade" class="font-bold text-slate-900 dark:text-white block mt-0.5">-</span>
-          </div>
-          <div>
-            <span class="text-slate-500 uppercase tracking-wider block font-semibold">Pretensão Salarial</span>
-            <span id="dossie-salario" class="font-bold text-emerald-600 dark:text-emerald-400 block mt-0.5">-</span>
+            <span class="text-slate-400 uppercase tracking-wider font-semibold block text-[10px]">Pretensão Salarial</span>
+            <span id="dossie-salario" class="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block">A combinar</span>
           </div>
         </div>
 
-        <!-- Resumo & Histórico -->
+        <!-- Resumo & Experiências -->
         <div class="space-y-4 text-xs">
           <div>
-            <h4 class="font-bold uppercase tracking-wider text-slate-500 mb-1">Resumo Profissional</h4>
-            <p id="dossie-resumo" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 leading-relaxed">-</p>
+            <h3 class="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <span>📄</span> Resumo das Qualificações
+            </h3>
+            <div id="dossie-resumo" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+              Nenhum resumo preenchido.
+            </div>
           </div>
 
           <div>
-            <h4 class="font-bold uppercase tracking-wider text-slate-500 mb-1">Experiências Anteriores</h4>
-            <p id="dossie-experiencia" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 leading-relaxed">-</p>
+            <h3 class="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <span>💼</span> Histórico Profissional
+            </h3>
+            <div id="dossie-experiencia" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+              Sem informações de experiências anteriores.
+            </div>
           </div>
 
           <div>
-            <h4 class="font-bold uppercase tracking-wider text-slate-500 mb-1">Cursos & Certificações (NRs, CNH)</h4>
-            <p id="dossie-cursos" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 leading-relaxed">-</p>
+            <h3 class="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <span>🎓</span> Cursos, Certificações & NRs
+            </h3>
+            <div id="dossie-cursos" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+              Nenhum curso complementar informado.
+            </div>
           </div>
 
-          <!-- Parecer Interno da Labore -->
-          <div>
-            <h4 class="font-bold uppercase tracking-wider text-slate-500 mb-1">Anotações Internas do Recrutador / Parecer</h4>
+          <!-- Parecer Interno da Seleção Labore -->
+          <div class="pt-2">
+            <h3 class="font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-1.5 flex items-center gap-1.5">
+              <span>📝</span> Parecer Interno do Recrutador (Anotações Confidenciais)
+            </h3>
             <textarea
               id="dossie-notas-input"
               rows="3"
-              class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs text-slate-900 focus:ring-2 focus:ring-[#0284c7] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               placeholder="Digite observações sobre entrevista, perfil psicológico, laudo ou disponibilidade..."
             ></textarea>
             <div class="flex justify-end mt-2">
               <button
                 id="btn-salvar-notas"
-                class="px-4 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0284c7] transition"
+                class="px-4 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0369a1] transition"
               >
                 Salvar Parecer Interno
               </button>
@@ -419,130 +696,114 @@ import { LABORE_COMPANY } from '../../lib/types';
               </svg>
               Central de Importação em Lote
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Importe currículos a partir de Planilhas Excel (.xlsx, .xls), Arquivos XML, Arquivos CSV e Currículos em PDF.
-            </p>
+            <p class="text-xs text-slate-500 mt-1">Importe centenas de currículos de uma só vez via Excel (.xlsx, .xls), XML, CSV ou texto de PDFs.</p>
           </div>
           <button id="btn-fechar-importador" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
             ✕
           </button>
         </div>
 
-        <!-- Seletor de Tipo de Arquivo / Instruções -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-          <div class="p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300">
-            📊 Planilha Excel (.xlsx, .xls)
-          </div>
-          <div class="p-3 rounded-xl border border-blue-300 bg-blue-50 text-blue-900 font-semibold dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-300">
-            📑 Arquivo CSV (.csv)
-          </div>
-          <div class="p-3 rounded-xl border border-purple-300 bg-purple-50 text-purple-900 font-semibold dark:bg-purple-950/40 dark:border-purple-800 dark:text-purple-300">
-            🏷️ Arquivo XML (.xml)
-          </div>
-          <div class="p-3 rounded-xl border border-orange-300 bg-orange-50 text-orange-900 font-semibold dark:bg-orange-950/40 dark:border-orange-800 dark:text-orange-300">
-            📄 Currículo em PDF (.pdf)
-          </div>
+        <!-- Área de Upload -->
+        <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center hover:border-[#0284c7] transition bg-slate-50/50 dark:bg-slate-800/30">
+          <input type="file" id="input-arquivo-importacao" accept=".csv, .xml, .txt, .json" class="hidden" />
+          <label for="input-arquivo-importacao" class="cursor-pointer block">
+            <svg class="w-12 h-12 text-[#0284c7] mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <span class="text-sm font-bold text-slate-800 dark:text-slate-200 block">
+              Clique para selecionar o arquivo da planilha ou dados
+            </span>
+            <span class="text-xs text-slate-400 mt-1 block">
+              Formatos aceitos: CSV delimitado por vírgula ou ponto-e-vírgula, e XML estruturado.
+            </span>
+          </label>
         </div>
 
-        <!-- Dropzone de Arquivos -->
-        <div class="rounded-2xl border-2 border-dashed border-[#d86606]/80 bg-orange-50/20 dark:bg-slate-800/40 p-8 text-center">
-          <svg class="mx-auto h-12 w-12 text-[#d86606] mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-          </svg>
-          <p class="text-sm font-bold text-slate-800 dark:text-white">
-            Selecione ou arraste seu arquivo de importação
-          </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">
-            Formatos suportados: .xlsx, .xls, .csv, .xml e .pdf
-          </p>
-
-          <input
-            type="file"
-            id="input-arquivo-importacao"
-            accept=".xlsx,.xls,.csv,.xml,.pdf,.txt"
-            class="text-xs text-slate-600 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#d86606] file:text-white hover:file:bg-[#c25704] cursor-pointer"
-          />
-
-          <!-- Botões de carga de arquivos de exemplo para teste rápido -->
-          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span class="text-slate-500">Testar com modelo rápido:</span>
-            <button id="btn-demo-csv" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold dark:bg-slate-700 dark:text-slate-200">
-              Carregar Exemplo CSV
+        <!-- Modelos de Exemplo Rápido -->
+        <div class="bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <span class="font-bold text-sky-900 dark:text-sky-300 block">Testar com bases de exemplo prontas:</span>
+            <span class="text-sky-700 dark:text-sky-400">Simule a importação de currículos de Presidente Prudente em 1 clique.</span>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-demo-csv" class="px-3 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold hover:bg-[#0369a1] transition">
+              Testar CSV
             </button>
-            <button id="btn-demo-xml" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold dark:bg-slate-700 dark:text-slate-200">
-              Carregar Exemplo XML
+            <button id="btn-demo-xml" class="px-3 py-1.5 rounded-lg bg-[#d86606] text-white font-bold hover:bg-[#c25704] transition">
+              Testar XML
             </button>
           </div>
         </div>
 
-        <!-- Grade de Pré-Visualização (Preview Grid) -->
-        <div id="container-preview-importacao" class="hidden space-y-4">
+        <!-- Preview da Importação -->
+        <div id="container-preview-importacao" class="hidden space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
-              Candidatos Identificados no Arquivo (<span id="count-preview">0</span>)
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">
+              Pré-visualização dos Dados Identificados (<span id="count-preview">0</span> registros)
             </h3>
-            <span class="text-xs text-slate-500">Revise os registros antes de confirmar</span>
+            <span class="text-xs text-emerald-600 font-semibold">Tudo pronto para gravar no banco</span>
           </div>
 
-          <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
+          <div class="max-h-60 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">
+              <thead class="bg-slate-100 dark:bg-slate-800 sticky top-0">
                 <tr>
                   <th class="p-2.5">Nome</th>
                   <th class="p-2.5">Cargo Pretendido</th>
                   <th class="p-2.5">Área</th>
-                  <th class="p-2.5">Contato</th>
+                  <th class="p-2.5">Telefone</th>
+                  <th class="p-2.5">Cidade</th>
                   <th class="p-2.5">Status</th>
                 </tr>
               </thead>
               <tbody id="preview-tabela-corpo" class="divide-y divide-slate-100 dark:divide-slate-800">
-                <!-- Linhas de preview -->
+                <!-- Linhas prévias injetadas via JS -->
               </tbody>
             </table>
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <button id="btn-cancelar-preview" class="text-xs text-slate-500 hover:text-slate-700">
-              Cancelar e Escolher Outro Arquivo
+          <div class="flex justify-end gap-2 pt-2">
+            <button id="btn-cancelar-preview" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">
+              Descartar
             </button>
-            <button
-              id="btn-confirmar-importacao"
-              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition"
-            >
-              Confirmar Importação para o Banco Labore
+            <button id="btn-confirmar-importacao" class="px-5 py-2 rounded-xl bg-[#468a0a] hover:bg-[#366d14] text-white text-xs font-bold shadow-md">
+              Confirmar e Salvar no Banco
             </button>
           </div>
         </div>
+
       </div>
     </div>
 
-    <!-- 5. MODAL: CADASTRO MANUAL NO BALCÃO DA AGÊNCIA -->
+    <!-- 5. MODAL: CADASTRO MANUAL NO BALCÃO -->
     <div id="modal-manual" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
 
-        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Cadastro Manual no Balcão</h2>
-            <p class="text-xs text-slate-500">Para currículos entregues na agência ou recebidos por telefone.</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Cadastro de Currículo no Balcão</h2>
+            <p class="text-xs text-slate-500 mt-1">Registrar candidato que compareceu à sede da Labore ou enviou currículo impresso.</p>
           </div>
-          <button id="btn-fechar-manual" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">✕</button>
+          <button id="btn-fechar-manual" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+            ✕
+          </button>
         </div>
 
         <form id="form-cadastro-manual" class="space-y-4 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="sm:col-span-2">
               <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nome Completo *</label>
-              <input type="text" id="manual-nome" required class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+              <input type="text" id="manual-nome" required placeholder="Ex: João da Silva" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
             </div>
 
             <div>
-              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Telefone / WhatsApp *</label>
-              <input type="text" id="manual-telefone" required placeholder="(18) 99999-9999" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">WhatsApp / Telefone *</label>
+              <input type="tel" id="manual-telefone" required placeholder="(18) 99999-9999" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
             </div>
 
             <div>
               <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">E-mail</label>
-              <input type="email" id="manual-email" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+              <input type="email" id="manual-email" placeholder="candidato@email.com" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
             </div>
 
             <div>
@@ -589,7 +850,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button type="button" id="btn-cancelar-manual" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0284c7] text-white font-bold">
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold">
               Salvar Candidato
             </button>
           </div>
@@ -597,14 +858,189 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
     </div>
 
+    <!-- 6. NOVO MODAL: CADASTRAR NOVA VAGA (ATS) -->
+    <div id="modal-nova-vaga" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="text-[#d86606]">🎯</span> Cadastrar Nova Vaga Aberta
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Crie um novo processo seletivo para gerenciar candidatos no funil ATS.</p>
+          </div>
+          <button id="btn-fechar-nova-vaga" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+            ✕
+          </button>
+        </div>
+
+        <form id="form-nova-vaga" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Título da Vaga *</label>
+              <input type="text" id="vaga-titulo" required placeholder="Ex: Técnico em Segurança do Trabalho" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Empresa Contratante (Cliente) *</label>
+              <input type="text" id="vaga-empresa" required placeholder="Ex: Construtora Constrix ou Confidencial" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Área Profissional *</label>
+              <select id="vaga-area" required class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <option value="Segurança do Trabalho (SST)">Segurança do Trabalho (SST)</option>
+                <option value="Recursos Humanos">Recursos Humanos</option>
+                <option value="Engenharia Civil / Produção">Engenharia Civil / Produção</option>
+                <option value="Administrativo / Financeiro">Administrativo / Financeiro</option>
+                <option value="Comercial / Vendas">Comercial / Vendas</option>
+                <option value="Operacional / Logística">Operacional / Logística</option>
+                <option value="Tecnologia / TI">Tecnologia / TI</option>
+                <option value="Outros">Outras Áreas</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Tipo de Contratação</label>
+              <select id="vaga-tipo" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <option value="CLT Efetivo">CLT Efetivo</option>
+                <option value="Temporário">Temporário (Lei 6.019)</option>
+                <option value="Estágio">Estágio</option>
+                <option value="PJ / Prestador">PJ / Prestador de Serviço</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Faixa Salarial / Remuneração</label>
+              <input type="text" id="vaga-salario" placeholder="Ex: R$ 3.850,00 + Benefícios" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Cidade / Região</label>
+              <input type="text" id="vaga-local" value="Presidente Prudente - SP" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Prazo de Fechamento</label>
+              <input type="date" id="vaga-prazo" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Normas Regulamentadoras (NRs Obrigatórias / Diferencial SST)
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-35" class="rounded text-[#0284c7]" />
+                  <span>NR-35 (Altura)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-18" class="rounded text-[#0284c7]" />
+                  <span>NR-18 (Construção)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-10" class="rounded text-[#0284c7]" />
+                  <span>NR-10 (Elétrica)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-11" class="rounded text-[#0284c7]" />
+                  <span>NR-11 (Transporte)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-12" class="rounded text-[#0284c7]" />
+                  <span>NR-12 (Máquinas)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-13" class="rounded text-[#0284c7]" />
+                  <span>NR-13 (Caldeiras)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="NR-33" class="rounded text-[#0284c7]" />
+                  <span>NR-33 (Confinados)</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" name="vaga-nr" value="CNH-B" class="rounded text-[#0284c7]" />
+                  <span>CNH B</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Descrição e Requisitos da Vaga</label>
+              <textarea id="vaga-descricao" rows="3" placeholder="Descreva as responsabilidades principais, horários de trabalho e requisitos..." class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"></textarea>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button type="button" id="btn-cancelar-nova-vaga" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#d86606] hover:bg-[#c25704] text-white font-bold shadow-md">
+              Criar Vaga & Abrir Funil
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 7. NOVO MODAL: VINCULAR CANDIDATO DO BANCO À VAGA (ATS) -->
+    <div id="modal-vincular-candidato" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="text-[#0284c7]">👥</span> Vincular Candidato à Vaga
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Selecione profissionais do banco geral para ingressar na etapa <strong class="text-slate-800 dark:text-slate-200">1. Triagem</strong> desta vaga.
+            </p>
+          </div>
+          <button id="btn-fechar-vincular" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+            ✕
+          </button>
+        </div>
+
+        <!-- Busca no Banco -->
+        <div class="relative">
+          <input
+            type="text"
+            id="busca-vincular-candidato"
+            placeholder="Buscar por nome, cargo pretendido ou habilidade..."
+            class="w-full pl-9 pr-3 py-2.5 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- Lista de Candidatos Disponíveis -->
+        <div class="max-h-72 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 text-xs" id="lista-vincular-candidatos">
+          <!-- Injetado via JS -->
+        </div>
+
+        <div class="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" id="btn-concluir-vincular" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs dark:bg-slate-700 dark:hover:bg-slate-600">
+            Concluir
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Script da Aplicação Administrativa -->
+  <!-- Script da Aplicação Administrativa & ATS -->
   <script is:inline>
     const STORAGE_KEY = 'labore_candidates_v1';
+    const JOBS_STORAGE_KEY = 'labore_jobs_v1';
+    const ACTIVE_JOB_KEY = 'labore_active_job_v1';
+    const ACTIVE_VIEW_KEY = 'labore_admin_view_v1';
     const AUTH_KEY = 'labore_admin_logged_v1';
 
     let candidates = [];
+    let jobs = [];
+    let activeJobId = null;
+    let activeView = 'banco'; // 'banco' ou 'kanban'
     let currentSelectedCandidate = null;
     let candidatesToImport = [];
 
@@ -614,6 +1050,15 @@ import { LABORE_COMPANY } from '../../lib/types';
     const formLogin = document.getElementById('form-login');
     const btnLogout = document.getElementById('btn-logout');
 
+    // Abas de Modo
+    const tabBanco = document.getElementById('tab-banco');
+    const tabKanban = document.getElementById('tab-kanban');
+    const tabBadgeBanco = document.getElementById('tab-badge-banco');
+    const tabBadgeKanban = document.getElementById('tab-badge-kanban');
+    const viewBancoTalentos = document.getElementById('view-banco-talentos');
+    const viewKanbanAts = document.getElementById('view-kanban-ats');
+
+    // Elementos do Banco / Tabela
     const tabelaCorpo = document.getElementById('tabela-corpo');
     const tabelaVazia = document.getElementById('tabela-vazia');
     const filtroBusca = document.getElementById('filtro-busca');
@@ -626,12 +1071,52 @@ import { LABORE_COMPANY } from '../../lib/types';
     const btnResetDemo = document.getElementById('btn-reset-demo');
     const btnExportarCsv = document.getElementById('btn-exportar-csv');
 
-    // Métricas
+    // Métricas do Banco Geral
     const mTotal = document.getElementById('metric-total');
     const mNovos = document.getElementById('metric-novos');
     const mEntrevistados = document.getElementById('metric-entrevistados');
     const mAprovados = document.getElementById('metric-aprovados');
     const mBanco = document.getElementById('metric-banco');
+
+    // Elementos do Kanban ATS
+    const kanbanVagaSelect = document.getElementById('kanban-vaga-select');
+    const kanbanVagaStatusBadge = document.getElementById('kanban-vaga-status-badge');
+    const vagaCardTitle = document.getElementById('vaga-card-title');
+    const vagaCardCompany = document.getElementById('vaga-card-company');
+    const vagaCardArea = document.getElementById('vaga-card-area');
+    const vagaCardType = document.getElementById('vaga-card-type');
+    const vagaCardSalary = document.getElementById('vaga-card-salary');
+    const vagaCardDeadline = document.getElementById('vaga-card-deadline');
+    const vagaCardNrs = document.getElementById('vaga-card-nrs');
+    const vagaCardDesc = document.getElementById('vaga-card-desc');
+
+    // Colunas do Kanban
+    const kanbanColTriagem = document.getElementById('kanban-col-triagem');
+    const kanbanColEntrevista = document.getElementById('kanban-col-entrevista');
+    const kanbanColCliente = document.getElementById('kanban-col-cliente');
+    const kanbanColAso = document.getElementById('kanban-col-aso');
+    const kanbanColContratado = document.getElementById('kanban-col-contratado');
+
+    const kanbanCountTriagem = document.getElementById('kanban-count-triagem');
+    const kanbanCountEntrevista = document.getElementById('kanban-count-entrevista');
+    const kanbanCountCliente = document.getElementById('kanban-count-cliente');
+    const kanbanCountAso = document.getElementById('kanban-count-aso');
+    const kanbanCountContratado = document.getElementById('kanban-count-contratado');
+
+    // Modal Nova Vaga
+    const modalNovaVaga = document.getElementById('modal-nova-vaga');
+    const btnAbrirNovaVaga = document.getElementById('btn-abrir-nova-vaga');
+    const btnFecharNovaVaga = document.getElementById('btn-fechar-nova-vaga');
+    const btnCancelarNovaVaga = document.getElementById('btn-cancelar-nova-vaga');
+    const formNovaVaga = document.getElementById('form-nova-vaga');
+
+    // Modal Vincular Candidato
+    const modalVincular = document.getElementById('modal-vincular-candidato');
+    const btnAbrirVincular = document.getElementById('btn-abrir-vincular-candidato');
+    const btnFecharVincular = document.getElementById('btn-fechar-vincular');
+    const btnConcluirVincular = document.getElementById('btn-concluir-vincular');
+    const buscaVincular = document.getElementById('busca-vincular-candidato');
+    const listaVincular = document.getElementById('lista-vincular-candidatos');
 
     // Modal Dossiê
     const modalDossie = document.getElementById('modal-dossie');
@@ -674,13 +1159,15 @@ import { LABORE_COMPANY } from '../../lib/types';
     const btnDemoCsv = document.getElementById('btn-demo-csv');
     const btnDemoXml = document.getElementById('btn-demo-xml');
 
-    // Inicialização da Autenticação
+    // ==========================================
+    // 1. INICIALIZAÇÃO E AUTENTICAÇÃO
+    // ==========================================
     function checkAuth() {
       const isLogged = localStorage.getItem(AUTH_KEY) === 'true';
       if (isLogged) {
         loginScreen.classList.add('hidden');
         dashboardScreen.classList.remove('hidden');
-        carregarDados();
+        carregarTudo();
       } else {
         loginScreen.classList.remove('hidden');
         dashboardScreen.classList.add('hidden');
@@ -705,26 +1192,143 @@ import { LABORE_COMPANY } from '../../lib/types';
       checkAuth();
     });
 
-    // Carregamento de Dados
-    function carregarDados() {
+    // ==========================================
+    // 2. GERENCIAMENTO DE ABAS (BANCO vs KANBAN)
+    // ==========================================
+    function alternarAba(modo) {
+      activeView = modo;
+      localStorage.setItem(ACTIVE_VIEW_KEY, modo);
+
+      if (modo === 'banco') {
+        tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm';
+        tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
+        viewBancoTalentos.classList.remove('hidden');
+        viewKanbanAts.classList.add('hidden');
+        renderizarBanco();
+      } else {
+        tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#d86606] text-white shadow-sm';
+        tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
+        viewBancoTalentos.classList.add('hidden');
+        viewKanbanAts.classList.remove('hidden');
+        renderizarKanban();
+      }
+    }
+
+    tabBanco.addEventListener('click', () => alternarAba('banco'));
+    tabKanban.addEventListener('click', () => alternarAba('kanban'));
+
+    // ==========================================
+    // 3. CARREGAMENTO E PERSISTÊNCIA DOS DADOS
+    // ==========================================
+    function carregarTudo() {
+      // Carregar Candidatos
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          candidates = JSON.parse(raw);
+        const rawCands = localStorage.getItem(STORAGE_KEY);
+        if (rawCands) {
+          candidates = JSON.parse(rawCands);
         } else {
           candidates = getSeedCandidates();
-          salvarDados(candidates);
+          salvarCandidatos(candidates, false);
         }
       } catch (err) {
         candidates = getSeedCandidates();
       }
-      renderizarDashboard();
+
+      // Carregar Vagas
+      try {
+        const rawJobs = localStorage.getItem(JOBS_STORAGE_KEY);
+        if (rawJobs) {
+          jobs = JSON.parse(rawJobs);
+        } else {
+          jobs = getSeedJobs();
+          salvarVagas(jobs, false);
+        }
+      } catch (err) {
+        jobs = getSeedJobs();
+      }
+
+      // Vaga Ativa
+      const savedActiveJobId = localStorage.getItem(ACTIVE_JOB_KEY);
+      if (savedActiveJobId && jobs.some((j) => j.id === savedActiveJobId)) {
+        activeJobId = savedActiveJobId;
+      } else if (jobs.length > 0) {
+        activeJobId = jobs[0].id;
+      }
+
+      // Aba Salva
+      const savedView = localStorage.getItem(ACTIVE_VIEW_KEY) || 'banco';
+      alternarAba(savedView);
     }
 
-    function salvarDados(lista) {
+    function salvarCandidatos(lista, reRender = true) {
       candidates = lista;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-      renderizarDashboard();
+      if (reRender) {
+        if (activeView === 'banco') renderizarBanco();
+        else renderizarKanban();
+      }
+    }
+
+    function salvarVagas(lista, reRender = true) {
+      jobs = lista;
+      localStorage.setItem(JOBS_STORAGE_KEY, JSON.stringify(lista));
+      if (reRender) {
+        renderizarVagasSelect();
+        renderizarKanban();
+      }
+    }
+
+    // ==========================================
+    // 4. BASES DE DEMONSTRAÇÃO (SEED DATA)
+    // ==========================================
+    function getSeedJobs() {
+      return [
+        {
+          id: 'job-001',
+          title: 'Técnico em Segurança do Trabalho',
+          companyName: 'Construtora Constrix',
+          area: 'Segurança do Trabalho (SST)',
+          location: 'Presidente Prudente - SP',
+          type: 'CLT Efetivo',
+          salary: 'R$ 3.850,00 + Benefícios',
+          mandatoryNRs: ['NR-35', 'NR-18', 'NR-33'],
+          status: 'aberta',
+          deadline: '2026-10-30',
+          description: 'Acompanhamento de canteiro de obras verticais, liberação de PT, DDS e controle de EPIs.',
+          requirements: ['Formação Técnica em SST', 'Registro MTE ativo', 'Experiência em obras civis'],
+          createdAt: '2026-10-05T08:00:00Z',
+        },
+        {
+          id: 'job-002',
+          title: 'Operador de Empilhadeira e Logística',
+          companyName: 'Usina Cocal / Logística',
+          area: 'Operacional / Logística',
+          location: 'Região de Presidente Prudente',
+          type: 'CLT Efetivo',
+          salary: 'R$ 2.650,00 + Turnos',
+          mandatoryNRs: ['NR-11', 'NR-12'],
+          status: 'aberta',
+          deadline: '2026-10-25',
+          description: 'Movimentação e estocagem de insumos industriais e produtos acabados.',
+          requirements: ['Ensino Médio', 'Curso Operador Empilhadeira (NR-11)', 'CNH B'],
+          createdAt: '2026-10-07T10:00:00Z',
+        },
+        {
+          id: 'job-003',
+          title: 'Analista de Recursos Humanos Pleno',
+          companyName: 'Grupo Matsuda',
+          area: 'Recursos Humanos',
+          location: 'Álvares Machado / Prudente',
+          type: 'CLT Efetivo',
+          salary: 'R$ 4.200,00',
+          mandatoryNRs: [],
+          status: 'aberta',
+          deadline: '2026-11-05',
+          description: 'Recrutamento por competência, testes DISC, integração e clima organizacional.',
+          requirements: ['Superior em Psicologia ou RH', 'Experiência prévia em R&S'],
+          createdAt: '2026-10-09T14:30:00Z',
+        },
+      ];
     }
 
     function getSeedCandidates() {
@@ -744,7 +1348,9 @@ import { LABORE_COMPANY } from '../../lib/types';
           experience: 'Labore RH (Estágio) | Usina Cocal (Analista Jr) | Grupo Matsuda (Pleno)',
           coursesAndCerts: 'Certificação DISC, Pós em Gestão Estratégica de Pessoas.',
           status: 'em_analise',
-          notes: 'Excelente perfil para a indústria automotiva aberta semana passada.',
+          jobId: 'job-003',
+          kanbanStage: 'entrevista',
+          notes: 'Excelente perfil para a vaga do Grupo Matsuda.',
           createdAt: '2026-10-10T09:30:00Z',
           source: 'portal_web',
         },
@@ -763,6 +1369,8 @@ import { LABORE_COMPANY } from '../../lib/types';
           experience: 'Construtora Constrix (2020-2024) - TST responsável por 3 obras verticais.',
           coursesAndCerts: 'Instrutor NR-35 e NR-33. Bombeiro Civil. CNH B.',
           status: 'entrevistado',
+          jobId: 'job-001',
+          kanbanStage: 'cliente',
           notes: 'Candidato pontual e com ótimo domínio das NRs revisadas.',
           createdAt: '2026-10-11T14:15:00Z',
           source: 'portal_web',
@@ -793,15 +1401,17 @@ import { LABORE_COMPANY } from '../../lib/types';
           email: 'rodrigo.eng.mendes@email.com',
           phone: '(18) 99712-3300',
           city: 'Presidente Prudente',
-          area: 'Engenharia Civil / Produção',
-          targetRole: 'Engenheiro de Segurança do Trabalho / Civil',
+          area: 'Segurança do Trabalho (SST)',
+          targetRole: 'Técnico em Segurança do Trabalho / Civil',
           educationLevel: 'Pós-Graduação (Engenharia de Segurança)',
-          salaryExpectation: 'R$ 8.500,00',
-          summary: 'Mais de 10 anos em laudos periciais, PGR, PCMSO, LTCAT e coordenação de equipes SST.',
+          salaryExpectation: 'R$ 4.000,00',
+          summary: 'Mais de 8 anos em laudos periciais, PGR, PCMSO, LTCAT e coordenação de equipes SST.',
           experience: 'Energisa Concessionária (2015-2022) | Consultoria Independente (2022-2026).',
-          coursesAndCerts: 'CREA-SP Ativo. Perito Judicial registrado.',
+          coursesAndCerts: 'CREA-SP Ativo. Perito Judicial registrado. NR-35, NR-18, NR-33.',
           status: 'aprovado',
-          notes: 'Perito altamente capacitado para projetos de engenharia da Labore.',
+          jobId: 'job-001',
+          kanbanStage: 'aso',
+          notes: 'Aprovado na entrevista com a Constrix. Encaminhado para ASO admissional.',
           createdAt: '2026-10-08T16:00:00Z',
           source: 'manual',
         },
@@ -820,6 +1430,8 @@ import { LABORE_COMPANY } from '../../lib/types';
           experience: 'CD Muffato (2023-2025) - Operador de Carga e Descarga.',
           coursesAndCerts: 'Operador de Empilhadeira SENAI (40h), NR-11, CNH B.',
           status: 'banco_talentos',
+          jobId: 'job-002',
+          kanbanStage: 'triagem',
           notes: 'Entregou currículo impresso na agência da Bongiovani.',
           createdAt: '2026-10-12T11:40:00Z',
           source: 'manual',
@@ -827,8 +1439,16 @@ import { LABORE_COMPANY } from '../../lib/types';
       ];
     }
 
-    // Renderização dos Filtros e Tabela
-    function renderizarDashboard() {
+    // ==========================================
+    // 5. RENDERIZAÇÃO DA VISÃO BANCO DE TALENTOS
+    // ==========================================
+    function renderizarBanco() {
+      // Badges das Abas
+      tabBadgeBanco.textContent = candidates.length;
+      const vagasAbertasCount = jobs.filter((j) => j.status === 'aberta').length;
+      tabBadgeKanban.textContent = `${vagasAbertasCount} ${vagasAbertasCount === 1 ? 'vaga' : 'vagas'}`;
+
+      // KPIs
       mTotal.textContent = candidates.length;
       mNovos.textContent = candidates.filter((c) => c.status === 'novo').length;
       mEntrevistados.textContent = candidates.filter((c) => c.status === 'entrevistado' || c.status === 'em_analise').length;
@@ -842,7 +1462,7 @@ import { LABORE_COMPANY } from '../../lib/types';
       const statusFiltro = filtroStatus.value;
       const escolaridadeFiltro = filtroEscolaridade.value;
 
-      let filtrados = candidates.filter((c) => {
+      const filtrados = candidates.filter((c) => {
         if (busca) {
           const texto = `${c.name} ${c.targetRole} ${c.city} ${c.area} ${c.summary || ''}`.toLowerCase();
           if (!texto.includes(busca)) return false;
@@ -969,7 +1589,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-id');
             if (confirm('Tem certeza que deseja remover este candidato do banco de talentos?')) {
-              salvarDados(candidates.filter((c) => c.id !== id));
+              salvarCandidatos(candidates.filter((c) => c.id !== id));
             }
           });
         });
@@ -1000,10 +1620,394 @@ import { LABORE_COMPANY } from '../../lib/types';
       if (idx !== -1) {
         candidates[idx].status = novoStatus;
         if (notas !== undefined) candidates[idx].notes = notas;
-        salvarDados(candidates);
+        salvarCandidatos(candidates);
       }
     }
 
+    // ==========================================
+    // 6. RENDERIZAÇÃO DO PIPELINE KANBAN ATS
+    // ==========================================
+    function renderizarVagasSelect() {
+      kanbanVagaSelect.innerHTML = '';
+      if (jobs.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Nenhuma vaga cadastrada';
+        kanbanVagaSelect.appendChild(opt);
+        return;
+      }
+
+      jobs.forEach((j) => {
+        const opt = document.createElement('option');
+        opt.value = j.id;
+        opt.textContent = `${j.title} (${j.companyName})`;
+        if (j.id === activeJobId) opt.selected = true;
+        kanbanVagaSelect.appendChild(opt);
+      });
+    }
+
+    kanbanVagaSelect.addEventListener('change', (e) => {
+      activeJobId = e.target.value;
+      localStorage.setItem(ACTIVE_JOB_KEY, activeJobId);
+      renderizarKanban();
+    });
+
+    function renderizarKanban() {
+      renderizarVagasSelect();
+
+      // Atualiza badge de vagas na aba
+      const vagasAbertasCount = jobs.filter((j) => j.status === 'aberta').length;
+      tabBadgeKanban.textContent = `${vagasAbertasCount} ${vagasAbertasCount === 1 ? 'vaga' : 'vagas'}`;
+      tabBadgeBanco.textContent = candidates.length;
+
+      const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
+      if (!vagaAtiva) return;
+
+      activeJobId = vagaAtiva.id;
+
+      // Atualiza Card da Vaga
+      vagaCardTitle.textContent = vagaAtiva.title;
+      vagaCardCompany.innerHTML = `Empresa Contratante: <strong class="text-white">${vagaAtiva.companyName}</strong> • ${vagaAtiva.location}`;
+      vagaCardArea.textContent = vagaAtiva.area;
+      vagaCardType.textContent = vagaAtiva.type;
+      vagaCardSalary.textContent = vagaAtiva.salary || 'A combinar';
+      vagaCardDeadline.textContent = vagaAtiva.deadline ? `Prazo: até ${new Date(vagaAtiva.deadline + 'T12:00:00').toLocaleDateString('pt-BR')}` : 'Prazo: Aberto contínuo';
+      vagaCardDesc.textContent = vagaAtiva.description || 'Processo seletivo em andamento.';
+
+      kanbanVagaStatusBadge.textContent = vagaAtiva.status === 'aberta' ? 'Vaga Aberta' : vagaAtiva.status.toUpperCase();
+      kanbanVagaStatusBadge.className = vagaAtiva.status === 'aberta'
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300';
+
+      // NRs no Card
+      vagaCardNrs.innerHTML = '';
+      if (vagaAtiva.mandatoryNRs && vagaAtiva.mandatoryNRs.length > 0) {
+        vagaAtiva.mandatoryNRs.forEach((nr) => {
+          const nrBadge = document.createElement('span');
+          nrBadge.className = 'px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          nrBadge.textContent = nr;
+          vagaCardNrs.appendChild(nrBadge);
+        });
+      } else {
+        const noNr = document.createElement('span');
+        noNr.className = 'text-[11px] text-slate-400 italic';
+        noNr.textContent = 'Sem NRs obrigatórias especificadas.';
+        vagaCardNrs.appendChild(noNr);
+      }
+
+      // Candidatos vinculados à vaga ativa
+      const candidatosNaVaga = candidates.filter((c) => c.jobId === activeJobId);
+
+      // Separar por estágio
+      const colunasMap = {
+        triagem: { el: kanbanColTriagem, countEl: kanbanCountTriagem, items: [] },
+        entrevista: { el: kanbanColEntrevista, countEl: kanbanCountEntrevista, items: [] },
+        cliente: { el: kanbanColCliente, countEl: kanbanCountCliente, items: [] },
+        aso: { el: kanbanColAso, countEl: kanbanCountAso, items: [] },
+        contratado: { el: kanbanColContratado, countEl: kanbanCountContratado, items: [] },
+      };
+
+      candidatosNaVaga.forEach((c) => {
+        const stage = c.kanbanStage || 'triagem';
+        if (colunasMap[stage]) {
+          colunasMap[stage].items.push(c);
+        } else {
+          colunasMap.triagem.items.push(c);
+        }
+      });
+
+      // Renderizar cada coluna
+      const stagesOrder = ['triagem', 'entrevista', 'cliente', 'aso', 'contratado'];
+
+      stagesOrder.forEach((stageName, colIndex) => {
+        const { el, countEl, items } = colunasMap[stageName];
+        countEl.textContent = items.length;
+        el.innerHTML = '';
+
+        if (items.length === 0) {
+          el.innerHTML = `
+            <div class="h-32 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center p-3 text-center text-slate-400">
+              <span class="text-xs">Nenhum candidato nesta fase.</span>
+              <span class="text-[10px] text-slate-400/80 mt-0.5">Arraste cards ou vincule do banco</span>
+            </div>
+          `;
+        } else {
+          items.forEach((c) => {
+            const card = document.createElement('div');
+            card.className = 'kanban-card bg-white dark:bg-slate-800/90 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition cursor-grab active:cursor-grabbing select-none';
+            card.setAttribute('draggable', 'true');
+            card.setAttribute('data-id', c.id);
+
+            const cleanPhone = (c.phone || '').replace(/\D/g, '');
+            const waLink = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${c.name}, aqui é da Labore RH sobre a vaga de ${vagaAtiva.title}.`)}`;
+
+            // Extrai menções de NR do resumo/cursos do candidato
+            const nrMatches = (c.coursesAndCerts || '').match(/NR-\d+/gi) || [];
+
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-1.5 mb-1.5">
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white leading-tight">
+                  ${c.name}
+                </h4>
+                <button class="btn-desvincular-vaga text-slate-300 hover:text-rose-500 p-0.5" data-id="${c.id}" title="Desvincular desta vaga">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mb-2">
+                <span class="font-medium">${c.targetRole}</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5">${c.city} • Pretensão: ${c.salaryExpectation || 'A combinar'}</span>
+              </div>
+
+              ${nrMatches.length > 0 ? `
+                <div class="flex flex-wrap gap-1 mb-2">
+                  ${nrMatches.slice(0, 3).map((nr) => `<span class="px-1.5 py-0.2 rounded text-[9px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">${nr}</span>`).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Ações do Card no Funil -->
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/60">
+                <div class="flex items-center gap-1">
+                  ${colIndex > 0 ? `
+                    <button class="btn-recuar-etapa p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400" data-id="${c.id}" data-target="${stagesOrder[colIndex - 1]}" title="Recuar etapa">
+                      ⬅️
+                    </button>
+                  ` : ''}
+
+                  <button class="btn-ver-dossie-kanban px-2 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-[#0284c7] hover:bg-sky-100 dark:bg-sky-950/60 dark:text-sky-300" data-id="${c.id}">
+                    Dossiê
+                  </button>
+
+                  <a href="${waLink}" target="_blank" class="p-1 rounded text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/60" title="Chamar no WhatsApp">
+                    💬
+                  </a>
+                </div>
+
+                ${colIndex < stagesOrder.length - 1 ? `
+                  <button class="btn-avancar-etapa p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400" data-id="${c.id}" data-target="${stagesOrder[colIndex + 1]}" title="Avançar próxima etapa">
+                    ➡️
+                  </button>
+                ` : `
+                  <span class="text-[10px] font-black text-emerald-600 dark:text-emerald-400">✨ Contratado</span>
+                `}
+              </div>
+            `;
+
+            // Eventos Drag
+            card.addEventListener('dragstart', (e) => {
+              e.dataTransfer.setData('text/plain', c.id);
+              card.classList.add('opacity-40');
+            });
+
+            card.addEventListener('dragend', () => {
+              card.classList.remove('opacity-40');
+            });
+
+            el.appendChild(card);
+          });
+        }
+      });
+
+      // Eventos das Ações dos Cards
+      document.querySelectorAll('.btn-ver-dossie-kanban').forEach((btn) => {
+        btn.addEventListener('click', () => abrirDossie(btn.getAttribute('data-id')));
+      });
+
+      document.querySelectorAll('.btn-avancar-etapa, .btn-recuar-etapa').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const targetStage = btn.getAttribute('data-target');
+          moverCandidatoEtapa(id, targetStage);
+        });
+      });
+
+      document.querySelectorAll('.btn-desvincular-vaga').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          if (confirm('Deseja retirar este candidato desta vaga e mantê-lo apenas no Banco Geral?')) {
+            desvincularCandidatoDaVaga(id);
+          }
+        });
+      });
+
+      configurarDragAndDrop();
+    }
+
+    // ==========================================
+    // 7. DRAG & DROP NATIVO DO KANBAN
+    // ==========================================
+    function configurarDragAndDrop() {
+      const dropzones = document.querySelectorAll('.kanban-dropzone');
+
+      dropzones.forEach((dropzone) => {
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('bg-sky-50/80', 'dark:bg-sky-950/30', 'ring-2', 'ring-[#0284c7]');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+          dropzone.classList.remove('bg-sky-50/80', 'dark:bg-sky-950/30', 'ring-2', 'ring-[#0284c7]');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('bg-sky-50/80', 'dark:bg-sky-950/30', 'ring-2', 'ring-[#0284c7]');
+          const candId = e.dataTransfer.getData('text/plain');
+          const targetStage = dropzone.getAttribute('data-stage');
+
+          if (candId && targetStage) {
+            moverCandidatoEtapa(candId, targetStage);
+          }
+        });
+      });
+    }
+
+    function moverCandidatoEtapa(candId, novaEtapa) {
+      const idx = candidates.findIndex((c) => c.id === candId);
+      if (idx !== -1) {
+        candidates[idx].kanbanStage = novaEtapa;
+
+        // Sincroniza com status geral
+        if (novaEtapa === 'contratado') {
+          candidates[idx].status = 'aprovado';
+        } else if (novaEtapa === 'entrevista' || novaEtapa === 'cliente') {
+          candidates[idx].status = 'entrevistado';
+        } else if (novaEtapa === 'triagem') {
+          candidates[idx].status = 'em_analise';
+        }
+
+        salvarCandidatos(candidates, true);
+      }
+    }
+
+    function desvincularCandidatoDaVaga(candId) {
+      const idx = candidates.findIndex((c) => c.id === candId);
+      if (idx !== -1) {
+        delete candidates[idx].jobId;
+        delete candidates[idx].kanbanStage;
+        salvarCandidatos(candidates, true);
+      }
+    }
+
+    // ==========================================
+    // 8. MODAL DE NOVA VAGA
+    // ==========================================
+    btnAbrirNovaVaga.addEventListener('click', () => {
+      formNovaVaga.reset();
+      modalNovaVaga.classList.remove('hidden');
+    });
+
+    btnFecharNovaVaga.addEventListener('click', () => modalNovaVaga.classList.add('hidden'));
+    btnCancelarNovaVaga.addEventListener('click', () => modalNovaVaga.classList.add('hidden'));
+
+    formNovaVaga.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nrsSelecionadas = [];
+      formNovaVaga.querySelectorAll('input[name="vaga-nr"]:checked').forEach((chk) => {
+        nrsSelecionadas.push(chk.value);
+      });
+
+      const novaVaga = {
+        id: 'job-' + Date.now().toString(36),
+        title: document.getElementById('vaga-titulo').value.trim(),
+        companyName: document.getElementById('vaga-empresa').value.trim(),
+        area: document.getElementById('vaga-area').value,
+        type: document.getElementById('vaga-tipo').value,
+        salary: document.getElementById('vaga-salario').value.trim() || 'A combinar',
+        location: document.getElementById('vaga-local').value.trim() || 'Presidente Prudente - SP',
+        deadline: document.getElementById('vaga-prazo').value || '',
+        mandatoryNRs: nrsSelecionadas,
+        description: document.getElementById('vaga-descricao').value.trim(),
+        status: 'aberta',
+        createdAt: new Date().toISOString(),
+      };
+
+      jobs = [novaVaga, ...jobs];
+      activeJobId = novaVaga.id;
+      localStorage.setItem(ACTIVE_JOB_KEY, activeJobId);
+
+      salvarVagas(jobs, true);
+      modalNovaVaga.classList.add('hidden');
+      alert(`Vaga "${novaVaga.title}" cadastrada com sucesso! O funil ATS está aberto.`);
+    });
+
+    // ==========================================
+    // 9. MODAL DE VINCULAR CANDIDATO DO BANCO
+    // ==========================================
+    btnAbrirVincular.addEventListener('click', () => {
+      renderizarListaVincular();
+      modalVincular.classList.remove('hidden');
+    });
+
+    btnFecharVincular.addEventListener('click', () => modalVincular.classList.add('hidden'));
+    btnConcluirVincular.addEventListener('click', () => modalVincular.classList.add('hidden'));
+
+    buscaVincular.addEventListener('input', () => renderizarListaVincular());
+
+    function renderizarListaVincular() {
+      const termo = buscaVincular.value.toLowerCase().trim();
+      listaVincular.innerHTML = '';
+
+      // Candidatos que NÃO estão nesta vaga
+      const disponiveis = candidates.filter((c) => {
+        if (c.jobId === activeJobId) return false;
+        if (termo) {
+          const txt = `${c.name} ${c.targetRole} ${c.city} ${c.area}`.toLowerCase();
+          if (!txt.includes(termo)) return false;
+        }
+        return true;
+      });
+
+      if (disponiveis.length === 0) {
+        listaVincular.innerHTML = `
+          <div class="p-6 text-center text-slate-400">
+            Nenhum outro candidato encontrado no banco geral.
+          </div>
+        `;
+        return;
+      }
+
+      disponiveis.forEach((c) => {
+        const item = document.createElement('div');
+        item.className = 'p-3 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition';
+
+        item.innerHTML = `
+          <div>
+            <span class="font-bold text-slate-900 dark:text-white block">${c.name}</span>
+            <span class="text-[11px] text-slate-500 block">${c.targetRole} • ${c.area} • ${c.city}</span>
+          </div>
+
+          <button
+            class="btn-adicionar-a-vaga px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-sm transition"
+            data-id="${c.id}"
+          >
+            ➕ Vincular à Vaga
+          </button>
+        `;
+
+        listaVincular.appendChild(item);
+      });
+
+      document.querySelectorAll('.btn-adicionar-a-vaga').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const candIdx = candidates.findIndex((c) => c.id === id);
+          if (candIdx !== -1) {
+            candidates[candIdx].jobId = activeJobId;
+            candidates[candIdx].kanbanStage = 'triagem';
+            salvarCandidatos(candidates, true);
+            renderizarListaVincular();
+          }
+        });
+      });
+    }
+
+    // ==========================================
+    // 10. MODAL DOSSIÊ & ATUALIZAÇÕES
+    // ==========================================
     function abrirDossie(id) {
       const cand = candidates.find((c) => c.id === id);
       if (!cand) return;
@@ -1030,7 +2034,7 @@ import { LABORE_COMPANY } from '../../lib/types';
       dossieStatusSelect.value = cand.status;
 
       const cleanPhone = (cand.phone || '').replace(/\D/g, '');
-      btnWhatsappDossie.href = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${cand.name}, sou da equipe da Labore RH e Engenharia sobre sua candidatura.`)}`;
+      btnWhatsappDossie.href = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${cand.name}, aqui é da Labore RH e Engenharia sobre seu currículo cadastrado.`)}`;
 
       modalDossie.classList.remove('hidden');
     }
@@ -1039,67 +2043,82 @@ import { LABORE_COMPANY } from '../../lib/types';
 
     btnSalvarNotas.addEventListener('click', () => {
       if (!currentSelectedCandidate) return;
-      const novasNotas = dossieNotasInput.value;
+      const notas = dossieNotasInput.value;
       const novoStatus = dossieStatusSelect.value;
-      atualizarStatusCandidato(currentSelectedCandidate.id, novoStatus, novasNotas);
-      alert('Anotações internas do recrutador salvas com sucesso!');
-      abrirDossie(currentSelectedCandidate.id);
+      atualizarStatusCandidato(currentSelectedCandidate.id, novoStatus, notas);
+      alert('Parecer e observações salvas com sucesso no prontuário do candidato!');
+      modalDossie.classList.add('hidden');
     });
 
     dossieStatusSelect.addEventListener('change', (e) => {
       if (!currentSelectedCandidate) return;
-      atualizarStatusCandidato(currentSelectedCandidate.id, e.target.value);
-      abrirDossie(currentSelectedCandidate.id);
+      const novoStatus = e.target.value;
+      const badge = getStatusBadge(novoStatus);
+      dossieStatusBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${badge.bg} ${badge.text}`;
+      dossieStatusBadge.textContent = badge.label;
     });
 
     btnImprimirDossie.addEventListener('click', () => {
       window.print();
     });
 
-    filtroBusca.addEventListener('input', renderizarDashboard);
-    filtroArea.addEventListener('change', renderizarDashboard);
-    filtroStatus.addEventListener('change', renderizarDashboard);
-    filtroEscolaridade.addEventListener('change', renderizarDashboard);
+    // ==========================================
+    // 11. FILTROS E EVENTOS DO BANCO
+    // ==========================================
+    filtroBusca.addEventListener('input', () => renderizarBanco());
+    filtroArea.addEventListener('change', () => renderizarBanco());
+    filtroStatus.addEventListener('change', () => renderizarBanco());
+    filtroEscolaridade.addEventListener('change', () => renderizarBanco());
 
     btnLimparFiltros.addEventListener('click', () => {
       filtroBusca.value = '';
       filtroArea.value = 'all';
       filtroStatus.value = 'all';
       filtroEscolaridade.value = 'all';
-      renderizarDashboard();
+      renderizarBanco();
     });
 
     btnResetDemo.addEventListener('click', () => {
-      if (confirm('Deseja restaurar os candidatos de demonstração?')) {
-        salvarDados(getSeedCandidates());
+      if (confirm('Deseja recarregar a base de demonstração da Labore Presidente Prudente?')) {
+        salvarCandidatos(getSeedCandidates(), false);
+        salvarVagas(getSeedJobs(), false);
+        carregarTudo();
       }
     });
 
     btnExportarCsv.addEventListener('click', () => {
-      if (candidates.length === 0) return alert('Nenhum dado para exportar.');
+      if (candidates.length === 0) {
+        alert('Nenhum dado para exportar.');
+        return;
+      }
 
-      let csv = 'Nome;E-mail;Telefone;CPF;Cargo Pretendido;Área;Cidade;Escolaridade;Pretensão Salarial;Status;Data Cadastro\n';
+      let csv = 'Nome;Cargo;Área;Cidade;Telefone;E-mail;Escolaridade;Pretensão;Status\n';
       candidates.forEach((c) => {
-        csv += `"${c.name}";"${c.email}";"${c.phone}";"${c.cpf || ''}";"${c.targetRole}";"${c.area}";"${c.city}";"${c.educationLevel}";"${c.salaryExpectation || ''}";"${c.status}";"${c.createdAt}"\n`;
+        csv += `"${c.name}";"${c.targetRole}";"${c.area}";"${c.city}";"${c.phone}";"${c.email || ''}";"${c.educationLevel}";"${c.salaryExpectation || ''}";"${c.status}"\n`;
       });
 
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Candidatos_Labore_RH_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `labore_curriculos_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     });
 
+    // ==========================================
+    // 12. CADASTRO MANUAL
+    // ==========================================
     btnAbrirManual.addEventListener('click', () => modalManual.classList.remove('hidden'));
     btnFecharManual.addEventListener('click', () => modalManual.classList.add('hidden'));
     btnCancelarManual.addEventListener('click', () => modalManual.classList.add('hidden'));
 
     formCadastroManual.addEventListener('submit', (e) => {
       e.preventDefault();
+
       const novo = {
-        id: 'cand-' + Date.now().toString(36),
+        id: 'cand-balcao-' + Date.now().toString(36),
         name: document.getElementById('manual-nome').value.trim(),
         phone: document.getElementById('manual-telefone').value.trim(),
         email: document.getElementById('manual-email').value.trim(),
@@ -1107,203 +2126,129 @@ import { LABORE_COMPANY } from '../../lib/types';
         area: document.getElementById('manual-area').value,
         city: document.getElementById('manual-cidade').value.trim() || 'Presidente Prudente',
         educationLevel: document.getElementById('manual-escolaridade').value,
-        summary: document.getElementById('manual-resumo').value.trim() || 'Cadastrado no balcão da agência.',
+        summary: document.getElementById('manual-resumo').value.trim(),
         status: 'novo',
-        notes: 'Cadastro manual realizado pela recepção da Labore.',
         createdAt: new Date().toISOString(),
         source: 'manual',
       };
 
-      candidates.unshift(novo);
-      salvarDados(candidates);
-      modalManual.classList.add('hidden');
+      candidates = [novo, ...candidates];
+      salvarCandidatos(candidates);
       formCadastroManual.reset();
+      modalManual.classList.add('hidden');
       alert(`Candidato ${novo.name} cadastrado com sucesso!`);
     });
 
+    // ==========================================
+    // 13. IMPORTADOR EM LOTE MULTI-FORMATO
+    // ==========================================
     btnAbrirImportador.addEventListener('click', () => {
-      modalImportador.classList.remove('hidden');
       containerPreview.classList.add('hidden');
-      inputArquivo.value = '';
+      candidatesToImport = [];
+      modalImportador.classList.remove('hidden');
     });
+
     btnFecharImportador.addEventListener('click', () => modalImportador.classList.add('hidden'));
     btnCancelarPreview.addEventListener('click', () => {
       containerPreview.classList.add('hidden');
-      inputArquivo.value = '';
+      candidatesToImport = [];
     });
 
     inputArquivo.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
+      const file = e.target.files[0];
       if (!file) return;
 
-      const ext = file.name.split('.').pop().toLowerCase();
-
-      if (ext === 'csv' || ext === 'txt') {
-        const reader = new FileReader();
-        reader.onload = (ev) => processarTextoCsv(ev.target.result);
-        reader.readAsText(file);
-      } else if (ext === 'xml') {
-        const reader = new FileReader();
-        reader.onload = (ev) => processarXml(ev.target.result);
-        reader.readAsText(file);
-      } else if (ext === 'pdf') {
-        const reader = new FileReader();
-        reader.onload = (ev) => processarTextoPdf(ev.target.result, file.name);
-        reader.readAsText(file);
-      } else if (ext === 'xlsx' || ext === 'xls') {
-        processarPlanilhaExcel(file);
-      } else {
-        alert('Formato não reconhecido. Por favor selecione .xlsx, .xls, .csv, .xml ou .pdf.');
-      }
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const content = event.target.result;
+        if (file.name.endsWith('.xml')) {
+          processarXml(content);
+        } else {
+          processarTextoCsv(content);
+        }
+      };
+      reader.readAsText(file);
     });
 
-    function processarTextoCsv(content) {
-      const lines = content.split(/\r?\n/).filter((l) => l.trim().length > 0);
-      if (lines.length < 2) return alert('Arquivo CSV vazio ou sem dados suficientes.');
+    function processarTextoCsv(texto) {
+      const linhas = texto.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (linhas.length < 2) {
+        alert('O arquivo CSV parece vazio ou sem cabeçalhos.');
+        return;
+      }
 
-      const delimiter = lines[0].includes(';') ? ';' : ',';
-      const rows = [];
+      const separador = linhas[0].includes(';') ? ';' : ',';
+      const cabecalhos = linhas[0].split(separador).map((h) => h.trim().toLowerCase().replace(/["']/g, ''));
 
-      for (let i = 1; i < lines.length; i++) {
-        const parts = lines[i].split(delimiter).map((p) => p.replace(/^"|"$/g, '').trim());
-        if (parts.length >= 2 && parts[0]) {
-          rows.push({
-            name: parts[0] || 'Nome não identificado',
-            targetRole: parts[1] || 'A definir',
-            area: parts[2] || 'Outros',
-            phone: parts[3] || '(18) 99999-0000',
-            email: parts[4] || '',
-            city: parts[5] || 'Presidente Prudente',
+      const parsed = [];
+      for (let i = 1; i < linhas.length; i++) {
+        const colunas = linhas[i].split(separador).map((c) => c.trim().replace(/^["']|["']$/g, ''));
+        if (colunas.length >= 2) {
+          const item = {
+            name: colunas[0] || 'Nome não identificado',
+            targetRole: colunas[1] || 'Cargo a definir',
+            area: colunas[2] || 'Recursos Humanos',
+            phone: colunas[3] || '(18) 99999-0000',
+            email: colunas[4] || '',
+            city: colunas[5] || 'Presidente Prudente',
             educationLevel: 'Ensino Médio',
-            summary: 'Importado via planilha/CSV em lote.',
             status: 'novo',
             source: 'import_csv',
-          });
+          };
+          parsed.push(item);
         }
       }
 
-      exibirPreview(rows);
+      exibirPreview(parsed);
     }
 
-    function processarXml(xmlString) {
-      const parser = new DOMParser();
-      const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
-      const nodes = xmlDoc.querySelectorAll('candidato, curriculo, candidate, item, record');
-      const rows = [];
+    function processarXml(conteudoXml) {
+      try {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(conteudoXml, 'text/xml');
+        const candNodes = xmlDoc.querySelectorAll('candidato, candidate, curriculo');
 
-      nodes.forEach((n) => {
-        const getVal = (tag) => n.querySelector(tag)?.textContent?.trim() || '';
-        const name = getVal('nome') || getVal('name') || getVal('nome_completo');
-        if (name) {
-          rows.push({
-            name,
-            targetRole: getVal('cargo') || getVal('role') || 'A definir',
-            area: getVal('area') || 'Outros',
-            phone: getVal('telefone') || getVal('phone') || getVal('celular') || '(18) 99999-0000',
+        if (candNodes.length === 0) {
+          alert('Nenhuma tag <candidato> ou <curriculo> encontrada no XML.');
+          return;
+        }
+
+        const parsed = [];
+        candNodes.forEach((node) => {
+          const getVal = (tag) => node.querySelector(tag)?.textContent?.trim() || '';
+          parsed.push({
+            name: getVal('nome') || getVal('name') || 'Sem Nome',
+            targetRole: getVal('cargo') || getVal('funcao') || 'A definir',
+            area: getVal('area') || 'Recursos Humanos',
+            phone: getVal('telefone') || getVal('phone') || '(18) 99999-0000',
             email: getVal('email') || '',
-            city: getVal('cidade') || 'Presidente Prudente',
+            city: getVal('cidade') || getVal('city') || 'Presidente Prudente',
+            summary: getVal('resumo') || getVal('experiencia') || '',
             educationLevel: getVal('escolaridade') || 'Ensino Médio',
-            summary: getVal('resumo') || 'Importado via arquivo XML estruturado.',
             status: 'novo',
             source: 'import_xml',
           });
-        }
-      });
+        });
 
-      if (rows.length === 0) {
-        return alert('Nenhum nó de candidato (<candidato> ou <curriculo>) encontrado no XML.');
-      }
-      exibirPreview(rows);
-    }
-
-    function processarTextoPdf(rawText, fileName) {
-      const emailMatch = rawText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-      const phoneMatch = rawText.match(/(?:\(?\d{2}\)?\s*)?(?:9\s*)?\d{4}[-\s]?\d{4}/);
-
-      const cleanName = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
-
-      const row = {
-        name: cleanName,
-        targetRole: 'Candidato Triagem PDF',
-        area: 'Outros',
-        phone: phoneMatch ? phoneMatch[0] : '(18) 99999-0000',
-        email: emailMatch ? emailMatch[0] : 'candidato@email.com',
-        city: 'Presidente Prudente',
-        educationLevel: 'Conforme currículo anexo',
-        summary: `Currículo em PDF importado: ${fileName}`,
-        hasResumeFile: true,
-        resumeFileName: fileName,
-        status: 'novo',
-        source: 'import_pdf',
-      };
-
-      exibirPreview([row]);
-    }
-
-    function processarPlanilhaExcel(file) {
-      if (typeof XLSX === 'undefined') {
-        const script = document.createElement('script');
-        script.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
-        script.onload = () => lerArquivoExcel(file);
-        script.onerror = () => {
-          alert('Não foi possível carregar o parser de Excel. Tente converter para CSV.');
-        };
-        document.head.appendChild(script);
-      } else {
-        lerArquivoExcel(file);
+        exibirPreview(parsed);
+      } catch (err) {
+        alert('Erro ao interpretar o arquivo XML: ' + err.message);
       }
     }
 
-    function lerArquivoExcel(file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const jsonRows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-
-          if (jsonRows.length < 2) return alert('Planilha sem linhas de dados.');
-
-          const rows = [];
-          for (let i = 1; i < jsonRows.length; i++) {
-            const r = jsonRows[i];
-            if (r && r[0]) {
-              rows.push({
-                name: String(r[0] || '').trim(),
-                targetRole: String(r[1] || 'A definir').trim(),
-                area: String(r[2] || 'Outros').trim(),
-                phone: String(r[3] || '(18) 99999-0000').trim(),
-                email: String(r[4] || '').trim(),
-                city: String(r[5] || 'Presidente Prudente').trim(),
-                educationLevel: 'Ensino Médio',
-                summary: 'Importado via planilha Excel (.xlsx)',
-                status: 'novo',
-                source: 'import_excel',
-              });
-            }
-          }
-          exibirPreview(rows);
-        } catch (err) {
-          alert('Erro ao interpretar planilha Excel: ' + err.message);
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function exibirPreview(rows) {
-      candidatesToImport = rows;
-      countPreview.textContent = rows.length;
+    function exibirPreview(lista) {
+      candidatesToImport = lista;
+      countPreview.textContent = lista.length;
       previewTabela.innerHTML = '';
 
-      rows.forEach((r) => {
+      lista.forEach((c) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800';
         tr.innerHTML = `
-          <td class="p-2.5 font-bold text-slate-900 dark:text-white">${r.name}</td>
-          <td class="p-2.5 text-slate-700 dark:text-slate-300">${r.targetRole}</td>
-          <td class="p-2.5 text-slate-500">${r.area}</td>
-          <td class="p-2.5 text-slate-500">${r.phone}</td>
+          <td class="p-2.5 font-bold">${c.name}</td>
+          <td class="p-2.5">${c.targetRole}</td>
+          <td class="p-2.5">${c.area}</td>
+          <td class="p-2.5">${c.phone}</td>
+          <td class="p-2.5">${c.city}</td>
           <td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-[#d86606]">Pronto p/ Importar</span></td>
         `;
         previewTabela.appendChild(tr);
@@ -1322,7 +2267,7 @@ import { LABORE_COMPANY } from '../../lib/types';
       }));
 
       candidates = [...novos, ...candidates];
-      salvarDados(candidates);
+      salvarCandidatos(candidates);
 
       modalImportador.classList.add('hidden');
       alert(`Sucesso! ${novos.length} currículos importados para o banco de dados da Labore.`);
@@ -1361,6 +2306,7 @@ Patricia Helena Souza;Analista de Recrutamento & Seleção;Recursos Humanos;(18)
       processarXml(demoXml);
     });
 
+    // Iniciar aplicação
     checkAuth();
   </script>
 </Layout>

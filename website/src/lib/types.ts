@@ -39,9 +39,27 @@ export interface Candidate {
   resumeFileName?: string;
   resumeRawText?: string;
   status: CandidateStatus;
+  jobId?: string; // Vínculo com a Vaga no Kanban ATS
+  kanbanStage?: 'triagem' | 'entrevista' | 'cliente' | 'aso' | 'contratado';
   notes?: string;
   createdAt: string;
   source: 'portal_web' | 'manual' | 'import_excel' | 'import_csv' | 'import_xml' | 'import_pdf';
+}
+
+export interface JobOpening {
+  id: string;
+  title: string;
+  companyName: string;
+  area: CandidateArea | string;
+  location: string;
+  type: string;
+  salary: string;
+  description: string;
+  requirements: string[];
+  mandatoryNRs?: string[];
+  status: 'aberta' | 'em_selecao' | 'fechada' | 'pausada';
+  deadline?: string;
+  createdAt: string;
 }
 
 export interface CompanyInfo {
@@ -57,19 +75,8 @@ export interface CompanyInfo {
   whatsappClean: string;
   email: string;
   workingHours: string;
+  mapsUrl?: string;
 }
 
-export const LABORE_COMPANY: CompanyInfo = {
-  name: 'Labore Recursos Humanos e Engenharia',
-  tradeName: 'Labore RH & Engenharia',
-  address: 'R. José Bongiovani, 538',
-  neighborhood: 'Vila Liberdade',
-  city: 'Presidente Prudente',
-  state: 'SP',
-  cep: '19050-680',
-  phone: '(18) 3221-0105',
-  whatsapp: '(18) 3221-0105',
-  whatsappClean: '551832210105',
-  email: 'contato@laborerh.com.br',
-  workingHours: 'Segunda a Sexta: 08h às 18h',
-};
+// Re-exporta a configuração mestre da agência
+export { AGENCY_CONFIG, LABORE_COMPANY } from '../config/site.config';

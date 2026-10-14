@@ -1,0 +1,101 @@
+/**
+ * CONFIGURAÇÃO MATRIZ DA AGÊNCIA (WHITE-LABEL CONFIG)
+ * ===================================================
+ * Para criar uma nova instalação de cliente, basta alterar os dados
+ * deste arquivo e apontar para o logo correspondente.
+ */
+
+export interface SiteThemeConfig {
+  logoUrl: string;
+  logoAlt: string;
+  brandName: string;
+  subtitleLine1: string;
+  subtitleLine2: string;
+  colors: {
+    primary: string;      // Azul Royal / Governança / Ações RH (#0284c7)
+    secondary: string;    // Laranja Âmbar / Engenharia / Destaque (#E16302)
+    accent: string;       // Verde / Carreiras / Status (#559e0d)
+    highlight: string;    // Amarelo Luminoso (#FDE407)
+    navy: string;         // Azul-Marinho Profundo / Títulos (#091e3a)
+  };
+}
+
+export interface AgencyConfig {
+  id: string;
+  name: string;
+  tradeName: string;
+  cnpj: string;
+  address: string;
+  neighborhood: string;
+  city: string;
+  state: string;
+  cep: string;
+  phone: string;
+  whatsapp: string;
+  whatsappClean: string;
+  email: string;
+  workingHours: string;
+  mapsUrl: string;
+  features: {
+    engineeringSST: boolean;   // Habilita módulo de SST / Laudos / eSocial
+    kanbanATS: boolean;        // Habilita pipeline de vagas no painel
+    batchImport: boolean;      // Habilita importador Excel/XML/CSV/PDF
+    deskRegistration: boolean; // Habilita cadastro manual de balcão
+  };
+  theme: SiteThemeConfig;
+}
+
+export const AGENCY_CONFIG: AgencyConfig = {
+  id: 'labore-prudente',
+  name: 'Labore Recursos Humanos e Engenharia',
+  tradeName: 'LABORE',
+  cnpj: '00.000.000/0001-00',
+  address: 'R. José Bongiovani, 538',
+  neighborhood: 'Vila Liberdade',
+  city: 'Presidente Prudente',
+  state: 'SP',
+  cep: '19050-680',
+  phone: '(18) 3221-0105',
+  whatsapp: '(18) 3221-0105',
+  whatsappClean: '551832210105',
+  email: 'contato@laborerh.com.br',
+  workingHours: 'Segunda a Sexta: 08h às 18h',
+  mapsUrl: 'https://maps.google.com/?q=R.+Jos%C3%A9+Bongiovani,+538+-+Vila+Liberdade,+Pres.+Prudente+-+SP,+19050-680',
+  features: {
+    engineeringSST: true,
+    kanbanATS: true,
+    batchImport: true,
+    deskRegistration: true,
+  },
+  theme: {
+    logoUrl: '/logo-labore-transparent.png',
+    logoAlt: 'Labore Recursos Humanos e Engenharia Logo',
+    brandName: 'LABORE',
+    subtitleLine1: 'Recursos Humanos',
+    subtitleLine2: '& Engenharia',
+    colors: {
+      primary: '#0284c7',
+      secondary: '#E16302',
+      accent: '#559e0d',
+      highlight: '#FDE407',
+      navy: '#091e3a',
+    },
+  },
+};
+
+// Compatibilidade retroativa para componentes existentes
+export const LABORE_COMPANY = {
+  name: AGENCY_CONFIG.name,
+  tradeName: AGENCY_CONFIG.tradeName,
+  address: AGENCY_CONFIG.address,
+  neighborhood: AGENCY_CONFIG.neighborhood,
+  city: AGENCY_CONFIG.city,
+  state: AGENCY_CONFIG.state,
+  cep: AGENCY_CONFIG.cep,
+  phone: AGENCY_CONFIG.phone,
+  whatsapp: AGENCY_CONFIG.whatsapp,
+  whatsappClean: AGENCY_CONFIG.whatsappClean,
+  email: AGENCY_CONFIG.email,
+  workingHours: AGENCY_CONFIG.workingHours,
+  mapsUrl: AGENCY_CONFIG.mapsUrl,
+};

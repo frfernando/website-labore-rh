@@ -785,6 +785,17 @@ import { LABORE_COMPANY } from '../../lib/types';
             >
               🩺 Emitir Guia ASO
             </button>
+            <a
+              id="btn-baixar-curriculo-pdf"
+              href="#"
+              download="curriculo.pdf"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition"
+            >
+              <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Baixar PDF Original
+            </a>
             <button
               id="btn-imprimir-dossie"
 
@@ -2847,6 +2858,17 @@ import { LABORE_COMPANY } from '../../lib/types';
 
       const cleanPhone = (cand.phone || '').replace(/\D/g, '');
       btnWhatsappDossie.href = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${cand.name}, aqui é da Labore RH e Engenharia sobre seu currículo cadastrado.`)}`;
+
+      const btnBaixarPdf = document.getElementById('btn-baixar-curriculo-pdf');
+      if (btnBaixarPdf) {
+        if (cand.resumeFile && cand.resumeFile.data) {
+          btnBaixarPdf.href = cand.resumeFile.data;
+          btnBaixarPdf.download = cand.resumeFile.name || "curriculo.pdf";
+          btnBaixarPdf.classList.remove('hidden');
+        } else {
+          btnBaixarPdf.classList.add('hidden');
+        }
+      }
 
       modalDossie.classList.remove('hidden');
     }

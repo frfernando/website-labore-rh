@@ -1,0 +1,596 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LABORE_COMPANY, AGENCY_CONFIG } from '../../lib/types';
+---
+
+<Layout
+  title={`Vagas de Emprego em Presidente Prudente | ${LABORE_COMPANY.name}`}
+  description="Confira as oportunidades de emprego abertas na Labore RH e Engenharia em Presidente Prudente e região. Vagas CLT, Estágios e Técnicas."
+>
+  <div class="min-h-screen bg-slate-50 dark:bg-slate-950 py-10 px-4 sm:px-6 lg:px-8">
+
+    <!-- Topo Hero da Vitrine de Vagas -->
+    <div class="max-w-6xl mx-auto text-center space-y-4 mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 text-[#0284c7] dark:bg-sky-950/80 dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800">
+        <span class="w-2 h-2 rounded-full bg-[#0284c7] animate-ping"></span>
+        Oportunidades em Aberto • Presidente Prudente & Região
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+        Encontre sua Próxima Oportunidade Profissional
+      </h1>
+      <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Processos seletivos transparentes e humanizados na {LABORE_COMPANY.name}. Candidate-se em menos de 2 minutos com seu currículo em PDF.
+      </p>
+
+      <!-- Barra de Filtros e Busca em Tempo Real -->
+      <div class="max-w-4xl mx-auto mt-8 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
+          <!-- Busca -->
+          <div class="sm:col-span-5 relative">
+            <input
+              type="text"
+              id="busca-vaga"
+              placeholder="Cargo, palavra-chave, cidade..."
+              class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Área -->
+          <div class="sm:col-span-4">
+            <select
+              id="filtro-vaga-area"
+              class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="all">Todas as Áreas</option>
+              <option value="Segurança do Trabalho (SST)">Segurança do Trabalho (SST)</option>
+              <option value="Recursos Humanos">Recursos Humanos</option>
+              <option value="Operacional / Logística">Operacional / Logística</option>
+              <option value="Engenharia Civil / Produção">Engenharia Civil / Produção</option>
+              <option value="Administrativo / Financeiro">Administrativo / Financeiro</option>
+              <option value="Comercial / Vendas">Comercial / Vendas</option>
+              <option value="Tecnologia / TI">Tecnologia / TI</option>
+            </select>
+          </div>
+
+          <!-- Tipo -->
+          <div class="sm:col-span-3">
+            <select
+              id="filtro-vaga-tipo"
+              class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="all">Qualquer Regime</option>
+              <option value="CLT">CLT Efetivo</option>
+              <option value="Estágio">Estágio</option>
+              <option value="Temporário">Temporário</option>
+              <option value="PJ">PJ / Prestador</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span>Mostrando <strong id="vagas-count-visiveis" class="text-slate-900 dark:text-white font-bold">0</strong> vagas abertas</span>
+          <a href="/cadastrar-curriculo" class="text-[#0284c7] hover:underline font-semibold">
+            Não encontrou sua vaga? Envie para o Banco Geral →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grade de Cards de Vagas -->
+    <div class="max-w-6xl mx-auto">
+      <div id="vagas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+
+      <!-- Estado Vazio -->
+      <div id="vagas-vazio" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+        <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-base">Nenhuma vaga encontrada para esta busca</h3>
+        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+          Tente remover os filtros selecionados ou cadastre seu currículo diretamente em nosso Banco de Talentos Geral.
+        </p>
+        <a href="/cadastrar-curriculo" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition">
+          Cadastrar no Banco de Talentos
+        </a>
+      </div>
+    </div>
+
+    <!-- MODAL DE CANDIDATURA DIRETA NA VAGA SELECIONADA -->
+    <div id="modal-candidatura" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+
+        <!-- Topo da Modal -->
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <span id="modal-vaga-badge-area" class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#0284c7] dark:bg-sky-950 dark:text-sky-300">
+              Área
+            </span>
+            <h2 id="modal-vaga-titulo" class="text-xl font-black text-slate-900 dark:text-white mt-1">
+              Título da Vaga
+            </h2>
+            <p id="modal-vaga-subtitulo" class="text-xs text-slate-500 mt-0.5">
+              Empresa Contratante • Presidente Prudente - SP
+            </p>
+          </div>
+          <button id="btn-fechar-modal-candidatura" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg text-lg">
+            ✕
+          </button>
+        </div>
+
+        <!-- Detalhes Rápidos da Vaga -->
+        <div class="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase font-bold">Salário Oferecido:</span>
+              <strong id="modal-vaga-salario" class="text-emerald-700 dark:text-emerald-400 font-black">R$ 0,00</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase font-bold">Tipo de Contrato:</span>
+              <span id="modal-vaga-tipo" class="font-bold text-slate-800 dark:text-slate-200">CLT</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px] uppercase font-bold">Local de Trabalho:</span>
+              <span id="modal-vaga-local" class="font-medium text-slate-800 dark:text-slate-200">Presidente Prudente</span>
+            </div>
+          </div>
+
+          <div id="modal-vaga-nrs-container" class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+            <!-- Badges de NRs -->
+          </div>
+
+          <p id="modal-vaga-desc" class="text-slate-600 dark:text-slate-300 text-[11px] leading-relaxed pt-1">
+            Descrição da oportunidade.
+          </p>
+        </div>
+
+        <!-- Formulário de Inscrição Direta -->
+        <form id="form-candidatura-direta" class="space-y-4 text-xs">
+          <h3 class="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
+            Preencha seus dados para concorrer a esta vaga:
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nome Completo *</label>
+              <input type="text" id="cand-nome" required placeholder="Ex: Lucas Ferreira dos Santos" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">WhatsApp / Telefone *</label>
+              <input type="tel" id="cand-telefone" required placeholder="(18) 99999-9999" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">E-mail *</label>
+              <input type="email" id="cand-email" required placeholder="seu.email@exemplo.com" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">CPF (apenas números) *</label>
+              <input type="text" id="cand-cpf" required placeholder="000.000.000-00" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white font-mono" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Cidade onde reside *</label>
+              <input type="text" id="cand-cidade" required value="Presidente Prudente" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Escolaridade</label>
+              <select id="cand-escolaridade" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <option value="Ensino Médio Completo">Ensino Médio Completo</option>
+                <option value="Ensino Técnico Completo">Ensino Técnico Completo</option>
+                <option value="Superior Cursando">Superior Cursando</option>
+                <option value="Superior Completo">Superior Completo</option>
+                <option value="Pós-Graduação">Pós-Graduação</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Pretensão Salarial</label>
+              <input type="text" id="cand-salario" placeholder="Ex: R$ 3.500,00 ou A combinar" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <!-- UPLOAD REAL DE ARQUIVO PDF DE CURRÍCULO -->
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                Anexar Currículo em PDF ou Word (Opcional, mas altamente recomendado)
+              </label>
+              <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center hover:border-[#0284c7] transition bg-slate-50/50 dark:bg-slate-800/40">
+                <input type="file" id="cand-arquivo-pdf" accept=".pdf, .docx, .doc" class="hidden" />
+                <label for="cand-arquivo-pdf" class="cursor-pointer block space-y-1">
+                  <svg class="w-8 h-8 text-[#0284c7] mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                  </svg>
+                  <span id="label-arquivo-nome" class="font-bold text-slate-700 dark:text-slate-300 block">
+                    Clique aqui para selecionar seu PDF
+                  </span>
+                  <span class="text-[10px] text-slate-400 block">Arquivos até 5MB (.pdf ou .docx)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Resumo das Principais Experiências</label>
+              <textarea id="cand-resumo" rows="2" placeholder="Empresas onde atuou, cursos de NR realizados e principais entregas..." class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"></textarea>
+            </div>
+
+            <!-- Termo LGPD -->
+            <div class="sm:col-span-2 pt-1">
+              <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-600 dark:text-slate-400">
+                <input type="checkbox" id="cand-termo-lgpd" required class="rounded text-[#0284c7] mt-0.5" />
+                <span>
+                  Autorizo expressamente a <strong>{LABORE_COMPANY.name}</strong> a armazenar e processar meus dados pessoais para fins de participação em processos seletivos desta e de futuras oportunidades de emprego, nos termos da Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <button type="button" id="btn-cancelar-candidatura" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300 font-semibold">
+              Voltar
+            </button>
+            <button type="submit" id="btn-submeter-candidatura" class="px-6 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold shadow-md transition">
+              Confirmar Candidatura
+            </button>
+          </div>
+        </form>
+
+        <!-- Tela de Sucesso após Envio -->
+        <div id="candidatura-sucesso" class="hidden text-center py-8 space-y-3">
+          <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
+            ✓
+          </div>
+          <h3 class="text-xl font-black text-slate-900 dark:text-white">
+            Candidatura Enviada com Sucesso!
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+            Seu currículo foi registrado diretamente na etapa de triagem da equipe de recrutamento da Labore.
+          </p>
+          <div class="p-3 bg-sky-50 dark:bg-sky-950/60 rounded-xl border border-sky-200 dark:border-sky-900 max-w-sm mx-auto text-xs text-sky-900 dark:text-sky-200">
+            Protocolo de Inscrição:<br />
+            <strong class="font-mono text-sm" id="sucesso-protocolo">LABORE-2026-X9A2</strong>
+          </div>
+          <div class="pt-2">
+            <button type="button" id="btn-concluir-sucesso" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+              Concluir e Ver Mais Vagas
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script is:inline>
+    const JOBS_STORAGE_KEY = 'labore_jobs_v1';
+    const STORAGE_KEY = 'labore_candidates_v1';
+
+    let allJobs = [];
+    let activeModalVaga = null;
+    let selectedPdfBase64 = null;
+    let selectedPdfMeta = null;
+
+    // DOM Elements
+    const vagasGrid = document.getElementById('vagas-grid');
+    const vagasVazio = document.getElementById('vagas-vazio');
+    const vagasCountVisiveis = document.getElementById('vagas-count-visiveis');
+    const buscaVaga = document.getElementById('busca-vaga');
+    const filtroArea = document.getElementById('filtro-vaga-area');
+    const filtroTipo = document.getElementById('filtro-vaga-tipo');
+
+    // Modal Candidatura
+    const modalCandidatura = document.getElementById('modal-candidatura');
+    const btnFecharModal = document.getElementById('btn-fechar-modal-candidatura');
+    const btnCancelar = document.getElementById('btn-cancelar-candidatura');
+    const formCandidatura = document.getElementById('form-candidatura-direta');
+    const candidaturaSucesso = document.getElementById('candidatura-sucesso');
+    const sucessoProtocolo = document.getElementById('sucesso-protocolo');
+    const btnConcluirSucesso = document.getElementById('btn-concluir-sucesso');
+
+    // Modal Vaga Info Elements
+    const modalVagaBadgeArea = document.getElementById('modal-vaga-badge-area');
+    const modalVagaTitulo = document.getElementById('modal-vaga-titulo');
+    const modalVagaSubtitulo = document.getElementById('modal-vaga-subtitulo');
+    const modalVagaSalario = document.getElementById('modal-vaga-salario');
+    const modalVagaTipo = document.getElementById('modal-vaga-tipo');
+    const modalVagaLocal = document.getElementById('modal-vaga-local');
+    const modalVagaNrsContainer = document.getElementById('modal-vaga-nrs-container');
+    const modalVagaDesc = document.getElementById('modal-vaga-desc');
+
+    // Upload File
+    const inputArquivoPdf = document.getElementById('cand-arquivo-pdf');
+    const labelArquivoNome = document.getElementById('label-arquivo-nome');
+
+    function carregarVagas() {
+      try {
+        const raw = localStorage.getItem(JOBS_STORAGE_KEY);
+        if (raw) {
+          allJobs = JSON.parse(raw);
+        } else {
+          allJobs = getSeedJobsDefault();
+          localStorage.setItem(JOBS_STORAGE_KEY, JSON.stringify(allJobs));
+        }
+      } catch (err) {
+        allJobs = getSeedJobsDefault();
+      }
+
+      renderizarVagas();
+    }
+
+    function getSeedJobsDefault() {
+      return [
+        {
+          id: 'job-001',
+          title: 'Técnico em Segurança do Trabalho',
+          companyName: 'Construtora Constrix',
+          area: 'Segurança do Trabalho (SST)',
+          location: 'Presidente Prudente - SP',
+          type: 'CLT Efetivo',
+          salary: 'R$ 3.850,00 + Benefícios',
+          mandatoryNRs: ['NR-35', 'NR-18', 'NR-33'],
+          status: 'aberta',
+          deadline: '2026-10-30',
+          description: 'Acompanhamento diário de canteiro de obras verticais, liberação de Permissões de Trabalho (PT), DDS e gestão de EPIs.',
+          createdAt: '2026-10-05T08:00:00Z',
+        },
+        {
+          id: 'job-002',
+          title: 'Operador de Empilhadeira e Logística',
+          companyName: 'Usina Cocal / Logística',
+          area: 'Operacional / Logística',
+          location: 'Região de Presidente Prudente',
+          type: 'CLT Efetivo',
+          salary: 'R$ 2.650,00 + Turnos',
+          mandatoryNRs: ['NR-11', 'NR-12'],
+          status: 'aberta',
+          deadline: '2026-10-25',
+          description: 'Movimentação e estocagem de insumos industriais e defensivos agrícolas com empilhadeira GLP/elétrica.',
+          createdAt: '2026-10-07T10:00:00Z',
+        },
+        {
+          id: 'job-003',
+          title: 'Analista de Recursos Humanos Pleno',
+          companyName: 'Grupo Matsuda',
+          area: 'Recursos Humanos',
+          location: 'Álvares Machado / Prudente',
+          type: 'CLT Efetivo',
+          salary: 'R$ 4.200,00',
+          mandatoryNRs: [],
+          status: 'aberta',
+          deadline: '2026-11-05',
+          description: 'Condução completa de processos seletivos por competência, testes comportamentais DISC e integração.',
+          createdAt: '2026-10-09T14:30:00Z',
+        },
+      ];
+    }
+
+    function renderizarVagas() {
+      const termo = buscaVaga.value.toLowerCase().trim();
+      const areaFiltro = filtroArea.value;
+      const tipoFiltro = filtroTipo.value;
+
+      // Filtra apenas vagas abertas
+      const filtradas = allJobs.filter((v) => {
+        if (v.status !== 'aberta') return false;
+
+        if (termo) {
+          const txt = `${v.title} ${v.companyName} ${v.location} ${v.area} ${v.description || ''}`.toLowerCase();
+          if (!txt.includes(termo)) return false;
+        }
+
+        if (areaFiltro !== 'all' && v.area !== areaFiltro) return false;
+        if (tipoFiltro !== 'all' && !v.type.toLowerCase().includes(tipoFiltro.toLowerCase())) return false;
+
+        return true;
+      });
+
+      vagasCountVisiveis.textContent = filtradas.length;
+      vagasGrid.innerHTML = '';
+
+      if (filtradas.length === 0) {
+        vagasVazio.classList.remove('hidden');
+      } else {
+        vagasVazio.classList.add('hidden');
+
+        filtradas.forEach((v) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4';
+
+          const nrs = v.mandatoryNRs || [];
+
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-[#0284c7] dark:bg-sky-950 dark:text-sky-300">
+                  ${v.area}
+                </span>
+                <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  ${v.type}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                  ${v.title}
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  ${v.companyName} • ${v.location}
+                </p>
+              </div>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                ${v.description || 'Processo seletivo aberto para profissionais qualificados.'}
+              </p>
+
+              ${nrs.length > 0 ? `
+                <div class="flex flex-wrap gap-1 pt-1">
+                  ${nrs.map((nr) => `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-50 text-[#d86606] border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-300">${nr}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-slate-400 uppercase font-bold block">Remuneração:</span>
+                <strong class="text-xs font-black text-slate-900 dark:text-white">${v.salary || 'A combinar'}</strong>
+              </div>
+
+              <button
+                type="button"
+                class="btn-abrir-candidatura px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-sm transition"
+                data-id="${v.id}"
+              >
+                Candidatar-se →
+              </button>
+            </div>
+          `;
+
+          vagasGrid.appendChild(card);
+        });
+
+        // Eventos nos botões de candidatura
+        document.querySelectorAll('.btn-abrir-candidatura').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const vagaId = btn.getAttribute('data-id');
+            abrirModalCandidaturaVaga(vagaId);
+          });
+        });
+      }
+    }
+
+    function abrirModalCandidaturaVaga(vagaId) {
+      const vaga = allJobs.find((v) => v.id === vagaId);
+      if (!vaga) return;
+
+      activeModalVaga = vaga;
+
+      modalVagaBadgeArea.textContent = vaga.area;
+      modalVagaTitulo.textContent = vaga.title;
+      modalVagaSubtitulo.textContent = `${vaga.companyName} • ${vaga.location}`;
+      modalVagaSalario.textContent = vaga.salary || 'A combinar';
+      modalVagaTipo.textContent = vaga.type;
+      modalVagaLocal.textContent = vaga.location;
+      modalVagaDesc.textContent = vaga.description || '';
+
+      modalVagaNrsContainer.innerHTML = '';
+      if (vaga.mandatoryNRs && vaga.mandatoryNRs.length > 0) {
+        vaga.mandatoryNRs.forEach((nr) => {
+          const sp = document.createElement('span');
+          sp.className = 'px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 text-[#d86606] dark:bg-amber-950 dark:text-amber-300';
+          sp.textContent = `Exige: ${nr}`;
+          modalVagaNrsContainer.appendChild(sp);
+        });
+      }
+
+      formCandidatura.classList.remove('hidden');
+      candidaturaSucesso.classList.add('hidden');
+      formCandidatura.reset();
+      selectedPdfBase64 = null;
+      selectedPdfMeta = null;
+      labelArquivoNome.textContent = 'Clique aqui para selecionar seu PDF';
+
+      modalCandidatura.classList.remove('hidden');
+    }
+
+    // Leitura real do Arquivo PDF e conversão em Base64
+    inputArquivoPdf.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert('O arquivo selecionado é maior que 5MB. Escolha um arquivo menor.');
+        inputArquivoPdf.value = '';
+        return;
+      }
+
+      labelArquivoNome.textContent = `📄 ${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        selectedPdfBase64 = event.target.result;
+        selectedPdfMeta = {
+          fileName: file.name,
+          fileSize: `${Math.round(file.size / 1024)} KB`,
+          fileType: file.type,
+          uploadedAt: new Date().toISOString(),
+        };
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Submissão da Candidatura
+    formCandidatura.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!activeModalVaga) return;
+
+      const protocolo = `LABORE-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+
+      const novoCandidato = {
+        id: 'cand-web-' + Date.now().toString(36),
+        name: document.getElementById('cand-nome').value.trim(),
+        phone: document.getElementById('cand-telefone').value.trim(),
+        email: document.getElementById('cand-email').value.trim(),
+        cpf: document.getElementById('cand-cpf').value.trim(),
+        city: document.getElementById('cand-cidade').value.trim() || 'Presidente Prudente',
+        educationLevel: document.getElementById('cand-escolaridade').value,
+        salaryExpectation: document.getElementById('cand-salario').value.trim() || 'A combinar',
+        summary: document.getElementById('cand-resumo').value.trim(),
+        area: activeModalVaga.area,
+        targetRole: activeModalVaga.title,
+        jobId: activeModalVaga.id,
+        kanbanStage: 'triagem', // Ingressa automaticamente na 1. Triagem do ATS
+        status: 'novo',
+        protocolo: protocolo,
+        lgpdConsent: {
+          accepted: true,
+          acceptedAt: new Date().toISOString(),
+          version: '1.0',
+        },
+        resumeFile: selectedPdfBase64 ? {
+          data: selectedPdfBase64,
+          name: selectedPdfMeta.fileName,
+          size: selectedPdfMeta.fileSize,
+        } : null,
+        createdAt: new Date().toISOString(),
+        source: 'portal_web',
+      };
+
+      // Grava no localStorage para sincronizar imediatamente com o Cockpit Admin
+      try {
+        let existingCandidates = [];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) existingCandidates = JSON.parse(raw);
+        existingCandidates = [novoCandidato, ...existingCandidates];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existingCandidates));
+      } catch (err) {
+        console.error('Erro ao gravar candidato:', err);
+      }
+
+      // Exibe tela de sucesso
+      sucessoProtocolo.textContent = protocolo;
+      formCandidatura.classList.add('hidden');
+      candidaturaSucesso.classList.remove('hidden');
+    });
+
+    // Eventos de fechamento da modal
+    btnFecharModal.addEventListener('click', () => modalCandidatura.classList.add('hidden'));
+    btnCancelar.addEventListener('click', () => modalCandidatura.classList.add('hidden'));
+    btnConcluirSucesso.addEventListener('click', () => modalCandidatura.classList.add('hidden'));
+
+    // Filtros
+    buscaVaga.addEventListener('input', renderizarVagas);
+    filtroArea.addEventListener('change', renderizarVagas);
+    filtroTipo.addEventListener('change', renderizarVagas);
+
+    // Inicialização
+    carregarVagas();
+  </script>
+</Layout>

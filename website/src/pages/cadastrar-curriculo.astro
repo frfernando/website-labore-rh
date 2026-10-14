@@ -390,6 +390,28 @@ import { LABORE_COMPANY } from '../lib/types';
   </div>
 
   <script is:inline>
+    // Pre-preenchimento automático inteligente de cargo e área se vierem via URL
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const cargoParam = params.get('cargo');
+      const areaParam = params.get('area');
+      if (cargoParam) {
+        const cargoInput = document.getElementById('cargoPretendido');
+        if (cargoInput) cargoInput.value = cargoParam;
+      }
+      if (areaParam) {
+        const areaSelect = document.getElementById('area');
+        if (areaSelect) {
+          for (let i = 0; i < areaSelect.options.length; i++) {
+            if (areaSelect.options[i].value.toLowerCase().includes(areaParam.toLowerCase())) {
+              areaSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+    });
+
     const form = document.getElementById('form-candidato');
     const sucessoContainer = document.getElementById('sucesso-container');
     const protocoloEl = document.getElementById('protocolo-id');

@@ -14,14 +14,14 @@ const { siteName = 'LABORE' } = Astro.props;
     <div class="mx-auto max-w-7xl flex items-center justify-between">
       <div class="flex items-center gap-6">
         <span class="inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3.5 h-3.5 text-[#e07000]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
           {LABORE_COMPANY.address} - {LABORE_COMPANY.neighborhood}, Presidente Prudente - SP
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3.5 h-3.5 text-[#50a020]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
           {LABORE_COMPANY.phone}
@@ -30,7 +30,7 @@ const { siteName = 'LABORE' } = Astro.props;
       <div class="flex items-center gap-4">
         <span>Atendimento: Seg a Sex 08h às 18h</span>
         <a href="/admin" class="hover:text-amber-400 transition font-medium inline-flex items-center gap-1">
-          <svg class="w-3 h-3 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-3 h-3 text-[#e07000]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           Acesso Restrito RH
@@ -40,36 +40,42 @@ const { siteName = 'LABORE' } = Astro.props;
   </div>
 
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <!-- Logotipo Oficial Labore RH & Engenharia -->
-    <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg p-1">
-      <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-amber-600 text-white flex items-center justify-center font-black text-xl shadow-md group-hover:scale-105 transition-transform">
-        L
+    <!-- Logotipo Oficial Labore RH & Engenharia com a imagem real do Logo -->
+    <a href="/" class="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-[#0090d0] rounded-xl p-1">
+      <div class="relative flex items-center justify-center p-1 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm group-hover:shadow transition">
+        <img
+          src="/logo-labore-transparent.png"
+          alt="Labore Recursos Humanos e Engenharia Logo"
+          class="h-10 w-auto object-contain transition-transform group-hover:scale-105"
+          width="40"
+          height="48"
+        />
       </div>
       <div class="flex flex-col">
-        <span class="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white leading-none">
+        <span class="font-black text-2xl tracking-tight text-slate-900 dark:text-white leading-none">
           {siteName}
         </span>
-        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wider uppercase mt-1">
-          RH & Engenharia de Segurança
+        <span class="text-[11px] font-bold tracking-wider uppercase mt-1">
+          <span class="text-[#0090d0]">Recursos Humanos</span> <span class="text-[#e07000]">&</span> <span class="text-[#50a020]">Engenharia</span>
         </span>
       </div>
     </a>
 
     <!-- Navegação Desktop -->
     <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700 dark:text-slate-300">
-      <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Início</a>
-      <a href="/#sobre" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Sobre Nós</a>
-      <a href="/#servicos-rh" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Recursos Humanos</a>
-      <a href="/#engenharia-sst" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Engenharia & SST</a>
-      <a href="/#vagas" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Vagas Abertas</a>
-      <a href="/#contato" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Contato</a>
+      <a href="/" class="hover:text-[#0090d0] dark:hover:text-[#38bdf8] transition">Início</a>
+      <a href="/#sobre" class="hover:text-[#0090d0] dark:hover:text-[#38bdf8] transition">Sobre Nós</a>
+      <a href="/#servicos-rh" class="hover:text-[#0090d0] dark:hover:text-[#38bdf8] transition">Recursos Humanos</a>
+      <a href="/#engenharia-sst" class="hover:text-[#e07000] dark:hover:text-[#fed7aa] transition">Engenharia & SST</a>
+      <a href="/#vagas" class="hover:text-[#50a020] dark:hover:text-[#d9f99d] transition">Vagas Abertas</a>
+      <a href="/#contato" class="hover:text-[#0090d0] dark:hover:text-[#38bdf8] transition">Contato</a>
     </nav>
 
     <!-- Botões de Ação no Header -->
     <div class="flex items-center gap-3">
       <a
         href="/admin"
-        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-slate-700 hover:text-blue-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg text-slate-700 hover:text-[#0090d0] hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
         title="Painel de Controle Administrativo Labore"
       >
         <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -80,7 +86,7 @@ const { siteName = 'LABORE' } = Astro.props;
 
       <a
         href="/cadastrar-curriculo"
-        class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:shadow transition transform active:scale-95"
+        class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0090d0] via-[#0284c7] to-[#0369a1] hover:from-[#0284c7] hover:to-[#0c4a6e] px-4 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg transition transform active:scale-95"
       >
         <svg class="w-4 h-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />

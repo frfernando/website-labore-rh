@@ -142,6 +142,53 @@ import { LABORE_COMPANY } from '../../lib/types';
         >
           Entrar no Painel RH & ATS
         </button>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 text-center">
+            Acesso Rápido por Perfil (RBAC Multiusuário):
+          </p>
+          <div class="grid grid-cols-2 gap-2 text-left">
+            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:border-purple-800 transition" data-email="admin@laborerh.com.br">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">CS</span>
+                <div>
+                  <p class="text-xs font-black text-purple-950 dark:text-purple-200 leading-tight">Dra. Camila</p>
+                  <p class="text-[10px] text-purple-700 dark:text-purple-400 font-bold">👑 Diretoria Geral</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:border-sky-800 transition" data-email="recrutamento@laborerh.com.br">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">MS</span>
+                <div>
+                  <p class="text-xs font-black text-sky-950 dark:text-sky-200 leading-tight">Mariana Souza</p>
+                  <p class="text-[10px] text-sky-700 dark:text-sky-400 font-bold">👩‍💼 Recrutadora R&S</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 transition" data-email="sst@laborerh.com.br">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">PR</span>
+                <div>
+                  <p class="text-xs font-black text-emerald-950 dark:text-emerald-200 leading-tight">Dr. Paulo Rogério</p>
+                  <p class="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">🏥 Médico SST</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-800 transition" data-email="recepcao@laborerh.com.br">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">AP</span>
+                <div>
+                  <p class="text-xs font-black text-amber-950 dark:text-amber-200 leading-tight">Ana Paula</p>
+                  <p class="text-[10px] text-amber-700 dark:text-amber-400 font-bold">📋 Recepção Balcão</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
       </form>
     </div>
 
@@ -199,6 +246,30 @@ import { LABORE_COMPANY } from '../../lib/types';
             </svg>
             Exportar
           </button>
+
+          <!-- Bloco RBAC: Operador Ativo & Perfil Switcher -->
+          <div class="flex items-center gap-2.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div id="rbac-user-avatar" class="w-7 h-7 rounded-lg bg-purple-700 text-white font-black text-xs flex items-center justify-center shrink-0">
+              CS
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5">
+                <span id="rbac-user-name" class="text-xs font-black text-slate-900 dark:text-white leading-tight">Dra. Camila Silveira</span>
+                <span id="rbac-user-badge" class="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200 dark:bg-purple-900/40 dark:text-purple-300">
+                  Diretoria
+                </span>
+              </div>
+              <span id="rbac-user-desc" class="text-[10px] text-slate-500 dark:text-slate-400">Acesso Irrestrito • Finanças & R&S</span>
+            </div>
+            <div class="pl-2 border-l border-slate-200 dark:border-slate-700">
+              <select id="select-user-switcher" class="text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 text-slate-800 dark:text-slate-200 font-bold outline-none cursor-pointer hover:border-corporate-900 transition">
+                <option value="admin@laborerh.com.br">👑 Dra. Camila (Diretoria)</option>
+                <option value="recrutamento@laborerh.com.br">👩‍💼 Mariana (Recrutadora)</option>
+                <option value="sst@laborerh.com.br">🏥 Dr. Paulo (Médico SST)</option>
+                <option value="recepcao@laborerh.com.br">📋 Ana Paula (Recepção)</option>
+              </select>
+            </div>
+          </div>
 
           <button
             id="btn-logout"
@@ -2280,6 +2351,58 @@ import { LABORE_COMPANY } from '../../lib/types';
     const ACTIVE_JOB_KEY = 'labore_active_job_v1';
     const ACTIVE_VIEW_KEY = 'labore_admin_view_v1';
     const AUTH_KEY = 'labore_admin_logged_v1';
+    const RBAC_USER_KEY = 'labore_rbac_user_v2';
+
+    const USUARIOS_SISTEMA = {
+      'admin@laborerh.com.br': {
+        email: 'admin@laborerh.com.br',
+        nome: 'Dra. Camila Silveira',
+        cargo: 'Diretoria Geral & Sócia',
+        role: 'diretoria',
+        badgeText: 'Diretoria',
+        badgeClass: 'px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-purple-100 text-purple-800 border border-purple-200 dark:bg-purple-900/40 dark:text-purple-300',
+        avatar: 'CS',
+        avatarBg: 'bg-purple-700',
+        desc: 'Acesso Irrestrito • Finanças & R&S',
+        permissoes: ['banco', 'kanban', 'financeiro', 'cadastrar_balcao', 'importar', 'exportar', 'aso', 'shortlist']
+      },
+      'recrutamento@laborerh.com.br': {
+        email: 'recrutamento@laborerh.com.br',
+        nome: 'Mariana Souza',
+        cargo: 'Analista Sênior de R&S',
+        role: 'recrutadora',
+        badgeText: 'Recrutadora',
+        badgeClass: 'px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200 dark:bg-sky-900/40 dark:text-sky-300',
+        avatar: 'MS',
+        avatarBg: 'bg-sky-600',
+        desc: 'Operação R&S • Sem Acesso Financeiro',
+        permissoes: ['banco', 'kanban', 'cadastrar_balcao', 'importar', 'exportar', 'aso', 'shortlist']
+      },
+      'sst@laborerh.com.br': {
+        email: 'sst@laborerh.com.br',
+        nome: 'Dr. Paulo Rogério',
+        cargo: 'Médico do Trabalho (CRM/SP 89.412)',
+        role: 'sst_medico',
+        badgeText: 'Médico SST',
+        badgeClass: 'px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300',
+        avatar: 'PR',
+        avatarBg: 'bg-emerald-600',
+        desc: 'Saúde Ocupacional • ASOs & eSocial',
+        permissoes: ['banco', 'aso']
+      },
+      'recepcao@laborerh.com.br': {
+        email: 'recepcao@laborerh.com.br',
+        nome: 'Ana Paula Valério',
+        cargo: 'Atendimento & Recepção de Balcão',
+        role: 'recepcao',
+        badgeText: 'Recepção',
+        badgeClass: 'px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-900/40 dark:text-amber-300',
+        avatar: 'AP',
+        avatarBg: 'bg-amber-600',
+        desc: 'Atendimento Presencial • Balcão Bongiovani',
+        permissoes: ['cadastrar_balcao', 'banco']
+      }
+    };
 
     let candidates = [];
     let jobs = [];
@@ -2407,6 +2530,73 @@ import { LABORE_COMPANY } from '../../lib/types';
     const btnDemoXml = document.getElementById('btn-demo-xml');
 
     // ==========================================
+    // Referências RBAC
+    const rbacUserAvatar = document.getElementById('rbac-user-avatar');
+    const rbacUserName = document.getElementById('rbac-user-name');
+    const rbacUserBadge = document.getElementById('rbac-user-badge');
+    const rbacUserDesc = document.getElementById('rbac-user-desc');
+    const selectUserSwitcher = document.getElementById('select-user-switcher');
+
+    function obterUsuarioAtual() {
+      const email = localStorage.getItem(RBAC_USER_KEY) || 'admin@laborerh.com.br';
+      return USUARIOS_SISTEMA[email] || USUARIOS_SISTEMA['admin@laborerh.com.br'];
+    }
+
+    function aplicarRBAC(user) {
+      if (rbacUserAvatar) {
+        rbacUserAvatar.textContent = user.avatar;
+        rbacUserAvatar.className = "w-7 h-7 rounded-lg text-white font-black text-xs flex items-center justify-center shrink-0 " + user.avatarBg;
+      }
+      if (rbacUserName) rbacUserName.textContent = user.nome;
+      if (rbacUserBadge) {
+        rbacUserBadge.textContent = user.badgeText;
+        rbacUserBadge.className = user.badgeClass;
+      }
+      if (rbacUserDesc) rbacUserDesc.textContent = user.desc;
+      if (selectUserSwitcher) selectUserSwitcher.value = user.email;
+
+      const btnImportar = document.getElementById('btn-abrir-importador');
+      const btnExportar = document.getElementById('btn-exportar-csv');
+      const btnBalcao = document.getElementById('btn-abrir-manual');
+
+      // Regras de Abas & Visibilidade
+      if (user.role === 'diretoria') {
+        if (tabFinanceiro) tabFinanceiro.classList.remove('hidden');
+        if (tabKanban) tabKanban.classList.remove('hidden');
+        if (tabBanco) tabBanco.classList.remove('hidden');
+        if (btnImportar) btnImportar.classList.remove('hidden');
+        if (btnExportar) btnExportar.classList.remove('hidden');
+      } else if (user.role === 'recrutadora') {
+        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
+        if (tabKanban) tabKanban.classList.remove('hidden');
+        if (tabBanco) tabBanco.classList.remove('hidden');
+        if (btnImportar) btnImportar.classList.remove('hidden');
+        if (btnExportar) btnExportar.classList.remove('hidden');
+        if (activeView === 'financeiro') {
+          alternarAba('kanban');
+        }
+      } else if (user.role === 'sst_medico') {
+        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
+        if (tabKanban) tabKanban.classList.remove('hidden');
+        if (tabBanco) tabBanco.classList.remove('hidden');
+        if (btnImportar) btnImportar.classList.add('hidden');
+        if (btnExportar) btnExportar.classList.remove('hidden');
+        if (activeView === 'financeiro') {
+          alternarAba('kanban');
+        }
+      } else if (user.role === 'recepcao') {
+        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
+        if (tabKanban) tabKanban.classList.add('hidden');
+        if (tabBanco) tabBanco.classList.remove('hidden');
+        if (btnImportar) btnImportar.classList.add('hidden');
+        if (btnExportar) btnExportar.classList.add('hidden');
+        if (activeView === 'financeiro' || activeView === 'kanban') {
+          alternarAba('banco');
+        }
+      }
+    }
+
+    // ==========================================
     // 1. INICIALIZAÇÃO E AUTENTICAÇÃO
     // ==========================================
     function checkAuth() {
@@ -2414,6 +2604,8 @@ import { LABORE_COMPANY } from '../../lib/types';
       if (isLogged) {
         loginScreen.classList.add('hidden');
         dashboardScreen.classList.remove('hidden');
+        const user = obterUsuarioAtual();
+        aplicarRBAC(user);
         carregarTudo();
       } else {
         loginScreen.classList.remove('hidden');
@@ -2437,6 +2629,29 @@ import { LABORE_COMPANY } from '../../lib/types';
     btnLogout.addEventListener('click', () => {
       localStorage.removeItem(AUTH_KEY);
       checkAuth();
+    });
+
+    // Eventos RBAC
+    selectUserSwitcher?.addEventListener('change', () => {
+      const email = selectUserSwitcher.value;
+      localStorage.setItem(RBAC_USER_KEY, email);
+      const user = obterUsuarioAtual();
+      aplicarRBAC(user);
+    });
+
+    document.querySelectorAll('.btn-quick-login').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const email = btn.getAttribute('data-email');
+        if (email) {
+          const emailInput = document.getElementById('login-email');
+          const passInput = document.getElementById('login-senha');
+          if (emailInput) emailInput.value = email;
+          if (passInput) passInput.value = 'admin123';
+          localStorage.setItem(RBAC_USER_KEY, email);
+          localStorage.setItem(AUTH_KEY, 'true');
+          checkAuth();
+        }
+      });
     });
 
     // ==========================================

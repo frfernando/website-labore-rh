@@ -228,7 +228,7 @@ const openJobs = [
             <!-- Header do Card -->
             <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-3.5">
-                <img src="/logo-labore-transparent.png" alt="Labore Logo" class="h-1212 w-auto object-contain" width="4848" height="48" />
+                <img src="/logo-labore-transparent.png" alt="Labore Logo" class="h-12 w-auto object-contain" width="48" height="48" />
                 <div>
                   <h3 class="text-sm font-black text-[#091e3a] leading-tight">Unidade Central Prudente</h3>
                   <span class="text-xs text-slate-500">R. José Bongiovani, 538 • Vila Liberdade</span>
@@ -857,145 +857,154 @@ const openJobs = [
        SCRIPTS INTERATIVOS: PERSONAS, BUSCA EM TEMPO REAL E FAQ
        ========================================================================= -->
   <script is:inline>
-    // 1. Dual Persona Switcher (Candidato vs Empresa)
-    const btnTabCandidato = document.getElementById('tab-btn-candidato');
-    const btnTabEmpresa = document.getElementById('tab-btn-empresa');
-    const panelCandidato = document.getElementById('hero-panel-candidato');
-    const panelEmpresa = document.getElementById('hero-panel-empresa');
+    function initHomePage() {
+      // 1. Dual Persona Switcher (Candidato vs Empresa)
+      const btnTabCandidato = document.getElementById("tab-btn-candidato");
+      const btnTabEmpresa = document.getElementById("tab-btn-empresa");
+      const panelCandidato = document.getElementById("hero-panel-candidato");
+      const panelEmpresa = document.getElementById("hero-panel-empresa");
 
-    if (btnTabCandidato && btnTabEmpresa) {
-      btnTabCandidato.addEventListener('click', () => {
-        btnTabCandidato.className = 'px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-[#0284c7] text-white shadow-xs';
-        btnTabEmpresa.className = 'px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2';
-        panelCandidato.classList.remove('hidden');
-        panelEmpresa.classList.add('hidden');
-      });
+      if (btnTabCandidato && btnTabEmpresa && panelCandidato && panelEmpresa) {
+        btnTabCandidato.onclick = () => {
+          btnTabCandidato.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-[#0284c7] text-white shadow-xs";
+          btnTabEmpresa.className = "px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2";
+          panelCandidato.classList.remove("hidden");
+          panelEmpresa.classList.add("hidden");
+        };
 
-      btnTabEmpresa.addEventListener('click', () => {
-        btnTabEmpresa.className = 'px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-[#c25704] text-white shadow-xs';
-        btnTabCandidato.className = 'px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2';
-        panelEmpresa.classList.remove('hidden');
-        panelCandidato.classList.add('hidden');
-      });
-    }
+        btnTabEmpresa.onclick = () => {
+          btnTabEmpresa.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-2 bg-[#c25704] text-white shadow-xs";
+          btnTabCandidato.className = "px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-slate-900 transition-all duration-200 flex items-center gap-2";
+          panelEmpresa.classList.remove("hidden");
+          panelCandidato.classList.add("hidden");
+        };
+      }
 
-    // 2. Busca e Filtragem Interativa de Vagas em Tempo Real
-    const inputSearch = document.getElementById('hero-search-job');
-    const btnHeroBuscar = document.getElementById('btn-hero-buscar');
-    const jobCards = document.querySelectorAll('.job-card');
-    const filterButtons = document.querySelectorAll('.filter-btn');
+      // 2. Busca e Filtragem Interativa de Vagas em Tempo Real
+      const inputSearch = document.getElementById("hero-search-job");
+      const btnHeroBuscar = document.getElementById("btn-hero-buscar");
+      const jobCards = document.querySelectorAll(".job-card");
+      const filterButtons = document.querySelectorAll(".filter-btn");
 
-    function filtrarVagas(termo, area) {
-      termo = (termo || '').toLowerCase().trim();
-      jobCards.forEach(card => {
-        const cardArea = card.getAttribute('data-area') || '';
-        const cardTitle = card.getAttribute('data-title') || '';
-        const matchArea = !area || area === 'todas' || cardArea === area;
-        const matchTermo = !termo || cardTitle.includes(termo) || cardArea.toLowerCase().includes(termo);
+      function filtrarVagas(termo, area) {
+        termo = (termo || "").toLowerCase().trim();
+        jobCards.forEach(card => {
+          const cardArea = card.getAttribute("data-area") || "";
+          const cardTitle = card.getAttribute("data-title") || "";
+          const matchArea = !area || area === "todas" || cardArea === area;
+          const matchTermo = !termo || cardTitle.includes(termo) || cardArea.toLowerCase().includes(termo);
 
-        if (matchArea && matchTermo) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    if (inputSearch) {
-      inputSearch.addEventListener('input', (e) => {
-        filtrarVagas(e.target.value, null);
-      });
-    }
-
-    if (btnHeroBuscar) {
-      btnHeroBuscar.addEventListener('click', () => {
-        const termo = inputSearch ? inputSearch.value : '';
-        filtrarVagas(termo, null);
-        const sectionVagas = document.getElementById('vagas');
-        if (sectionVagas) {
-          sectionVagas.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    }
-
-    // Chips de sugestão no Hero
-    document.querySelectorAll('.chip-sugestao').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const termo = chip.getAttribute('data-termo');
-        if (inputSearch) inputSearch.value = termo;
-        filtrarVagas(termo, null);
-        const sectionVagas = document.getElementById('vagas');
-        if (sectionVagas) sectionVagas.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    // Botões de filtro por categoria na seção de vagas
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition filter-btn';
-        });
-        btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0284c7] text-white transition filter-btn';
-
-        const area = btn.getAttribute('data-area');
-        filtrarVagas(inputSearch ? inputSearch.value : '', area);
-      });
-    });
-
-    // 3. FAQ Acordeão Interativo
-    document.querySelectorAll('.faq-trigger').forEach(trigger => {
-      trigger.addEventListener('click', () => {
-        const content = trigger.nextElementSibling;
-        const icon = trigger.querySelector('.faq-icon');
-        const isHidden = content.classList.contains('hidden');
-
-        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
-        document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '＋');
-
-        if (isHidden) {
-          content.classList.remove('hidden');
-          if (icon) icon.textContent = '－';
-        }
-      });
-    });
-
-    // 4. Formulário de Contato Comercial
-    const formContato = document.getElementById('form-contato');
-    const feedback = document.getElementById('contato-feedback');
-    const btnEnviar = document.getElementById('btn-enviar-contato');
-
-    if (formContato) {
-      formContato.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        btnEnviar.disabled = true;
-        btnEnviar.textContent = 'Enviando...';
-
-        const fd = new FormData(formContato);
-        try {
-          const res = await fetch('/api/contact', {
-            method: 'POST',
-            body: fd,
-          });
-          const data = await res.json();
-          feedback.classList.remove('hidden');
-
-          if (data.success) {
-            feedback.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
-            feedback.textContent = 'Mensagem enviada com sucesso! Entraremos em contato com você o mais breve possível.';
-            formContato.reset();
+          if (matchArea && matchTermo) {
+            card.classList.remove("hidden");
           } else {
-            feedback.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300';
-            feedback.textContent = data.message || 'Erro ao enviar. Tente novamente ou use nosso WhatsApp.';
+            card.classList.add("hidden");
           }
-        } catch (err) {
-          feedback.classList.remove('hidden');
-          feedback.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300';
-          feedback.textContent = 'Erro de conexão. Por favor, entre em contato diretamente pelo telefone (18) 3221-0105.';
-        } finally {
-          btnEnviar.disabled = false;
-          btnEnviar.textContent = 'Enviar Mensagem para a Labore';
-        }
+        });
+      }
+
+      if (inputSearch) {
+        inputSearch.oninput = (e) => {
+          filtrarVagas(e.target.value, null);
+        };
+      }
+
+      if (btnHeroBuscar) {
+        btnHeroBuscar.onclick = () => {
+          const termo = inputSearch ? inputSearch.value : "";
+          filtrarVagas(termo, null);
+          const sectionVagas = document.getElementById("vagas");
+          if (sectionVagas) {
+            sectionVagas.scrollIntoView({ behavior: "smooth" });
+          }
+        };
+      }
+
+      // Chips de sugestão no Hero
+      document.querySelectorAll(".chip-sugestao").forEach(chip => {
+        chip.onclick = () => {
+          const termo = chip.getAttribute("data-termo");
+          if (inputSearch) inputSearch.value = termo;
+          filtrarVagas(termo, null);
+          const sectionVagas = document.getElementById("vagas");
+          if (sectionVagas) sectionVagas.scrollIntoView({ behavior: "smooth" });
+        };
       });
+
+      // Botões de filtro por categoria na seção de vagas
+      filterButtons.forEach(btn => {
+        btn.onclick = () => {
+          filterButtons.forEach(b => {
+            b.className = "px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition filter-btn";
+          });
+          btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0284c7] text-white transition filter-btn";
+
+          const area = btn.getAttribute("data-area");
+          filtrarVagas(inputSearch ? inputSearch.value : "", area);
+        };
+      });
+
+      // 3. FAQ Acordeão Interativo
+      document.querySelectorAll(".faq-trigger").forEach(trigger => {
+        trigger.onclick = () => {
+          const content = trigger.nextElementSibling;
+          const icon = trigger.querySelector(".faq-icon");
+          const isHidden = content && content.classList.contains("hidden");
+
+          document.querySelectorAll(".faq-content").forEach(c => c.classList.add("hidden"));
+          document.querySelectorAll(".faq-icon").forEach(i => i.textContent = "+");
+
+          if (isHidden && content) {
+            content.classList.remove("hidden");
+            if (icon) icon.textContent = "-";
+          }
+        };
+      });
+
+      // 4. Formulário de Contato Comercial
+      const formContato = document.getElementById("form-contato");
+      const feedback = document.getElementById("contato-feedback");
+      const btnEnviar = document.getElementById("btn-enviar-contato");
+
+      if (formContato && btnEnviar && feedback) {
+        formContato.onsubmit = async (e) => {
+          e.preventDefault();
+          btnEnviar.disabled = true;
+          btnEnviar.textContent = "Enviando...";
+
+          const fd = new FormData(formContato);
+          try {
+            const res = await fetch("/api/contact", {
+              method: "POST",
+              body: fd,
+            });
+            const data = await res.json();
+            feedback.classList.remove("hidden");
+
+            if (data.success) {
+              feedback.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300";
+              feedback.textContent = "Mensagem enviada com sucesso! Entraremos em contato com você o mais breve possível.";
+              formContato.reset();
+            } else {
+              feedback.className = "p-3 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300";
+              feedback.textContent = data.message || "Erro ao enviar. Tente novamente ou use nosso WhatsApp.";
+            }
+          } catch (err) {
+            feedback.classList.remove("hidden");
+            feedback.className = "p-3 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300";
+            feedback.textContent = "Erro de conexão. Por favor, entre em contato diretamente pelo telefone (18) 3221-0105.";
+          } finally {
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Enviar Mensagem para a Labore";
+          }
+        };
+      }
     }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initHomePage);
+    } else {
+      initHomePage();
+    }
+    document.addEventListener("astro:page-load", initHomePage);
   </script>
 </Layout>

@@ -7,15 +7,18 @@ import { LABORE_COMPANY } from '../lib/types';
   title="Cadastrar Currículo | Labore Recursos Humanos e Engenharia"
   description="Cadastre seu currículo gratuitamente no Banco de Talentos da Labore RH e Engenharia em Presidente Prudente - SP. Oportunidades em diversas áreas."
 >
-  <div class="bg-gradient-to-b from-sky-50 via-slate-50 to-white text-slate-900 border-b border-slate-200 py-16 sm:py-20">
+  <!-- Fita Gradiente Oficial -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#178cd0] via-[#559e0d] to-[#d86606]"></div>
+
+  <div class="bg-gradient-to-b from-[#f0f7fc] via-[#f8fafc] to-white text-slate-900 border-b border-slate-200/80 py-16 sm:py-20">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 rounded-full border border-[#0090d0]/30 bg-[#0090d0]/10 px-4 py-1.5 text-xs font-semibold text-[#0284c7] mb-6 shadow-xs">
-        <span class="h-2 w-2 rounded-full bg-[#50a020] animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#0284c7]/30 bg-[#f0f7fc] px-4 py-1.5 text-xs font-semibold text-[#0369a1] mb-6 shadow-xs">
+        <span class="h-2 w-2 rounded-full bg-[#559e0d] animate-pulse"></span>
         Banco de Talentos 100% Gratuito para o Candidato
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-tight">
-        Dê o próximo passo na sua carreira com a <span class="text-[#0090d0]">Labore</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[#091e3a] leading-tight">
+        Dê o próximo passo na sua carreira com a <span class="text-[#0284c7]">Labore</span>
       </h1>
 
       <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -24,19 +27,19 @@ import { LABORE_COMPANY } from '../lib/types';
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-600">
         <span class="flex items-center gap-1.5 font-medium">
-          <svg class="w-4 h-4 text-[#50a020]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-4 h-4 text-[#559e0d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
           </svg>
           Sem cobrança de taxa de cadastro
         </span>
         <span class="flex items-center gap-1.5 font-medium">
-          <svg class="w-4 h-4 text-[#50a020]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-4 h-4 text-[#559e0d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
           </svg>
           Conformidade total com a LGPD
         </span>
         <span class="flex items-center gap-1.5 font-medium">
-          <svg class="w-4 h-4 text-[#50a020]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-4 h-4 text-[#559e0d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
           </svg>
           Vagas em Prudente e Região
@@ -47,7 +50,7 @@ import { LABORE_COMPANY } from '../lib/types';
 
   <!-- Container do Formulário -->
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 -mt-8 mb-24 relative z-10">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl shadow-slate-200/50">
+    <div class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-xl shadow-slate-200/50">
 
       <!-- Feedback de Sucesso (Inicialmente Oculto) -->
       <div id="sucesso-container" class="hidden text-center py-12">
@@ -56,16 +59,16 @@ import { LABORE_COMPANY } from '../lib/types';
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#091e3a] mb-2">
           Currículo Cadastrado com Sucesso!
         </h2>
         <p class="text-slate-600 max-w-md mx-auto mb-6 text-sm">
           Seus dados já constam em nosso Banco de Talentos. Quando surgir uma oportunidade compatível com o seu perfil, entraremos em contato.
         </p>
 
-        <div class="bg-slate-50 rounded-xl p-4 max-w-xs mx-auto border border-slate-200 mb-8">
+        <div class="bg-[#f0f7fc] rounded-2xl p-4 max-w-xs mx-auto border border-sky-100 mb-8">
           <span class="text-xs text-slate-500 uppercase tracking-wider block font-semibold">Protocolo de Inscrição</span>
-          <span id="protocolo-id" class="text-lg font-mono font-bold text-[#0090d0]">LABORE-XXXXX</span>
+          <span id="protocolo-id" class="text-lg font-mono font-bold text-[#0369a1]">LABORE-XXXXX</span>
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -94,8 +97,8 @@ import { LABORE_COMPANY } from '../lib/types';
       <form id="form-candidato" class="space-y-8">
         <!-- 1. Dados Pessoais & Contato -->
         <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[#0090d0] text-sm font-bold">1</span>
+          <h2 class="text-xl font-bold text-[#091e3a] flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[#0369a1] text-sm font-bold">1</span>
             Dados Pessoais & Contato
           </h2>
 
@@ -110,7 +113,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="nome"
                 required
                 placeholder="Ex: Mariana Alves Santos"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -123,7 +126,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="cpf"
                 name="cpf"
                 placeholder="000.000.000-00"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -135,7 +138,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 type="date"
                 id="dataNascimento"
                 name="dataNascimento"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -149,7 +152,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="email"
                 required
                 placeholder="seuemail@exemplo.com"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -163,7 +166,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="telefone"
                 required
                 placeholder="(18) 99999-9999"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -177,7 +180,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="cidade"
                 required
                 value="Presidente Prudente - SP"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -190,7 +193,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="bairro"
                 name="bairro"
                 placeholder="Ex: Vila Liberdade, Bongiovani"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
           </div>
@@ -198,8 +201,8 @@ import { LABORE_COMPANY } from '../lib/types';
 
         <!-- 2. Perfil & Objetivos Profissionais -->
         <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-lime-100 text-[#50a020] text-sm font-bold">2</span>
+          <h2 class="text-xl font-bold text-[#091e3a] flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-lime-100 text-[#366d07] text-sm font-bold">2</span>
             Objetivos & Perfil Profissional
           </h2>
 
@@ -212,7 +215,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="area"
                 name="area"
                 required
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               >
                 <option value="">Selecione a área...</option>
                 <option value="Recursos Humanos">Recursos Humanos & Gestão de Pessoas</option>
@@ -237,7 +240,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="cargoPretendido"
                 required
                 placeholder="Ex: Assistente Administrativo, Técnico de Segurança"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -249,7 +252,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="escolaridade"
                 name="escolaridade"
                 required
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               >
                 <option value="Ensino Fundamental Completo">Ensino Fundamental Completo</option>
                 <option value="Ensino Médio Cursando">Ensino Médio Cursando</option>
@@ -271,7 +274,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="pretensaoSalarial"
                 name="pretensaoSalarial"
                 placeholder="Ex: R$ 2.500,00 ou A combinar"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
 
@@ -285,7 +288,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 rows="3"
                 required
                 placeholder="Conte brevemente sobre suas principais competências, perfil de trabalho e realizações profissionais..."
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               ></textarea>
             </div>
           </div>
@@ -293,8 +296,8 @@ import { LABORE_COMPANY } from '../lib/types';
 
         <!-- 3. Experiência & Formação -->
         <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-[#e07000] text-sm font-bold">3</span>
+          <h2 class="text-xl font-bold text-[#091e3a] flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-[#c25704] text-sm font-bold">3</span>
             Experiência & Certificações
           </h2>
 
@@ -308,7 +311,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 name="experiencia"
                 rows="3"
                 placeholder="Ex: Empresa ABC (2022-2024) - Cargo: Assistente - Atividades: Atendimento ao cliente e faturamento."
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               ></textarea>
             </div>
 
@@ -321,7 +324,7 @@ import { LABORE_COMPANY } from '../lib/types';
                 id="cursos"
                 name="cursos"
                 placeholder="Ex: CNH B, Curso de Informática, NR-35, NR-10, Operador de Empilhadeira"
-                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0090d0] focus:outline-none focus:ring-2 focus:ring-[#0090d0]/20"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-[#0284c7]/20"
               />
             </div>
           </div>
@@ -329,12 +332,12 @@ import { LABORE_COMPANY } from '../lib/types';
 
         <!-- 4. Upload ou Texto do Currículo -->
         <div>
-          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[#0090d0] text-sm font-bold">4</span>
+          <h2 class="text-xl font-bold text-[#091e3a] flex items-center gap-2 mb-4 pb-2 border-b border-slate-200">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[#0369a1] text-sm font-bold">4</span>
             Arquivo de Currículo (Opcional, mas recomendado)
           </h2>
 
-          <div class="rounded-xl border-2 border-dashed border-slate-300 p-6 text-center hover:border-[#0090d0] transition bg-slate-50/50">
+          <div class="rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center hover:border-[#0284c7] transition bg-[#f8fafc]">
             <svg class="mx-auto h-10 w-10 text-slate-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
@@ -349,21 +352,21 @@ import { LABORE_COMPANY } from '../lib/types';
               id="arquivoCurriculo"
               name="arquivoCurriculo"
               accept=".pdf,.doc,.docx"
-              class="text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-[#0090d0] hover:file:bg-sky-100"
+              class="text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-[#0369a1] hover:file:bg-sky-100"
             />
             <div id="file-info" class="text-xs text-emerald-600 font-semibold mt-2 hidden"></div>
           </div>
         </div>
 
         <!-- 5. Termo LGPD e Consentimento -->
-        <div class="rounded-xl bg-slate-50 p-4 border border-slate-200 text-xs text-slate-600">
+        <div class="rounded-xl bg-[#f8fafc] p-4 border border-slate-200 text-xs text-slate-600">
           <label class="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
               id="termosLgpd"
               name="termosLgpd"
               required
-              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0090d0] focus:ring-[#0090d0]"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0284c7] focus:ring-[#0284c7]"
             />
             <span>
               Autorizo a <strong>Labore Recursos Humanos e Engenharia</strong> a armazenar e processar meus dados pessoais e profissionais para fins exclusivos de participação em processos seletivos e encaminhamento para vagas de emprego, em estrita conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).
@@ -376,7 +379,7 @@ import { LABORE_COMPANY } from '../lib/types';
           <button
             type="submit"
             id="btn-submit"
-            class="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0090d0] via-[#0284c7] to-[#075985] hover:from-[#0284c7] hover:to-[#0c4a6e] py-4 px-6 text-base font-bold text-white shadow-md hover:shadow-lg transition transform active:scale-[0.99]"
+            class="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0369a1] via-[#0284c7] to-[#178cd0] hover:from-[#044473] hover:to-[#0369a1] py-4 px-6 text-base font-bold text-white shadow-md hover:shadow-lg transition transform active:scale-[0.99]"
           >
             <span id="btn-text">Finalizar Cadastro de Currículo</span>
             <svg id="btn-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">

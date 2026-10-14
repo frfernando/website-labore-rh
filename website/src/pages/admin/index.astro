@@ -383,6 +383,9 @@ import { LABORE_COMPANY } from '../../lib/types';
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 font-bold uppercase tracking-wider">
                 <tr>
+                  <th class="py-3 px-3 w-10 text-center">
+                    <input type="checkbox" id="chk-selecionar-todos" class="rounded text-[#0284c7] cursor-pointer" title="Selecionar Todos os Exibidos" />
+                  </th>
                   <th class="py-3 px-4">Candidato</th>
                   <th class="py-3 px-4">Cargo Pretendido & Área</th>
                   <th class="py-3 px-4">Cidade</th>
@@ -437,8 +440,21 @@ import { LABORE_COMPANY } from '../../lib/types';
           <!-- Botões de Ação do ATS -->
           <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
 
+
+            <button
+              id="btn-abrir-convocacao-kanban"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
+              title="Convocar todos os candidatos desta vaga via WhatsApp"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              Convocação WhatsApp
+            </button>
             <button
               id="btn-abrir-parecer-executivo"
+
               type="button"
               class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#091e3a] hover:bg-[#075985] text-white text-xs font-bold shadow-sm transition"
               title="Gerar Relatório Executivo dos Finalistas para a Empresa Cliente com blindagem de contatos"
@@ -1625,6 +1641,183 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
     </div>
 
+
+    <!-- BARRA FLUTUANTE DE AÇÕES EM LOTE (Fixada no rodapé) -->
+    <div id="barra-acoes-em-lote" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-slate-800/95 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 backdrop-blur-md flex flex-wrap items-center gap-3.5 transition-all duration-300">
+      <div class="flex items-center gap-2 pr-3 border-r border-slate-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-bold"><strong id="count-selecionados-lote" class="text-emerald-400 text-sm">0</strong> selecionados</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-abrir-convocacao-lote"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+          </svg>
+          Convocar via WhatsApp
+        </button>
+
+        <div class="flex items-center gap-1">
+          <select id="select-status-lote" class="py-1.5 px-2.5 rounded-xl border border-slate-700 bg-slate-800 text-xs font-semibold text-white">
+            <option value="">Status em Lote...</option>
+            <option value="novo">Marcar como Novo</option>
+            <option value="em_analise">Marcar como Em Análise</option>
+            <option value="entrevistado">Marcar como Entrevistado</option>
+            <option value="aprovado">Marcar como Aprovado</option>
+            <option value="banco_talentos">Mover p/ Banco</option>
+          </select>
+          <button id="btn-aplicar-status-lote" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200">
+            Aplicar
+          </button>
+        </div>
+
+        <button
+          id="btn-limpar-selecao-lote"
+          type="button"
+          class="text-xs text-slate-400 hover:text-white px-2 py-1"
+        >
+          Desmarcar
+        </button>
+      </div>
+    </div>
+
+    <!-- 10. MODAL: CENTRAL DE CONVOCAÇÃO INTELIGENTE VIA WHATSAPP (EM MASSA) -->
+    <div id="modal-convocacao-massa" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-6xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
+
+        <!-- Topo do Modal -->
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-lg">💬</span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                Central de Convocação Inteligente via WhatsApp
+              </h2>
+              <p class="text-xs text-slate-500">Disparo semi-automatizado de convites para entrevistas e exames com personalização dinâmica.</p>
+            </div>
+          </div>
+          <button id="btn-fechar-convocacao-massa" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-lg text-lg">
+            ✕
+          </button>
+        </div>
+
+        <!-- Grade de Trabalho -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- COLUNA 1: Configuração do Modelo e Variáveis (5 Colunas) -->
+          <div class="lg:col-span-5 space-y-4 text-xs bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700 max-h-[80vh] overflow-y-auto">
+
+            <!-- Seletor de Modelo -->
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Modelo de Convocação Pré-Configurado
+              </label>
+              <select id="convocacao-template-select" class="w-full rounded-xl border border-slate-300 p-2.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white font-bold">
+                <option value="presencial">1. Entrevista Presencial na Sede Labore (Bongiovani)</option>
+                <option value="online">2. Entrevista Online (Google Meet / Vídeo)</option>
+                <option value="aso">3. Convocação para Exame Admissional (ASO)</option>
+                <option value="atualizacao">4. Atualização de Cadastro & Banco de Talentos</option>
+              </select>
+            </div>
+
+            <!-- Dados Dinâmicos -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-700">
+              <span class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white text-[11px] block">
+                ⚙️ Variáveis de Personalização
+              </span>
+              <div>
+                <label class="block text-slate-500 mb-0.5">Vaga de Referência</label>
+                <select id="convocacao-vaga-select" class="w-full rounded-lg border border-slate-300 p-1.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                  <!-- Populado via JS -->
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-slate-500 mb-0.5">Data do Agendamento</label>
+                  <input type="date" id="convocacao-data" class="w-full rounded-lg border border-slate-300 p-1.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-500 mb-0.5">Horário</label>
+                  <input type="time" id="convocacao-hora" value="09:00" class="w-full rounded-lg border border-slate-300 p-1.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-slate-500 mb-0.5">Local / Endereço / Link</label>
+                <input type="text" id="convocacao-local" value="Sede da Labore RH: Rua José Bongiovani, 538 - Pres. Prudente" class="w-full rounded-lg border border-slate-300 p-1.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+              </div>
+            </div>
+
+            <!-- Editor do Texto -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between">
+                <label class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white text-[11px]">
+                  📝 Texto da Mensagem
+                </label>
+                <span class="text-[10px] text-slate-400">Suporta tags &#123;nome&#125;, &#123;cargo&#125;, &#123;vaga&#125;, &#123;data&#125;...</span>
+              </div>
+              <textarea
+                id="convocacao-mensagem-texto"
+                rows="6"
+                class="w-full p-2.5 rounded-xl border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white font-mono text-[11px] leading-relaxed"
+              ></textarea>
+            </div>
+
+          </div>
+
+          <!-- COLUNA 2: Fila de Disparo e Visualização em Balão (7 Colunas) -->
+          <div class="lg:col-span-7 space-y-4 text-xs">
+
+            <!-- Balão de Pré-visualização do WhatsApp -->
+            <div class="p-3.5 bg-[#e5ddd5] dark:bg-slate-950 rounded-2xl border border-slate-300 dark:border-slate-800">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-black/10 dark:border-white/10 text-[11px]">
+                <span class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  Prévia em Tempo Real (Visão do Candidato no WhatsApp)
+                </span>
+                <span class="text-[10px] text-slate-500 font-mono">Formatação WhatsApp (*negrito*)</span>
+              </div>
+              <div class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3.5 rounded-xl shadow-sm text-xs whitespace-pre-line leading-relaxed max-h-40 overflow-y-auto" id="preview-balao-whatsapp">
+                <!-- Preview formatado -->
+              </div>
+            </div>
+
+            <!-- Fila de Candidatos Selecionados -->
+            <div class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">
+                    Fila de Disparo (<span id="count-fila-total">0</span> candidatos)
+                  </h3>
+                  <span class="text-[11px] text-slate-500">Clique para abrir o WhatsApp de cada um com a mensagem já personalizada.</span>
+                </div>
+                <button
+                  id="btn-disparar-proximo"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+                >
+                  🚀 Abrir Próximo da Fila
+                </button>
+              </div>
+
+              <!-- Lista com barra de rolagem -->
+              <div id="lista-fila-candidatos" class="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <!-- Renderizado via JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
   </div>
 
   <!-- Script da Aplicação Administrativa & ATS -->
@@ -2092,7 +2285,11 @@ import { LABORE_COMPANY } from '../../lib/types';
           const cleanPhone = (c.phone || '').replace(/\D/g, '');
           const waLink = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${c.name}, aqui é da Labore Recursos Humanos e Engenharia sobre sua candidatura para ${c.targetRole}.`)}`;
 
+          const isChecked = candidatosSelecionadosLote.has(c.id);
           tr.innerHTML = `
+            <td class="py-3 px-3 text-center">
+              <input type="checkbox" class="chk-selecionar-candidato rounded text-[#0284c7] cursor-pointer" data-id="${c.id}" ${isChecked ? 'checked' : ''} />
+            </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">
                 <div class="h-8 w-8 rounded-full bg-sky-100 text-[#0284c7] flex items-center justify-center font-bold text-xs uppercase dark:bg-sky-950 dark:text-[#38bdf8]">
@@ -2192,6 +2389,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           });
         });
 
+        vincularCheckboxesTabela();
         bindBotoesGuiaAso();
         document.querySelectorAll('.btn-excluir').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -3332,6 +3530,329 @@ Favor confirmar o recebimento desta convocação.`;
         window.print();
         document.body.className = '';
       };
+    }
+
+
+    // ==========================================
+    // 14. SELEÇÃO EM LOTE & CONVOCAÇÃO WHATSAPP
+    // ==========================================
+    const candidatosSelecionadosLote = new Set();
+
+    const barraAcoesEmLote = document.getElementById('barra-acoes-em-lote');
+    const countSelecionadosLote = document.getElementById('count-selecionados-lote');
+    const chkSelecionarTodos = document.getElementById('chk-selecionar-todos');
+    const btnLimparSelecaoLote = document.getElementById('btn-limpar-selecao-lote');
+    const selectStatusLote = document.getElementById('select-status-lote');
+    const btnAplicarStatusLote = document.getElementById('btn-aplicar-status-lote');
+
+    const modalConvocacao = document.getElementById('modal-convocacao-massa');
+    const btnFecharConvocacao = document.getElementById('btn-fechar-convocacao-massa');
+    const btnAbrirConvocacaoLote = document.getElementById('btn-abrir-convocacao-lote');
+    const btnAbrirConvocacaoKanban = document.getElementById('btn-abrir-convocacao-kanban');
+
+    const convocacaoTemplateSelect = document.getElementById('convocacao-template-select');
+    const convocacaoVagaSelect = document.getElementById('convocacao-vaga-select');
+    const convocacaoData = document.getElementById('convocacao-data');
+    const convocacaoHora = document.getElementById('convocacao-hora');
+    const convocacaoLocal = document.getElementById('convocacao-local');
+    const convocacaoMensagemTexto = document.getElementById('convocacao-mensagem-texto');
+    const previewBalaoWhatsapp = document.getElementById('preview-balao-whatsapp');
+    const countFilaTotal = document.getElementById('count-fila-total');
+    const listaFilaCandidatos = document.getElementById('lista-fila-candidatos');
+    const btnDispararProximo = document.getElementById('btn-disparar-proximo');
+
+    // Modelos de Mensagem Padrão
+    const TEMPLATES_CONVOCACAO = {
+      presencial: `Olá *{nome}*, aqui é da *Labore Recursos Humanos e Engenharia*!
+
+Avaliamos seu perfil e gostaríamos de convidá-lo(a) para uma *Entrevista Presencial* para a vaga de *{vaga}* ({empresa}).
+
+📅 *Data:* {data}
+⏰ *Horário:* {horario}
+📍 *Local:* {local}
+📄 *Documentos:* Trazer documento oficial com foto (RG ou CNH) e currículo impresso se tiver.
+
+Por favor, confirme se você comparecerá respondendo a esta mensagem.`,
+
+      online: `Olá *{nome}*, tudo bem? Aqui é da *Labore Recursos Humanos*.
+
+Seu perfil foi selecionado para a vaga de *{vaga}*! Convidamos você para um alinhamento inicial por *Vídeo / Google Meet*.
+
+📅 *Data:* {data}
+⏰ *Horário:* {horario}
+🔗 *Link da Reunião:* {local}
+
+Por favor, confirme se você tem disponibilidade neste horário!`,
+
+      aso: `Olá *{nome}*, parabéns! Sua contratação para a vaga de *{vaga}* na *{empresa}* foi aprovada pela Labore!
+
+🩺 *Convocação para Exame Admissional (ASO):*
+📅 *Data:* {data}
+⏰ *Horário:* {horario}
+📍 *Local:* Sede Labore SST ({local})
+⚠️ *Importante:* Levar documento com foto. Repouso auditivo de 14h antes e jejum de 8h se houver exame de sangue.
+
+Favor confirmar o recebimento desta convocação.`,
+
+      atualizacao: `Olá *{nome}*, aqui é da equipe de recrutamento da *Labore Recursos Humanos*.
+
+Estamos atualizando nosso banco de talentos para oportunidades imediatas na área de *{cargo}* em Presidente Prudente e região.
+
+Você ainda está disponível para novas vagas? Caso positivo, responda com seu cargo de interesse e pretensão salarial atualizada!`
+    };
+
+    function atualizarBarraLote() {
+      const total = candidatosSelecionadosLote.size;
+      countSelecionadosLote.textContent = total;
+      if (total > 0) {
+        barraAcoesEmLote.classList.remove('hidden');
+      } else {
+        barraAcoesEmLote.classList.add('hidden');
+        if (chkSelecionarTodos) chkSelecionarTodos.checked = false;
+      }
+    }
+
+    function vincularCheckboxesTabela() {
+      document.querySelectorAll('.chk-selecionar-candidato').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const id = chk.getAttribute('data-id');
+          if (chk.checked) candidatosSelecionadosLote.add(id);
+          else candidatosSelecionadosLote.delete(id);
+          atualizarBarraLote();
+        });
+      });
+
+      if (chkSelecionarTodos) {
+        chkSelecionarTodos.onchange = () => {
+          const checkboxes = document.querySelectorAll('.chk-selecionar-candidato');
+          checkboxes.forEach((chk) => {
+            chk.checked = chkSelecionarTodos.checked;
+            const id = chk.getAttribute('data-id');
+            if (chkSelecionarTodos.checked) candidatosSelecionadosLote.add(id);
+            else candidatosSelecionadosLote.delete(id);
+          });
+          atualizarBarraLote();
+        };
+      }
+    }
+
+    if (btnLimparSelecaoLote) {
+      btnLimparSelecaoLote.addEventListener('click', () => {
+        candidatosSelecionadosLote.clear();
+        document.querySelectorAll('.chk-selecionar-candidato').forEach((c) => (c.checked = false));
+        if (chkSelecionarTodos) chkSelecionarTodos.checked = false;
+        atualizarBarraLote();
+      });
+    }
+
+    if (btnAplicarStatusLote) {
+      btnAplicarStatusLote.addEventListener('click', () => {
+        const novoStatus = selectStatusLote.value;
+        if (!novoStatus) {
+          alert('Selecione um status para aplicar.');
+          return;
+        }
+        if (candidatosSelecionadosLote.size === 0) return;
+
+        candidates.forEach((c) => {
+          if (candidatosSelecionadosLote.has(c.id)) {
+            c.status = novoStatus;
+          }
+        });
+
+        salvarCandidatos(candidates, true);
+        candidatosSelecionadosLote.clear();
+        atualizarBarraLote();
+        alert(`Status atualizado para ${candidatosSelecionadosLote.size} candidatos!`);
+      });
+    }
+
+    // Modal de Convocação
+    let filaConvocacao = [];
+
+    function abrirModalConvocacao(candidatosIniciais = []) {
+      // Popula select de vagas
+      convocacaoVagaSelect.innerHTML = '<option value="">Sem vaga específica (Banco Geral)</option>';
+      jobs.forEach((j) => {
+        const opt = document.createElement('option');
+        opt.value = j.id;
+        opt.textContent = `${j.title} (${j.companyName})`;
+        if (j.id === activeJobId) opt.selected = true;
+        convocacaoVagaSelect.appendChild(opt);
+      });
+
+      // Data padrão: amanhã útil
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      convocacaoData.value = d.toISOString().slice(0, 10);
+
+      // Define modelo padrão
+      convocacaoTemplateSelect.value = 'presencial';
+      convocacaoMensagemTexto.value = TEMPLATES_CONVOCACAO.presencial;
+
+      // Define fila de candidatos
+      if (candidatosIniciais.length > 0) {
+        filaConvocacao = candidatosIniciais.map((c) => ({ cand: c, status: 'pendente' }));
+      } else if (candidatosSelecionadosLote.size > 0) {
+        filaConvocacao = candidates
+          .filter((c) => candidatosSelecionadosLote.has(c.id))
+          .map((c) => ({ cand: c, status: 'pendente' }));
+      } else {
+        // Se nenhum selecionado, usa os candidatos da vaga ativa ou banco
+        const vagaCands = candidates.filter((c) => c.jobId === activeJobId);
+        filaConvocacao = (vagaCands.length > 0 ? vagaCands : candidates.slice(0, 5)).map((c) => ({
+          cand: c,
+          status: 'pendente',
+        }));
+      }
+
+      atualizarFilaConvocacaoDOM();
+      atualizarPreviewConvocacao();
+      modalConvocacao.classList.remove('hidden');
+    }
+
+    function gerarMensagemPersonalizada(cand) {
+      let texto = convocacaoMensagemTexto.value;
+      const vagaId = convocacaoVagaSelect.value;
+      const vaga = jobs.find((j) => j.id === vagaId);
+
+      const dataFmt = convocacaoData.value
+        ? new Date(convocacaoData.value + 'T12:00:00').toLocaleDateString('pt-BR')
+        : 'a definir';
+
+      texto = texto.replace(/{nome}/g, cand ? cand.name : 'Candidato');
+      texto = texto.replace(/{cargo}/g, cand ? cand.targetRole : 'Profissional');
+      texto = texto.replace(/{vaga}/g, vaga ? vaga.title : 'Oportunidade Profissional');
+      texto = texto.replace(/{empresa}/g, vaga ? vaga.companyName : 'Empresa Cliente');
+      texto = texto.replace(/{data}/g, dataFmt);
+      texto = texto.replace(/{horario}/g, convocacaoHora.value || '09:00');
+      texto = texto.replace(/{local}/g, convocacaoLocal.value || 'Sede Labore RH');
+
+      return texto;
+    }
+
+    function atualizarPreviewConvocacao() {
+      const primeiroCand = filaConvocacao.length > 0 ? filaConvocacao[0].cand : null;
+      previewBalaoWhatsapp.textContent = gerarMensagemPersonalizada(primeiroCand);
+    }
+
+    function atualizarFilaConvocacaoDOM() {
+      countFilaTotal.textContent = filaConvocacao.length;
+      listaFilaCandidatos.innerHTML = '';
+
+      if (filaConvocacao.length === 0) {
+        listaFilaCandidatos.innerHTML = `
+          <div class="p-4 text-center text-slate-400">
+            Nenhum candidato na fila de disparo.
+          </div>
+        `;
+        return;
+      }
+
+      filaConvocacao.forEach((item, idx) => {
+        const c = item.cand;
+        const cleanPhone = (c.phone || '').replace(/\D/g, '');
+        const msg = encodeURIComponent(gerarMensagemPersonalizada(c));
+        const waLink = `https://wa.me/55${cleanPhone}?text=${msg}`;
+
+        const row = document.createElement('div');
+        row.className = 'p-3 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold text-[10px] text-slate-700 dark:text-slate-300">
+              ${idx + 1}
+            </span>
+            <div>
+              <span class="font-bold text-slate-900 dark:text-white block text-xs">${c.name}</span>
+              <span class="text-[10px] text-slate-500 font-mono">${c.phone} • ${c.targetRole}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+              item.status === 'enviado'
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+            }">
+              ${item.status === 'enviado' ? '✓ Aberto no WhatsApp' : 'Pendente'}
+            </span>
+
+            <a
+              href="${waLink}"
+              target="_blank"
+              class="btn-disparar-item px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition"
+              data-idx="${idx}"
+            >
+              🚀 Disparar
+            </a>
+          </div>
+        `;
+
+        listaFilaCandidatos.appendChild(row);
+      });
+
+      // Evento ao clicar em disparar
+      listaFilaCandidatos.querySelectorAll('.btn-disparar-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-idx'));
+          if (filaConvocacao[idx]) {
+            filaConvocacao[idx].status = 'enviado';
+            setTimeout(atualizarFilaConvocacaoDOM, 500);
+          }
+        });
+      });
+    }
+
+    // Ouvintes de modelo e inputs
+    if (convocacaoTemplateSelect) {
+      convocacaoTemplateSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (TEMPLATES_CONVOCACAO[val]) {
+          convocacaoMensagemTexto.value = TEMPLATES_CONVOCACAO[val];
+          atualizarPreviewConvocacao();
+        }
+      });
+    }
+
+    [convocacaoVagaSelect, convocacaoData, convocacaoHora, convocacaoLocal, convocacaoMensagemTexto].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', atualizarPreviewConvocacao);
+        el.addEventListener('change', atualizarPreviewConvocacao);
+      }
+    });
+
+    if (btnFecharConvocacao) {
+      btnFecharConvocacao.addEventListener('click', () => modalConvocacao.classList.add('hidden'));
+    }
+
+    if (btnAbrirConvocacaoLote) {
+      btnAbrirConvocacaoLote.addEventListener('click', () => abrirModalConvocacao());
+    }
+
+    if (btnAbrirConvocacaoKanban) {
+      btnAbrirConvocacaoKanban.addEventListener('click', () => {
+        const cands = candidates.filter((c) => c.jobId === activeJobId);
+        abrirModalConvocacao(cands);
+      });
+    }
+
+    if (btnDispararProximo) {
+      btnDispararProximo.addEventListener('click', () => {
+        const proximo = filaConvocacao.find((item) => item.status === 'pendente');
+        if (!proximo) {
+          alert('Todos os candidatos da fila já foram disparados!');
+          return;
+        }
+
+        const cleanPhone = (proximo.cand.phone || '').replace(/\D/g, '');
+        const msg = encodeURIComponent(gerarMensagemPersonalizada(proximo.cand));
+        const waLink = `https://wa.me/55${cleanPhone}?text=${msg}`;
+
+        proximo.status = 'enviado';
+        atualizarFilaConvocacaoDOM();
+        window.open(waLink, '_blank');
+      });
     }
 
     // Iniciar aplicação

@@ -728,6 +728,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             </div>
           </div>
 
+
           <div>
             <h3 class="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
               <span>🎓</span> Cursos, Certificações & NRs
@@ -736,6 +737,81 @@ import { LABORE_COMPANY } from '../../lib/types';
               Nenhum curso complementar informado.
             </div>
           </div>
+
+          <!-- NOVO: AVALIAÇÃO COMPORTAMENTAL DISC & PROVA DE NRs -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5 text-xs">
+                  <span>📊</span> Avaliação Comportamental (DISC) & Qualificação SST
+                </h3>
+                <span class="text-[11px] text-slate-500">Mapeamento de perfil psicológico e teste de conhecimentos em NRs.</span>
+              </div>
+              <button
+                id="btn-abrir-teste-disc"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xs transition flex items-center gap-1"
+              >
+                ⚡ Aplicar / Refazer Teste
+              </button>
+            </div>
+
+            <!-- Gráfico / Barras DISC -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+              <div class="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-[#E16302]">Dominância (D)</span>
+                  <span id="disc-val-d" class="text-slate-800 dark:text-slate-200 font-mono">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div id="disc-bar-d" class="bg-[#E16302] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-amber-500">Influência (I)</span>
+                  <span id="disc-val-i" class="text-slate-800 dark:text-slate-200 font-mono">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div id="disc-bar-i" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-[#559e0d]">Estabilidade (S)</span>
+                  <span id="disc-val-s" class="text-slate-800 dark:text-slate-200 font-mono">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div id="disc-bar-s" class="bg-[#559e0d] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-[#0284c7]">Conformidade (C)</span>
+                  <span id="disc-val-c" class="text-slate-800 dark:text-slate-200 font-mono">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div id="disc-bar-c" class="bg-[#0284c7] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Síntese do Perfil e Nota de NRs -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 text-[11px]">
+              <div>
+                <span class="text-slate-500">Perfil Comportamental Síntese:</span>
+                <strong id="disc-sintese-texto" class="text-slate-900 dark:text-white ml-1">Não avaliado</strong>
+              </div>
+              <div>
+                <span class="text-slate-500">Qualificação Técnica NRs:</span>
+                <span id="nr-score-badge" class="ml-1 px-2 py-0.5 rounded text-[10px] font-black bg-slate-200 text-slate-700">Pendente</span>
+              </div>
+            </div>
+          </div>
+
 
           <!-- Parecer Interno da Seleção Labore -->
           <div class="pt-2">
@@ -1829,6 +1905,183 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
     </div>
 
+
+    <!-- 11. MODAL: AVALIAÇÃO COMPORTAMENTAL DISC & PROVA DE NRs -->
+    <div id="modal-teste-disc-nr" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 text-xs">
+
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+              Metodologia Labore Assessment
+            </span>
+            <h2 class="text-xl font-black text-slate-900 dark:text-white mt-1">
+              Avaliação de Perfil Comportamental (DISC) & Conhecimentos em NRs
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Avalie as tendências de comportamento do candidato e valide seu domínio das Normas Regulamentadoras.
+            </p>
+          </div>
+          <button id="btn-fechar-teste-disc" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg text-lg">
+            ✕
+          </button>
+        </div>
+
+        <form id="form-teste-disc-nr" class="space-y-6">
+
+          <!-- PARTE 1: DISC -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1.5">
+              <h3 class="font-extrabold text-sm text-[#0284c7] uppercase tracking-wider">
+                1. Teste de Perfil Comportamental (DISC)
+              </h3>
+              <span class="text-[11px] text-slate-400">Selecione a opção que melhor descreve a postura do candidato:</span>
+            </div>
+
+            <!-- Pergunta 1 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">1. Em situações de forte pressão por metas e prazos curtos:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q1" value="D" required class="text-[#E16302]" />
+                  <span>Assume o comando, toma decisões rápidas e foca em resultados. (D)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q1" value="I" class="text-amber-500" />
+                  <span>Motiva os colegas, comunica-se com entusiasmo e alivia o clima. (I)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q1" value="S" class="text-[#559e0d]" />
+                  <span>Mantém a calma, apoia a equipe com paciência e ritmo constante. (S)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q1" value="C" class="text-[#0284c7]" />
+                  <span>Analisa os dados, confere o procedimento e garante que nada saia do padrão. (C)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 2 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">2. Diante de regras, normas de segurança e procedimentos operacionais:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q2" value="C" required class="text-[#0284c7]" />
+                  <span>Rigor absoluto com conformidade e checklist técnico detalhado. (C)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q2" value="D" class="text-[#E16302]" />
+                  <span>Segue o essencial para entregar o resultado sem perder tempo. (D)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q2" value="S" class="text-[#559e0d]" />
+                  <span>Prefere rotinas bem estabelecidas onde sabe exatamente o que fazer. (S)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q2" value="I" class="text-amber-500" />
+                  <span>Gosta de flexibilidade e prefere convencer pelo diálogo que por imposição. (I)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 3 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">3. Seu maior diferencial pessoal de trabalho é:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q3" value="D" required class="text-[#E16302]" />
+                  <span>Determinação, senso de urgência e coragem para resolver broncas. (D)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q3" value="I" class="text-amber-500" />
+                  <span>Facilidade de relacionamento, persuasão e empatia com as pessoas. (I)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q3" value="S" class="text-[#559e0d]" />
+                  <span>Lealdade, cooperação em grupo e consistência dia após dia. (S)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="disc_q3" value="C" class="text-[#0284c7]" />
+                  <span>Precisão técnica, organização impecável e prevenção de erros. (C)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARTE 2: PROVA DE CONHECIMENTOS TÉCNICOS EM NRs -->
+          <div class="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1.5">
+              <h3 class="font-extrabold text-sm text-[#E16302] uppercase tracking-wider">
+                2. Teste de Conhecimentos em Segurança do Trabalho (NRs)
+              </h3>
+              <span class="text-[11px] text-slate-400">Validação técnica essencial para cargos industriais e de SST:</span>
+            </div>
+
+            <!-- Questão NR-35 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">
+                Questão 1 (NR-35 - Trabalho em Altura): Qual é a altura mínima para que uma atividade seja considerada trabalho em altura e qual documento autoriza formalmente a execução?
+              </p>
+              <div class="space-y-1.5">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q1" value="correta" required class="text-[#468a0a]" />
+                  <span>Acima de 2,00 metros do nível inferior, com emissão obrigatória de Permissão de Trabalho (PT). (Correta)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q1" value="errada" class="text-rose-500" />
+                  <span>Acima de 1,50 metros, necessitando apenas de aviso verbal do encarregado.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Questão NR-18 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">
+                Questão 2 (NR-18 - Construção Civil): A proteção contra quedas na periferia de edificações em obras civis exige:
+              </p>
+              <div class="space-y-1.5">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q2" value="correta" required class="text-[#468a0a]" />
+                  <span>Guarda-corpo rígido com travessão superior a 1,20m, intermediário a 0,70m e rodapé de 0,15m ou tela resistente. (Correta)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q2" value="errada" class="text-rose-500" />
+                  <span>Fita zebrada de sinalização fixada a 1 metro de altura.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Questão NR-10 / NR-11 -->
+            <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl space-y-2">
+              <p class="font-bold text-slate-800 dark:text-slate-200">
+                Questão 3 (NR-10 / Bloqueio LOTO): O procedimento correto para manutenção em instalações elétricas desenergizadas envolve:
+              </p>
+              <div class="space-y-1.5">
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q3" value="correta" required class="text-[#468a0a]" />
+                  <span>Seccionamento, impedimento de reenergização com cadeado/cartão (LOTO) e constatação de ausência de tensão. (Correta)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="radio" name="nr_q3" value="errada" class="text-rose-500" />
+                  <span>Apenas desligar o disjuntor geral sem necessidade de travamento mecânico.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <button type="button" id="btn-cancelar-teste-disc" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold shadow-md">
+              Gravar Avaliação no Dossiê
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
   </div>
 
   <!-- Script da Aplicação Administrativa & ATS -->
@@ -2870,6 +3123,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         }
       }
 
+      atualizarVisualizacaoDisc(cand);
       modalDossie.classList.remove('hidden');
     }
 
@@ -3875,6 +4129,135 @@ Você ainda está disponível para novas vagas? Caso positivo, responda com seu 
         atualizarFilaConvocacaoDOM();
         window.open(waLink, '_blank');
       });
+    }
+
+
+    // ==========================================
+    // 15. AVALIAÇÃO DISC & PROVA DE NRs
+    // ==========================================
+    const modalTesteDisc = document.getElementById('modal-teste-disc-nr');
+    const btnAbrirTesteDisc = document.getElementById('btn-abrir-teste-disc');
+    const btnFecharTesteDisc = document.getElementById('btn-fechar-teste-disc');
+    const btnCancelarTesteDisc = document.getElementById('btn-cancelar-teste-disc');
+    const formTesteDisc = document.getElementById('form-teste-disc-nr');
+
+    const discBarD = document.getElementById('disc-bar-d');
+    const discBarI = document.getElementById('disc-bar-i');
+    const discBarS = document.getElementById('disc-bar-s');
+    const discBarC = document.getElementById('disc-bar-c');
+    const discValD = document.getElementById('disc-val-d');
+    const discValI = document.getElementById('disc-val-i');
+    const discValS = document.getElementById('disc-val-s');
+    const discValC = document.getElementById('disc-val-c');
+    const discSinteseTexto = document.getElementById('disc-sintese-texto');
+    const nrScoreBadge = document.getElementById('nr-score-badge');
+
+    if (btnAbrirTesteDisc) {
+      btnAbrirTesteDisc.addEventListener('click', () => {
+        if (!currentSelectedCandidate) return;
+        formTesteDisc.reset();
+        modalTesteDisc.classList.remove('hidden');
+      });
+    }
+
+    if (btnFecharTesteDisc) btnFecharTesteDisc.addEventListener('click', () => modalTesteDisc.classList.add('hidden'));
+    if (btnCancelarTesteDisc) btnCancelarTesteDisc.addEventListener('click', () => modalTesteDisc.classList.add('hidden'));
+
+    if (formTesteDisc) {
+      formTesteDisc.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentSelectedCandidate) return;
+
+        // Calcula DISC com base nas respostas
+        const formData = new FormData(formTesteDisc);
+        const respostasDisc = [formData.get('disc_q1'), formData.get('disc_q2'), formData.get('disc_q3')];
+        
+        let countD = 0, countI = 0, countS = 0, countC = 0;
+        respostasDisc.forEach(r => {
+          if (r === 'D') countD++;
+          if (r === 'I') countI++;
+          if (r === 'S') countS++;
+          if (r === 'C') countC++;
+        });
+
+        // Converte em percentuais ponderados
+        const totalDisc = countD + countI + countS + countC || 1;
+        const percD = Math.round((countD / totalDisc) * 100);
+        const percI = Math.round((countI / totalDisc) * 100);
+        const percS = Math.round((countS / totalDisc) * 100);
+        const percC = Math.round((countC / totalDisc) * 100);
+
+        // Síntese
+        let sintese = 'Perfil Equilibrado';
+        if (percC >= 40) sintese = 'Analítico / Conformidade Alta (Rigor com Normas e Procedimentos)';
+        else if (percD >= 40) sintese = 'Executor / Dominância Alta (Foco em Resultados e Prazos)';
+        else if (percI >= 40) sintese = 'Comunicador / Influência Alta (Relacionamento e Empatia)';
+        else if (percS >= 40) sintese = 'Planejador / Estabilidade Alta (Consistência e Trabalho em Equipe)';
+
+        // Calcula Nota de NRs
+        let acertosNr = 0;
+        if (formData.get('nr_q1') === 'correta') acertosNr++;
+        if (formData.get('nr_q2') === 'correta') acertosNr++;
+        if (formData.get('nr_q3') === 'correta') acertosNr++;
+        const notaNr = (acertosNr / 3 * 10).toFixed(1);
+
+        // Grava no candidato
+        currentSelectedCandidate.discProfile = {
+          d: percD,
+          i: percI,
+          s: percS,
+          c: percC,
+          sintese: sintese
+        };
+        currentSelectedCandidate.nrTestScore = {
+          acertos: acertosNr,
+          total: 3,
+          nota: notaNr,
+          status: acertosNr >= 2 ? 'Apto Técnico' : 'Reciclagem Recomendada'
+        };
+
+        salvarCandidatos(candidates, true);
+        atualizarVisualizacaoDisc(currentSelectedCandidate);
+
+        modalTesteDisc.classList.add('hidden');
+        alert(`Avaliação registrada com sucesso!\n\nPerfil: ${sintese}\nNota NRs: ${notaNr}/10 (${currentSelectedCandidate.nrTestScore.status})`);
+      });
+    }
+
+    function atualizarVisualizacaoDisc(cand) {
+      if (!cand || !cand.discProfile) {
+        discBarD.style.width = '0%';
+        discBarI.style.width = '0%';
+        discBarS.style.width = '0%';
+        discBarC.style.width = '0%';
+        discValD.textContent = '0%';
+        discValI.textContent = '0%';
+        discValS.textContent = '0%';
+        discValC.textContent = '0%';
+        discSinteseTexto.textContent = 'Não avaliado';
+        nrScoreBadge.className = 'ml-1 px-2 py-0.5 rounded text-[10px] font-black bg-slate-200 text-slate-700';
+        nrScoreBadge.textContent = 'Pendente';
+        return;
+      }
+
+      const p = cand.discProfile;
+      discBarD.style.width = `${p.d}%`;
+      discBarI.style.width = `${p.i}%`;
+      discBarS.style.width = `${p.s}%`;
+      discBarC.style.width = `${p.c}%`;
+      discValD.textContent = `${p.d}%`;
+      discValI.textContent = `${p.i}%`;
+      discValS.textContent = `${p.s}%`;
+      discValC.textContent = `${p.c}%`;
+      discSinteseTexto.textContent = p.sintese;
+
+      if (cand.nrTestScore) {
+        const nr = cand.nrTestScore;
+        nrScoreBadge.className = nr.acertos >= 2
+          ? 'ml-1 px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+          : 'ml-1 px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        nrScoreBadge.textContent = `Nota ${nr.nota}/10 (${nr.status})`;
+      }
     }
 
     // Iniciar aplicação

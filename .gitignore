@@ -1,0 +1,16 @@
+# Dependências e Builds
+website/node_modules/
+website/.astro/
+website/dist/
+website/.wrangler/
+
+# Arquivos de Ambiente & Segredos
+website/.env
+website/.env.*
+!website/.env.example
+website/.dev.vars
+
+# Logs e Temporários
+*.log
+.DS_Store
+Thumbs.db

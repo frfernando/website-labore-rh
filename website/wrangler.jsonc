@@ -1,0 +1,12 @@
+/**
+ * Configuração Cloudflare Wrangler para Astro
+ * Suporta Workers/Pages, bindings para D1, KV e R2
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "labore-rh-website",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

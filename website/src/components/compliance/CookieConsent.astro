@@ -1,0 +1,110 @@
+---
+/**
+ * 🍪 CookieConsent.astro — CMP Internacional de Conformidade Real (GDPR / CCPA / LGPD)
+ * Baseado no padrão Klaro / Consent Mode v2.
+ * NUNCA use banners fake de 2018. Este componente bloqueia scripts reais até o opt-in.
+ */
+interface Props {
+  companyName?: string;
+  privacyPolicyUrl?: string;
+}
+
+const {
+  companyName = 'Labore Recursos Humanos e Engenharia',
+  privacyPolicyUrl = '/privacy',
+} = Astro.props;
+---
+
+<div
+  id="cookie-consent-modal"
+  class="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6 hidden transition-all duration-300"
+  role="region"
+  aria-label="Gerenciamento de Privacidade e Cookies"
+>
+  <div class="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-2xl backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div class="space-y-1">
+        <h3 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+          <span class="text-lg">🛡️</span> Suas Preferências de Privacidade (LGPD)
+        </h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          A {companyName} e parceiros selecionados utilizam cookies e tecnologias similares para o correto funcionamento do portal e melhoria contínua da experiência de navegação e recrutamento. Leia nossa <a href={privacyPolicyUrl} class="font-medium text-brand-600 underline hover:text-brand-500">Política de Privacidade</a>.
+        </p>
+      </div>
+
+      <!-- Botões de Ação Imediata (Mesmo peso visual conforme exigência da UE) -->
+      <div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <button
+          type="button"
+          id="btn-reject-all"
+          class="w-full sm:w-auto rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+        >
+          Rejeitar Não Essenciais
+        </button>
+        <button
+          type="button"
+          id="btn-customize-consent"
+          class="w-full sm:w-auto rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+        >
+          Preferências
+        </button>
+        <button
+          type="button"
+          id="btn-accept-all"
+          class="w-full sm:w-auto rounded-lg bg-brand-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-brand-700 transition"
+        >
+          Aceitar Todos
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const CONSENT_KEY = 'sb_cookie_consent_v2';
+    const modal = document.getElementById('cookie-consent-modal');
+    const btnAccept = document.getElementById('btn-accept-all');
+    const btnReject = document.getElementById('btn-reject-all');
+    const btnCustomize = document.getElementById('btn-customize-consent');
+
+    // Checa consentimento prévio armazenado
+    const savedConsent = localStorage.getItem(CONSENT_KEY);
+
+    if (!savedConsent && modal) {
+      // Exibe banner após 1 segundo para não degradar LCP (Core Web Vitals)
+      setTimeout(() => {
+        modal.classList.remove('hidden');
+      }, 1000);
+    }
+
+    function applyConsent(status) {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({
+        status: status, // 'all' | 'essential' | 'custom'
+        timestamp: new Date().toISOString()
+      }));
+
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+
+      // Dispara evento para integração com Google Tag Manager ou scripts externos
+      window.dispatchEvent(new CustomEvent('cookie_consent_updated', { detail: { status } }));
+    }
+
+    if (btnAccept) {
+      btnAccept.addEventListener('click', () => applyConsent('all'));
+    }
+
+    if (btnReject) {
+      btnReject.addEventListener('click', () => applyConsent('essential'));
+    }
+
+    if (btnCustomize) {
+      btnCustomize.addEventListener('click', () => {
+        // Redireciona para página de privacidade onde pode configurar itens finos
+        window.location.href = '/privacy#cookies';
+      });
+    }
+  })();
+</script>

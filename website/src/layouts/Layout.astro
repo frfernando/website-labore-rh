@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileCTA from '../components/StickyMobileCTA.astro';
+import CookieConsent from '../components/compliance/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  lang?: string;
+}
+
+const {
+  title,
+  description = 'Labore Recursos Humanos e Engenharia - Recrutamento, Seleção, Gestão de Pessoas e Segurança do Trabalho em Presidente Prudente - SP.',
+  image = '/og-image.jpg',
+  lang = 'pt-BR',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh.com.br');
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- 🎬 ClientRouter (Astro 7+): View Transitions fluidas a 120fps sem piscar a tela -->
+    <ClientRouter fallback="swap" />
+
+    <!-- SEO Primário -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <!-- Performance: Preconnect & Prefetch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col dark:bg-slate-950 dark:text-slate-100 selection:bg-brand-500 selection:text-white">
+    <!-- Acessibilidade Universal: Skip Link (WCAG 2.2 AA) -->
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-400"
+    >
+      Pular para o conteúdo principal
+    </a>
+
+    <Header transition:persist />
+    <main id="conteudo-principal" class="flex-grow focus:outline-none" tabindex="-1">
+      <slot />
+    </main>
+    <Footer transition:persist />
+
+    <!-- CRO & Conversão Mobile (Fixa no rodapé para smartphones) -->
+    <StickyMobileCTA
+      phoneNumber="551832210105"
+      message="Olá! Vim pelo site da Labore e gostaria de obter informações."
+      telephoneNumber="+551832210105"
+    />
+
+    <!-- 🍪 CMP Internacional: Banner de Cookies & Privacidade (LGPD) -->
+    <CookieConsent companyName="Labore Recursos Humanos e Engenharia" privacyPolicyUrl="/privacy" />
+  </body>
+</html>

@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  /* 🔤 Fluid Typography via clamp() dinâmico por viewport */
+  --text-fluid-hero: clamp(2.5rem, 6vw + 1rem, 5.5rem);
+  --text-fluid-h1: clamp(2rem, 4vw + 1rem, 3.75rem);
+  --text-fluid-h2: clamp(1.5rem, 2.5vw + 1rem, 2.5rem);
+  --text-fluid-h3: clamp(1.25rem, 1.5vw + 1rem, 1.875rem);
+  --text-fluid-body: clamp(0.95rem, 0.4vw + 0.85rem, 1.125rem);
+}
+
+/* Utilitários Fluidos para uso com Tailwind v4 */
+.text-fluid-hero { font-size: var(--text-fluid-hero); line-height: 1.08; }
+.text-fluid-h1 { font-size: var(--text-fluid-h1); line-height: 1.15; }
+.text-fluid-h2 { font-size: var(--text-fluid-h2); line-height: 1.25; }
+.text-fluid-h3 { font-size: var(--text-fluid-h3); line-height: 1.35; }
+.text-fluid-body { font-size: var(--text-fluid-body); line-height: 1.6; }

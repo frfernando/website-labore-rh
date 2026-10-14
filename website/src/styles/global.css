@@ -47,7 +47,7 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-display: 'Space Grotesk', system-ui, sans-serif;
 
-    /* 🔤 Fluid Typography */
+    /* 🔡 Fluid Typography */
     --text-fluid-hero: clamp(2.5rem, 6vw + 1rem, 5.5rem);
     --text-fluid-h1: clamp(2rem, 4vw + 1rem, 3.75rem);
     --text-fluid-h2: clamp(1.5rem, 2.5vw + 1rem, 2.5rem);
@@ -98,8 +98,9 @@ html {
     background: linear-gradient(135deg, rgba(23, 140, 208, 0.08) 0%, rgba(85, 158, 13, 0.05) 50%, rgba(216, 102, 6, 0.06) 100%);
 }
 
+/* Gradiente do Logotipo LABORE (Azul Royal -> Verde -> Âmbar do desenho) */
 .text-gradient-labore {
-    background: linear-gradient(135deg, #0284c7 0%, #468a0a 50%, #d86606 100%);
+    background: linear-gradient(90deg, #0284c7 0%, #559e0d 50%, #d86606 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }

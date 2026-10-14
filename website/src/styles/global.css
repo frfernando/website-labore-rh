@@ -89,18 +89,18 @@ html {
     line-height: 1.6;
 }
 
-/* Fita Gradiente Oficial Labore (DNA do Logotipo) */
+/* Fita Gradiente Oficial Labore (DNA do Logotipo: Azul -> Amarelo sutil -> Verde -> Âmbar intenso #E16302) */
 .bg-ribbon-labore {
-    background: linear-gradient(90deg, #178cd0 0%, #559e0d 50%, #d86606 80%, #E16302 100%);
+    background: linear-gradient(90deg, #178cd0 0%, #178cd0 22%, #FDE407 36%, #559e0d 50%, #d86606 78%, #E16302 100%);
 }
 
 .bg-gradient-labore-subtle {
-    background: linear-gradient(135deg, rgba(23, 140, 208, 0.08) 0%, rgba(85, 158, 13, 0.05) 50%, rgba(225, 99, 2, 0.08) 100%);
+    background: linear-gradient(135deg, rgba(23, 140, 208, 0.08) 0%, rgba(253, 228, 7, 0.05) 35%, rgba(85, 158, 13, 0.05) 55%, rgba(225, 99, 2, 0.08) 100%);
 }
 
-/* Gradiente do Logotipo LABORE (Azul Royal -> Verde -> Âmbar intenso no finalzinho #E16302) */
+/* Gradiente do Logotipo LABORE (Azul Royal -> Toque sutil de #FDE407 antes do verde -> Verde -> Âmbar intenso no finalzinho #E16302) */
 .text-gradient-labore {
-    background: linear-gradient(90deg, #0284c7 0%, #0284c7 18%, #559e0d 50%, #d86606 75%, #E16302 88%, #E16302 100%);
+    background: linear-gradient(90deg, #0284c7 0%, #0284c7 18%, #FDE407 35%, #559e0d 48%, #d86606 75%, #E16302 88%, #E16302 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }

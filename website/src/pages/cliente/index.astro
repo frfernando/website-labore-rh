@@ -1,0 +1,915 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LABORE_COMPANY } from '../../lib/types';
+---
+
+<Layout
+  title={`Portal do Cliente B2B | ${LABORE_COMPANY.name}`}
+  description="Área exclusiva para empresas parceiras acompanharem requisições de vagas, aprovação de shortlists e status de ASO admissional em tempo real."
+>
+  <main class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- TELA 1: LOGIN CORPORATIVO B2B -->
+      <div id="b2b-login-screen" class="max-w-md mx-auto my-12 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-corporate-900 to-corporate-800 p-8 text-center text-white">
+          <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/20">
+            <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-bold rounded-full mb-2 uppercase tracking-wider">
+            Portal B2B • Empresa Parceira
+          </span>
+          <h1 class="text-2xl font-black tracking-tight">Área do Contratante</h1>
+          <p class="text-xs text-slate-300 mt-1">Acompanhe seus processos de R&S e Exames Admissionais</p>
+        </div>
+
+        <form id="form-b2b-login" class="p-8 space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="b2b-email">E-mail Corporativo</label>
+            <div class="relative">
+              <input
+                id="b2b-email"
+                type="email"
+                value="marcos.vinicius@constrix.com.br"
+                required
+                class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:bg-white outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="b2b-password">Senha de Acesso</label>
+            <input
+              id="b2b-password"
+              type="password"
+              value="constrix2026"
+              required
+              class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 focus:bg-white outline-none transition-all"
+            />
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span><strong>Acesso Demo B2B:</strong> Credenciais preenchidas da <strong>Construtora Constrix</strong>. Basta clicar em Acessar Portal.</span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 bg-corporate-900 hover:bg-corporate-800 text-white font-bold rounded-xl shadow-lg shadow-corporate-900/20 hover:shadow-xl transition-all flex items-center justify-center gap-2"
+          >
+            <span>Acessar Portal Corporativo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+
+          <div class="text-center">
+            <a href="/" class="text-xs text-slate-500 hover:text-corporate-900 font-medium">← Voltar ao site institucional Labore</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- TELA 2: COCKPIT B2B DO CLIENTE (Oculto antes do login) -->
+      <div id="b2b-cockpit" class="hidden space-y-6">
+
+        <!-- HEADER DO CLIENTE CONTRATANTE -->
+        <header class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-corporate-900 to-corporate-800 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-md border border-slate-100">
+              CC
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-xl font-black text-corporate-950">Construtora Constrix Ltda</h1>
+                <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">Conta Corporativa Ativa</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">
+                CNPJ: 51.982.112/0001-44 • Gestor: <strong>Eng. Marcos Vinícius</strong> (Diretoria de Operações)
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 self-end md:self-auto">
+            <button
+              id="btn-nova-rp"
+              class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>+ Solicitar Vaga (Nova RP)</span>
+            </button>
+            <button
+              id="btn-b2b-logout"
+              class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+              title="Encerrar Sessão B2B"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Sair</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- KPI CARDS CORPORATIVOS -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Vagas em Aberto (RP)</p>
+              <p class="text-2xl font-black text-corporate-900 mt-1" id="kpi-b2b-vagas">3</p>
+              <p class="text-[11px] text-emerald-600 font-medium mt-0.5">Em processo seletivo</p>
+            </div>
+            <div class="w-11 h-11 bg-corporate-50 text-corporate-700 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-amber-200 shadow-sm flex items-center justify-between bg-amber-50/20">
+            <div>
+              <p class="text-xs font-bold text-amber-700 uppercase tracking-wider">Finalistas p/ Avaliar</p>
+              <p class="text-2xl font-black text-amber-800 mt-1" id="kpi-b2b-shortlist">3</p>
+              <p class="text-[11px] text-amber-600 font-medium mt-0.5">Aguardando sua decisão</p>
+            </div>
+            <div class="w-11 h-11 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">ASOs em Andamento</p>
+              <p class="text-2xl font-black text-sky-700 mt-1" id="kpi-b2b-asos">2</p>
+              <p class="text-[11px] text-sky-600 font-medium mt-0.5">Na Labore Bongiovani</p>
+            </div>
+            <div class="w-11 h-11 bg-sky-50 text-sky-700 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Contratações no Ano</p>
+              <p class="text-2xl font-black text-emerald-700 mt-1">14</p>
+              <p class="text-[11px] text-emerald-600 font-medium mt-0.5">100% no prazo</p>
+            </div>
+            <div class="w-11 h-11 bg-emerald-50 text-emerald-700 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABAS DE NAVEGAÇÃO B2B -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <nav class="flex border-b border-slate-200 bg-slate-50/50 px-4 gap-2 pt-2">
+            <button
+              id="tab-b2b-shortlist"
+              class="tab-b2b-btn active px-4 py-3 text-xs font-black uppercase tracking-wider border-b-2 border-corporate-900 text-corporate-950 flex items-center gap-2"
+            >
+              <span>⭐ Candidatos Finalistas (Shortlists)</span>
+              <span id="badge-shortlist-count" class="px-2 py-0.5 bg-amber-500 text-white rounded-full text-[10px] font-bold">3</span>
+            </button>
+            <button
+              id="tab-b2b-requisicoes"
+              class="tab-b2b-btn px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2"
+            >
+              <span>📋 Minhas Requisições de Vaga (RP)</span>
+            </button>
+            <button
+              id="tab-b2b-asos"
+              class="tab-b2b-btn px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2"
+            >
+              <span>🏥 Exames Admissionais & ASOs (SST)</span>
+            </button>
+          </nav>
+
+          <!-- CONTEÚDO DA ABA 1: SHORTLISTS PARA APROVAÇÃO -->
+          <div id="view-b2b-shortlist" class="p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-base font-black text-corporate-950">Candidatos Qualificados pela Labore</h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Profissionais já triados, entrevistados com análise DISC e prontos para sua entrevista final ou contratação.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-500">Filtrar por Vaga:</span>
+                <select id="select-filtro-vaga-shortlist" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 outline-none">
+                  <option value="todas">Todas as Vagas</option>
+                  <option value="Soldador TIG / Montador Industrial">Soldador TIG / Montador Industrial</option>
+                  <option value="Técnico em Segurança do Trabalho">Técnico em Segurança do Trabalho</option>
+                  <option value="Operador de Retroescavadeira">Operador de Retroescavadeira</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- GRID DE CANDIDATOS FINALISTAS -->
+            <div id="grid-candidatos-shortlist" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Renderizado dinamicamente via JS -->
+            </div>
+          </div>
+
+          <!-- CONTEÚDO DA ABA 2: MINHAS REQUISIÇÕES DE VAGA (RP) -->
+          <div id="view-b2b-requisicoes" class="p-6 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-base font-black text-corporate-950">Quadro de Requisições de Pessoal (RP)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Acompanhe o status e prazo de fechamento de cada vaga aberta pela sua empresa.</p>
+              </div>
+              <button
+                id="btn-abrir-rp-tab"
+                class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Solicitar Nova Vaga</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase font-black tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4">Protocolo RP</th>
+                    <th class="py-3 px-4">Cargo / Função</th>
+                    <th class="py-3 px-4">Qtd</th>
+                    <th class="py-3 px-4">Salário</th>
+                    <th class="py-3 px-4">NRs Requeridas</th>
+                    <th class="py-3 px-4">Abertura</th>
+                    <th class="py-3 px-4">Status no ATS</th>
+                    <th class="py-3 px-4 text-center">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-b2b-rps" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                  <!-- Renderizado dinamicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CONTEÚDO DA ABA 3: EXAMES ADMISSIONAIS & ASOS -->
+          <div id="view-b2b-asos" class="p-6 hidden">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h2 class="text-base font-black text-corporate-950">Acompanhamento de ASOs Admissionais na Clínica</h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Agendamentos e laudos médicos na <strong>Unidade Labore SST</strong> (Rua Bongiovani, 673 - Presidente Prudente).
+                </p>
+              </div>
+              <span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-bold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span>
+                Integração eSocial S-2220
+              </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase font-black tracking-wider border-b border-slate-200">
+                  <tr>
+                    <th class="py-3 px-4">Candidato / Colaborador</th>
+                    <th class="py-3 px-4">Cargo Pretendido</th>
+                    <th class="py-3 px-4">Data/Hora Agendada</th>
+                    <th class="py-3 px-4">Exames Complementares</th>
+                    <th class="py-3 px-4">Resultado / Laudo</th>
+                    <th class="py-3 px-4 text-center">Guia ASO</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-b2b-asos" class="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                  <!-- Renderizado via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: NOVA REQUISIÇÃO DE PESSOAL (RP) -->
+  <div id="modal-b2b-nova-rp" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+        <div>
+          <span class="text-[11px] font-bold text-amber-600 uppercase tracking-wider">Abertura de Processo Seletivo</span>
+          <h3 class="text-lg font-black text-corporate-950">Nova Requisição de Pessoal (RP)</h3>
+        </div>
+        <button id="btn-fechar-modal-rp" class="text-slate-400 hover:text-slate-700 text-xl font-bold p-1">✕</button>
+      </div>
+
+      <form id="form-b2b-criar-rp" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-cargo">Cargo Desejado *</label>
+            <input id="rp-cargo" type="text" placeholder="Ex: Mestre de Obras" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-setor">Setor / Obra *</label>
+            <input id="rp-setor" type="text" placeholder="Ex: Obra Residencial Damha VI" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-vagas">Qtd de Vagas *</label>
+            <input id="rp-vagas" type="number" min="1" value="1" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-salario">Salário / Faixa *</label>
+            <input id="rp-salario" type="text" placeholder="Ex: R$ 3.800,00" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-regime">Regime *</label>
+            <select id="rp-regime" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900">
+              <option value="CLT Efetivo">CLT Efetivo</option>
+              <option value="CLT Temporário (Lei 6.019)">CLT Temporário (Lei 6.019)</option>
+              <option value="Estágio">Estágio Supervisionado</option>
+              <option value="Prestador PJ">Prestador PJ</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Normas Regulamentadoras (NRs) Requeridas</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <label class="flex items-center gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100">
+              <input type="checkbox" name="rp-nrs" value="NR-35" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>NR-35 (Altura)</span>
+            </label>
+            <label class="flex items-center gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100">
+              <input type="checkbox" name="rp-nrs" value="NR-18" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>NR-18 (Construção)</span>
+            </label>
+            <label class="flex items-center gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100">
+              <input type="checkbox" name="rp-nrs" value="NR-10" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>NR-10 (Elétrica)</span>
+            </label>
+            <label class="flex items-center gap-1.5 p-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-100">
+              <input type="checkbox" name="rp-nrs" value="NR-11" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>NR-11 (Máquinas)</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="rp-descricao">Requisitos e Descrição do Perfil Desejado</label>
+          <textarea id="rp-descricao" rows="3" placeholder="Experiência comprovada em carteira, liderança de equipe de armadores, disponibilidade de horários..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+          <button type="button" id="btn-cancelar-modal-rp" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-corporate-900 hover:bg-corporate-800 text-white rounded-lg shadow-md">
+            Enviar Requisição para a Labore
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: JUSTIFICATIVA DE REPROVAÇÃO / FEEDBACK -->
+  <div id="modal-b2b-reprovar" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-base font-black text-corporate-950 mb-2">Descartar Candidato</h3>
+      <p class="text-xs text-slate-500 mb-4">
+        Por favor informe à consultora Labore o motivo do descarte para refinarmos a busca de reposição:
+      </p>
+
+      <form id="form-b2b-reprovar" class="space-y-4">
+        <input type="hidden" id="reprovar-candidato-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="reprovar-motivo">Motivo Principal *</label>
+          <select id="reprovar-motivo" required class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-corporate-900">
+            <option value="Pretensão salarial acima do orçamento">Pretensão salarial acima do orçamento</option>
+            <option value="Perfil comportamental não alinhado com o time">Perfil comportamental não alinhado com o time</option>
+            <option value="Falta de experiência específica no maquinário da obra">Falta de experiência específica no maquinário da obra</option>
+            <option value="Distância geográfica / Dificuldade de deslocamento">Distância geográfica / Dificuldade de deslocamento</option>
+            <option value="Outro motivo detalhado abaixo">Outro motivo detalhado abaixo</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" for="reprovar-detalhes">Observação Adicional</label>
+          <textarea id="reprovar-detalhes" rows="2" placeholder="Detalhes para a equipe de R&S..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="btn-cancelar-reprovar" class="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">Voltar</button>
+          <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg">Confirmar Descarte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="b2b-toast" class="fixed bottom-6 right-6 z-50 hidden bg-corporate-950 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-800 text-xs font-bold flex items-center gap-3">
+    <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="b2b-toast-text">Operação realizada com sucesso!</span>
+  </div>
+
+</Layout>
+
+<script>
+  // DADOS B2B INICIAIS
+  const DEFAULT_B2B_CANDIDATOS = [
+    {
+      id: "cand-b2b-1",
+      nome: "Carlos Eduardo Silveira",
+      cargo: "Soldador TIG / Montador Industrial",
+      salarioPretensao: "R$ 3.800,00",
+      cidade: "Pres. Prudente - SP",
+      experiencia: "11 anos no setor sucroalcooleiro e caldeiraria pesada.",
+      disc: { d: 75, i: 45, s: 80, c: 90, perfil: "Analítico / Preciso (C+S)" },
+      nrScore: 9.8,
+      nrsValidas: ["NR-35", "NR-18", "NR-10"],
+      parecerConsultora: "Candidato exemplar, pontual, focado em procedimentos de segurança. Excelente histórico de estabilidade em empregos anteriores.",
+      statusB2B: "pendente", // pendente, aprovado_entrevista, contratado, reprovado
+      dataEnvio: "Hoje às 14:30"
+    },
+    {
+      id: "cand-b2b-2",
+      nome: "Juliana Mendes da Silva",
+      cargo: "Técnico em Segurança do Trabalho",
+      salarioPretensao: "R$ 3.400,00",
+      cidade: "Pres. Prudente - SP (Jd. Bongiovani)",
+      experiencia: "6 anos em gestão de canteiros de obras verticais e controle de EPIs.",
+      disc: { d: 85, i: 70, s: 60, c: 75, perfil: "Dominante / Comunicativo (D+I)" },
+      nrScore: 10.0,
+      nrsValidas: ["NR-35", "NR-18", "NR-12", "NR-06"],
+      parecerConsultora: "Perfil ativo de liderança em campo. Domínio pleno de eSocial (S-2220 / S-2240) e diálogo diário de segurança (DDS).",
+      statusB2B: "pendente",
+      dataEnvio: "Ontem às 16:15"
+    },
+    {
+      id: "cand-b2b-3",
+      nome: "Rodrigo Almeida Toledo",
+      cargo: "Operador de Retroescavadeira",
+      salarioPretensao: "R$ 3.200,00",
+      cidade: "Álvares Machado - SP",
+      experiencia: "8 anos de operação pesada, CNH Categoria D sem pontos.",
+      disc: { d: 65, i: 50, s: 85, c: 80, perfil: "Estável / Cuidadoso (S+C)" },
+      nrScore: 9.5,
+      nrsValidas: ["NR-11", "NR-12", "NR-18"],
+      parecerConsultora: "Muito cuidadoso com a manutenção preventiva das máquinas. Disponibilidade imediata para início.",
+      statusB2B: "pendente",
+      dataEnvio: "14/10 às 11:00"
+    }
+  ];
+
+  const DEFAULT_B2B_RPS = [
+    {
+      protocolo: "RP-CONSTRIX-2026-001",
+      cargo: "Soldador TIG / Montador Industrial",
+      setor: "Obra Residencial Damha VI",
+      vagas: 2,
+      salario: "R$ 3.800,00",
+      nrs: "NR-35, NR-18",
+      dataAbertura: "10/10/2026",
+      status: "Em Entrevistas Finais"
+    },
+    {
+      protocolo: "RP-CONSTRIX-2026-002",
+      cargo: "Técnico em Segurança do Trabalho",
+      setor: "Canteiro Central de Obras",
+      vagas: 1,
+      salario: "R$ 3.400,00",
+      nrs: "NR-35, NR-18, NR-06",
+      dataAbertura: "12/10/2026",
+      status: "Shortlist Enviada"
+    },
+    {
+      protocolo: "RP-CONSTRIX-2026-003",
+      cargo: "Operador de Retroescavadeira",
+      setor: "Terraplanagem Loteamento Bongiovani",
+      vagas: 1,
+      salario: "R$ 3.200,00",
+      nrs: "NR-11, NR-12",
+      dataAbertura: "13/10/2026",
+      status: "Triagem Concluída"
+    }
+  ];
+
+  const DEFAULT_B2B_ASOS = [
+    {
+      candidato: "Marcos Ferreira dos Santos",
+      cargo: "Carpinteiro de Obras",
+      dataAgendada: "15/10/2026 às 08:30",
+      exames: "Clínico Geral + Audiometria + Acuidade Visual (NR-35)",
+      statusLaudo: "Apto para Admissão",
+      statusColor: "emerald"
+    },
+    {
+      candidato: "Antônio Carlos Bezerra",
+      cargo: "Eletricista de Manutenção",
+      dataAgendada: "15/10/2026 às 10:15",
+      exames: "Clínico Geral + ECG + EEG + Glicemia (NR-10)",
+      statusLaudo: "Aguardando Exame na Clínica",
+      statusColor: "amber"
+    }
+  ];
+
+  // GESTÃO DE ESTADO LOCAL
+  function getB2BCandidatos() {
+    try {
+      const data = localStorage.getItem('labore_b2b_candidatos');
+      return data ? JSON.parse(data) : DEFAULT_B2B_CANDIDATOS;
+    } catch {
+      return DEFAULT_B2B_CANDIDATOS;
+    }
+  }
+
+  function saveB2BCandidatos(list: any[]) {
+    localStorage.setItem('labore_b2b_candidatos', JSON.stringify(list));
+  }
+
+  function getB2BRPs() {
+    try {
+      const data = localStorage.getItem('labore_b2b_rps');
+      return data ? JSON.parse(data) : DEFAULT_B2B_RPS;
+    } catch {
+      return DEFAULT_B2B_RPS;
+    }
+  }
+
+  function saveB2BRPs(list: any[]) {
+    localStorage.setItem('labore_b2b_rps', JSON.stringify(list));
+  }
+
+  function showToast(text: string) {
+    const toast = document.getElementById('b2b-toast');
+    const toastText = document.getElementById('b2b-toast-text');
+    if (toast && toastText) {
+      toastText.textContent = text;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+  }
+
+  // RENDERIZAR SHORTLIST
+  function renderShortlist(filtroVaga = 'todas') {
+    const grid = document.getElementById('grid-candidatos-shortlist');
+    const badge = document.getElementById('badge-shortlist-count');
+    const kpiShortlist = document.getElementById('kpi-b2b-shortlist');
+    if (!grid) return;
+
+    const candidatos = getB2BCandidatos();
+    const pendentes = candidatos.filter((c: any) => c.statusB2B === 'pendente');
+
+    if (badge) badge.textContent = String(pendentes.length);
+    if (kpiShortlist) kpiShortlist.textContent = String(pendentes.length);
+
+    const filtrados = candidatos.filter((c: any) => {
+      if (filtroVaga === 'todas') return true;
+      return c.cargo.includes(filtroVaga);
+    });
+
+    if (filtrados.length === 0) {
+      grid.innerHTML = `
+        <div class="col-span-full py-12 text-center text-slate-400">
+          <p class="text-sm">Nenhum candidato encontrado para o filtro selecionado.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtrados.map((c: any) => {
+      let statusBadge = '';
+      if (c.statusB2B === 'aprovado_entrevista') {
+        statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full">✓ Aprovado para Entrevista</span>`;
+      } else if (c.statusB2B === 'contratado') {
+        statusBadge = `<span class="px-2.5 py-1 bg-corporate-900 text-white text-[11px] font-bold rounded-full">🎉 Contratação Solicitada</span>`;
+      } else if (c.statusB2B === 'reprovado') {
+        statusBadge = `<span class="px-2.5 py-1 bg-rose-100 text-rose-800 text-[11px] font-bold rounded-full">✕ Descartado (${c.motivoReprovacao || 'Critério da Empresa'})</span>`;
+      } else {
+        statusBadge = `<span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full animate-pulse">⏳ Aguardando Sua Avaliação</span>`;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+          <div class="p-5 border-b border-slate-100">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-corporate-900">${c.cargo}</span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base font-black text-slate-900">${c.nome}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Pretensão: <strong class="text-emerald-700">${c.salarioPretensao}</strong> • ${c.cidade}</p>
+          </div>
+
+          <div class="p-5 space-y-4 bg-slate-50/50 flex-1">
+            <!-- DISC SCORE -->
+            <div class="bg-white p-3 rounded-xl border border-slate-200">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-slate-700">Perfil DISC:</span>
+                <span class="font-black text-corporate-900">${c.disc.perfil}</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1 text-[10px] text-center font-bold">
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 py-1 rounded">D ${c.disc.d}%</div>
+                <div class="bg-amber-50 border border-amber-200 text-amber-700 py-1 rounded">I ${c.disc.i}%</div>
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 py-1 rounded">S ${c.disc.s}%</div>
+                <div class="bg-sky-50 border border-sky-200 text-sky-700 py-1 rounded">C ${c.disc.c}%</div>
+              </div>
+            </div>
+
+            <!-- SST SCORE -->
+            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold text-slate-700">Aptidão em Normas (SST):</span>
+              <span class="font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Nota ${c.nrScore} / 10</span>
+            </div>
+
+            <!-- PARECER DA CONSULTORA -->
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Parecer da Consultora Labore:</p>
+              <p class="text-xs text-slate-700 italic bg-white p-3 rounded-xl border border-slate-200 leading-relaxed">
+                "${c.parecerConsultora}"
+              </p>
+            </div>
+          </div>
+
+          <!-- BOTÕES DE AÇÃO DO CLIENTE -->
+          <div class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center gap-2">
+            ${c.statusB2B === 'pendente' ? `
+              <button
+                onclick="window.aprovarEntrevista('${c.id}')"
+                class="flex-1 py-2 bg-corporate-900 hover:bg-corporate-800 text-white text-xs font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1 shadow-sm"
+              >
+                <span>👍 Aprovar Entrevista</span>
+              </button>
+              <button
+                onclick="window.solicitarContratacao('${c.id}')"
+                class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1 shadow-sm"
+              >
+                <span>🤝 Contratar</span>
+              </button>
+              <button
+                onclick="window.abrirModalReprovar('${c.id}')"
+                class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg transition-all text-center"
+                title="Descartar Candidato"
+              >
+                ✕
+              </button>
+            ` : `
+              <div class="w-full text-center text-xs text-slate-500 py-1">
+                Decisão registrada. A consultora Labore já foi notificada.
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // RENDERIZAR TABELA DE RPS
+  function renderRPs() {
+    const tbody = document.getElementById('tbody-b2b-rps');
+    const kpiVagas = document.getElementById('kpi-b2b-vagas');
+    if (!tbody) return;
+
+    const rps = getB2BRPs();
+    if (kpiVagas) kpiVagas.textContent = String(rps.length);
+
+    tbody.innerHTML = rps.map((rp: any) => `
+      <tr class="hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4 font-mono font-bold text-corporate-900">${rp.protocolo}</td>
+        <td class="py-3 px-4 font-bold text-slate-900">${rp.cargo} <span class="block text-[11px] font-normal text-slate-500">${rp.setor}</span></td>
+        <td class="py-3 px-4">${rp.vagas}</td>
+        <td class="py-3 px-4 font-semibold text-emerald-700">${rp.salario}</td>
+        <td class="py-3 px-4"><span class="px-2 py-0.5 bg-slate-100 rounded text-[11px] font-bold text-slate-700">${rp.nrs}</span></td>
+        <td class="py-3 px-4 text-slate-500">${rp.dataAbertura}</td>
+        <td class="py-3 px-4">
+          <span class="px-2.5 py-1 bg-amber-100 text-amber-900 rounded-full text-[11px] font-bold">
+            ${rp.status}
+          </span>
+        </td>
+        <td class="py-3 px-4 text-center">
+          <button onclick="window.visualizarDetalhesRP('${rp.protocolo}')" class="px-2.5 py-1 bg-corporate-50 hover:bg-corporate-100 text-corporate-900 rounded text-xs font-bold">
+            Ver Status
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // RENDERIZAR TABELA DE ASOS
+  function renderASOs() {
+    const tbody = document.getElementById('tbody-b2b-asos');
+    if (!tbody) return;
+
+    tbody.innerHTML = DEFAULT_B2B_ASOS.map((aso: any) => `
+      <tr class="hover:bg-slate-50 transition-colors">
+        <td class="py-3 px-4 font-bold text-slate-900">${aso.candidato}</td>
+        <td class="py-3 px-4 text-slate-700">${aso.cargo}</td>
+        <td class="py-3 px-4 font-mono text-slate-600">${aso.dataAgendada}</td>
+        <td class="py-3 px-4 text-slate-600 text-[11px]">${aso.exames}</td>
+        <td class="py-3 px-4">
+          <span class="px-2.5 py-1 bg-${aso.statusColor}-100 text-${aso.statusColor}-800 rounded-full text-[11px] font-bold">
+            ${aso.statusLaudo}
+          </span>
+        </td>
+        <td class="py-3 px-4 text-center">
+          <button onclick="alert('Guia Oficial de Encaminhamento ASO disponível para visualização na Labore.')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-bold">
+            Visualizar Guia
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  // INICIALIZAÇÃO
+  document.addEventListener('DOMContentLoaded', () => {
+    const loginScreen = document.getElementById('b2b-login-screen');
+    const cockpit = document.getElementById('b2b-cockpit');
+    const formLogin = document.getElementById('form-b2b-login');
+    const btnLogout = document.getElementById('btn-b2b-logout');
+
+    // Checar sessão B2B existente
+    const isLogged = localStorage.getItem('labore_b2b_logged');
+    if (isLogged === 'true' && loginScreen && cockpit) {
+      loginScreen.classList.add('hidden');
+      cockpit.classList.remove('hidden');
+      renderShortlist();
+      renderRPs();
+      renderASOs();
+    }
+
+    // Login submit
+    formLogin?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      localStorage.setItem('labore_b2b_logged', 'true');
+      if (loginScreen && cockpit) {
+        loginScreen.classList.add('hidden');
+        cockpit.classList.remove('hidden');
+        renderShortlist();
+        renderRPs();
+        renderASOs();
+        showToast('Login corporativo efetuado com sucesso! Bem-vindo, Construtora Constrix.');
+      }
+    });
+
+    // Logout
+    btnLogout?.addEventListener('click', () => {
+      localStorage.removeItem('labore_b2b_logged');
+      if (loginScreen && cockpit) {
+        cockpit.classList.add('hidden');
+        loginScreen.classList.remove('hidden');
+      }
+    });
+
+    // Troca de Abas
+    const tabShortlist = document.getElementById('tab-b2b-shortlist');
+    const tabRPs = document.getElementById('tab-b2b-requisicoes');
+    const tabASOs = document.getElementById('tab-b2b-asos');
+
+    const viewShortlist = document.getElementById('view-b2b-shortlist');
+    const viewRPs = document.getElementById('view-b2b-requisicoes');
+    const viewASOs = document.getElementById('view-b2b-asos');
+
+    function setActiveTab(activeTab: HTMLElement, activeView: HTMLElement) {
+      [tabShortlist, tabRPs, tabASOs].forEach(tab => {
+        if (!tab) return;
+        tab.classList.remove('border-corporate-900', 'text-corporate-950', 'active');
+        tab.classList.add('border-transparent', 'text-slate-500');
+      });
+      [viewShortlist, viewRPs, viewASOs].forEach(view => view?.classList.add('hidden'));
+
+      activeTab.classList.add('border-corporate-900', 'text-corporate-950', 'active');
+      activeTab.classList.remove('border-transparent', 'text-slate-500');
+      activeView.classList.remove('hidden');
+    }
+
+    tabShortlist?.addEventListener('click', () => tabShortlist && viewShortlist && setActiveTab(tabShortlist, viewShortlist));
+    tabRPs?.addEventListener('click', () => tabRPs && viewRPs && setActiveTab(tabRPs, viewRPs));
+    tabASOs?.addEventListener('click', () => tabASOs && viewASOs && setActiveTab(tabASOs, viewASOs));
+
+    // Filtro de Vagas no Shortlist
+    const selectFiltro = document.getElementById('select-filtro-vaga-shortlist') as HTMLSelectElement;
+    selectFiltro?.addEventListener('change', () => {
+      renderShortlist(selectFiltro.value);
+    });
+
+    // Modais de Abertura de RP
+    const modalRP = document.getElementById('modal-b2b-nova-rp');
+    const btnNovaRP = document.getElementById('btn-nova-rp');
+    const btnAbrirRPTab = document.getElementById('btn-abrir-rp-tab');
+    const btnFecharRP = document.getElementById('btn-fechar-modal-rp');
+    const btnCancelarRP = document.getElementById('btn-cancelar-modal-rp');
+    const formRP = document.getElementById('form-b2b-criar-rp');
+
+    function abrirModalRP() {
+      modalRP?.classList.remove('hidden');
+    }
+    function fecharModalRP() {
+      modalRP?.classList.add('hidden');
+    }
+
+    btnNovaRP?.addEventListener('click', abrirModalRP);
+    btnAbrirRPTab?.addEventListener('click', abrirModalRP);
+    btnFecharRP?.addEventListener('click', fecharModalRP);
+    btnCancelarRP?.addEventListener('click', fecharModalRP);
+
+    formRP?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cargo = (document.getElementById('rp-cargo') as HTMLInputElement).value;
+      const setor = (document.getElementById('rp-setor') as HTMLInputElement).value;
+      const vagas = parseInt((document.getElementById('rp-vagas') as HTMLInputElement).value || '1');
+      const salario = (document.getElementById('rp-salario') as HTMLInputElement).value;
+      const checkboxes = document.querySelectorAll('input[name="rp-nrs"]:checked');
+      const nrs = Array.from(checkboxes).map((cb: any) => cb.value).join(', ') || 'Nenhuma';
+
+      const protocolo = `RP-CONSTRIX-2026-00${Math.floor(Math.random() * 900 + 100)}`;
+      const novaRP = {
+        protocolo,
+        cargo,
+        setor,
+        vagas,
+        salario,
+        nrs,
+        dataAbertura: "Hoje",
+        status: "Recebida na Labore (Triagem Iniciada)"
+      };
+
+      const rps = getB2BRPs();
+      rps.unshift(novaRP);
+      saveB2BRPs(rps);
+
+      fecharModalRP();
+      renderRPs();
+      showToast(`Requisição ${protocolo} aberta com sucesso! A equipe Labore já iniciou a busca.`);
+    });
+
+    // Modal de Reprovação
+    const modalReprovar = document.getElementById('modal-b2b-reprovar');
+    const btnCancelarReprovar = document.getElementById('btn-cancelar-reprovar');
+    const formReprovar = document.getElementById('form-b2b-reprovar');
+
+    btnCancelarReprovar?.addEventListener('click', () => modalReprovar?.classList.add('hidden'));
+
+    formReprovar?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = (document.getElementById('reprovar-candidato-id') as HTMLInputElement).value;
+      const motivo = (document.getElementById('reprovar-motivo') as HTMLSelectElement).value;
+
+      const candidatos = getB2BCandidatos();
+      const cand = candidatos.find((c: any) => c.id === id);
+      if (cand) {
+        cand.statusB2B = 'reprovado';
+        cand.motivoReprovacao = motivo;
+        saveB2BCandidatos(candidatos);
+        renderShortlist();
+        showToast('Feedback registrado! A consultora Labore buscará novos candidatos.');
+      }
+      modalReprovar?.classList.add('hidden');
+    });
+
+    // Ações Globais nos Cards
+    (window as any).aprovarEntrevista = function(id: string) {
+      const candidatos = getB2BCandidatos();
+      const cand = candidatos.find((c: any) => c.id === id);
+      if (cand) {
+        cand.statusB2B = 'aprovado_entrevista';
+        saveB2BCandidatos(candidatos);
+        renderShortlist();
+        showToast(`Candidato ${cand.nome} aprovado! A Labore agendará a entrevista presencial.`);
+      }
+    };
+
+    (window as any).solicitarContratacao = function(id: string) {
+      const candidatos = getB2BCandidatos();
+      const cand = candidatos.find((c: any) => c.id === id);
+      if (cand) {
+        cand.statusB2B = 'contratado';
+        saveB2BCandidatos(candidatos);
+        renderShortlist();
+        showToast(`Contratação solicitada para ${cand.nome}! Encaminhamento de ASO gerado.`);
+      }
+    };
+
+    (window as any).abrirModalReprovar = function(id: string) {
+      const idInput = document.getElementById('reprovar-candidato-id') as HTMLInputElement;
+      if (idInput) idInput.value = id;
+      modalReprovar?.classList.remove('hidden');
+    };
+
+    (window as any).visualizarDetalhesRP = function(protocolo: string) {
+      alert(`Requisição ${protocolo}: Processo em andamento com banco de talentos ativo na Labore.`);
+    };
+
+  });
+</script>

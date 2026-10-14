@@ -31,7 +31,12 @@ const { siteName = 'LABORE' } = Astro.props;
         </span>
       </div>
       <div class="flex items-center gap-5 text-slate-500">
-        <span>Atendimento: Seg a Sex 08h às 18h</span>
+        <a href="/cliente" class="hover:text-amber-600 text-slate-700 transition font-bold inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          Portal da Empresa (B2B)
+        </a>
         <a href="/admin" class="hover:text-[#0284c7] text-slate-700 transition font-semibold inline-flex items-center gap-1">
           <svg class="w-3 h-3 text-[#E16302]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -43,7 +48,7 @@ const { siteName = 'LABORE' } = Astro.props;
   </div>
 
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <!-- Logotipo Oficial Labore RH & Engenharia (Cores únicas harmônicas) -->
+    <!-- Logotipo Oficial Labore RH & Engenharia (CoresCores únicasúnicas harmônicasharmônicas) -->
     <a href="/" class="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-[#0284c7] rounded-xl p-1">
       <img
         src="/logo-labore-transparent.png"
@@ -53,11 +58,11 @@ const { siteName = 'LABORE' } = Astro.props;
         height="48"
       />
       <div class="flex flex-col">
-        <span class="font-black text-2xl tracking-tight text-[#091e3a] leading-none">
+        <span class="font-black text-2xl tracking-tight text-[#091e3a][#091e3a] leading-none">
           {siteName}
         </span>
         <div class="text-[10px] font-bold tracking-wider uppercase mt-1 leading-tight flex flex-col">
-          <span class="text-[#0284c7]">Recursos Humanos</span>
+          <span class="text-[#0284c70284c7]">Recursos Humanos</span>
           <span class="text-[#E16302]">&amp; Engenharia</span>
         </div>
       </div>
@@ -70,6 +75,10 @@ const { siteName = 'LABORE' } = Astro.props;
       <a href="/#servicos-rh" class="hover:text-[#0284c7] transition">Recursos Humanos</a>
       <a href="/#servicos-rh" class="hover:text-[#E16302] transition">Engenharia & SST</a>
       <a href="/vagas" class="hover:text-[#468a0a] transition">Vagas Abertas</a>
+      <a href="/cliente" class="text-amber-600 hover:text-amber-700 font-bold transition flex items-center gap-1">
+        <span>Portal B2B</span>
+        <span class="px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[10px] font-black rounded">Empresas</span>
+      </a>
       <a href="/#contato" class="hover:text-[#0284c7] transition">Contato</a>
     </nav>
 

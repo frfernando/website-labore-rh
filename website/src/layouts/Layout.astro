@@ -24,10 +24,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang} class="scroll-smooth light" style="color-scheme: light;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
@@ -58,11 +59,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col dark:bg-slate-950 dark:text-slate-100 selection:bg-brand-500 selection:text-white">
+  <body class="min-h-screen bg-[#f8fafc] text-slate-800 antialiased flex flex-col selection:bg-[#0090d0] selection:text-white">
     <!-- Acessibilidade Universal: Skip Link (WCAG 2.2 AA) -->
     <a
       href="#conteudo-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-400"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0090d0] focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
     >
       Pular para o conteúdo principal
     </a>

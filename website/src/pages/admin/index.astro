@@ -235,6 +235,18 @@ import { LABORE_COMPANY } from '../../lib/types';
             Pipeline Kanban ATS (Por Vagas)
             <span id="tab-badge-kanban" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-orange-100 text-[#d86606] dark:bg-orange-950/80 dark:text-[#fed7aa]">0 vagas</span>
           </button>
+
+          <button
+            id="tab-financeiro"
+            type="button"
+            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Financeiro & Garantias
+            <span id="tab-badge-financeiro" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">R$ 5.350</span>
+          </button>
         </div>
 
         <div class="text-[11px] text-slate-500 dark:text-slate-400 pr-2 hidden lg:block">
@@ -659,6 +671,94 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
 
       </div>
+
+      <!-- ========================================== -->
+      <!-- ABA 3: MÓDULO FINANCEIRO & GARANTIAS (R&S) -->
+      <!-- ========================================== -->
+      <div id="view-financeiro" class="hidden space-y-6">
+
+        <!-- KPIs Financeiros -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Honorários Recebidos</span>
+            <span id="fin-kpi-recebidos" class="text-2xl font-black text-emerald-600 mt-1 block">R$ 0,00</span>
+            <span class="text-[11px] text-emerald-600 font-medium">Contratos liquidados</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">A Receber / Faturado</span>
+            <span id="fin-kpi-areceber" class="text-2xl font-black text-[#0284c7] mt-1 block">R$ 0,00</span>
+            <span class="text-[11px] text-slate-400">Boletos emitidos / A vencer</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Pendente de Faturamento</span>
+            <span id="fin-kpi-pendente" class="text-2xl font-black text-[#d86606] mt-1 block">R$ 0,00</span>
+            <span class="text-[11px] text-slate-400">Candidatos admitidos</span>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Garantias sob Vigência</span>
+            <span id="fin-kpi-garantias" class="text-2xl font-black text-purple-600 mt-1 block">0</span>
+            <span class="text-[11px] text-purple-600 font-medium">Contratos monitorados (30-90d)</span>
+          </div>
+        </div>
+
+        <!-- Barra de Ações do Financeiro -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Filtrar Faturamento:
+            </span>
+            <select id="fin-filtro-status" class="py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+              <option value="all">Todas as Cobranças</option>
+              <option value="pendente">Pendente de Faturamento</option>
+              <option value="faturado">Faturado / Boleto Emitido</option>
+              <option value="pago">Pago / Liquidado</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button
+              id="btn-exportar-financeiro"
+              type="button"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            >
+              Exportar Relatório
+            </button>
+            <button
+              id="btn-abrir-novo-fechamento"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition"
+            >
+              ➕ Novo Fechamento / Comissão
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabela de Contratos & Garantias de Reposição -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 font-bold uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4">Vaga & Cliente Contratante</th>
+                  <th class="py-3 px-4">Candidato Admitido</th>
+                  <th class="py-3 px-4">Remuneração & Honorários</th>
+                  <th class="py-3 px-4">Status da Fatura</th>
+                  <th class="py-3 px-4">Garantia de Reposição CLT (30-90 dias)</th>
+                  <th class="py-3 px-4 text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-financeiro-corpo" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Renderizado via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
 
     </div>
 
@@ -2082,6 +2182,95 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
     </div>
 
+
+    <!-- 12. MODAL: REGISTRAR FECHAMENTO FINANCEIRO & COMISSÃO -->
+    <div id="modal-novo-fechamento" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 text-xs">
+
+        <div class="flex items-start justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              Faturamento de Recrutamento & Seleção
+            </span>
+            <h2 class="text-xl font-black text-slate-900 dark:text-white mt-1">
+              Registrar Fechamento & Honorários de Vaga
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Lance a comissão devida pela empresa cliente e inicie o monitoramento da garantia de reposição.
+            </p>
+          </div>
+          <button id="btn-fechar-fechamento" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg text-lg">
+            ✕
+          </button>
+        </div>
+
+        <form id="form-novo-fechamento" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Vaga Concluída *</label>
+              <select id="fech-vaga-select" required class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                <!-- Populado via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Empresa Cliente *</label>
+              <input type="text" id="fech-empresa" required placeholder="Ex: Construtora Constrix" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white font-bold" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Candidato Contratado *</label>
+              <input type="text" id="fech-candidato" required placeholder="Ex: Carlos Eduardo Nogueira" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Salário de Admissão *</label>
+              <input type="text" id="fech-salario" required placeholder="R$ 3.850,00" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Honorários da Labore (R$) *</label>
+              <input type="text" id="fech-honorarios" required placeholder="R$ 1.925,00 (50%)" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white font-bold text-emerald-700 dark:text-emerald-400" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Data de Admissão / Início *</label>
+              <input type="date" id="fech-data-inicio" required class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Garantia de Reposição *</label>
+              <select id="fech-dias-garantia" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white font-bold">
+                <option value="90" selected>90 Dias (Período de Experiência CLT Padrão)</option>
+                <option value="60">60 Dias</option>
+                <option value="30">30 Dias</option>
+                <option value="0">Sem Garantia de Reposição</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Status da Cobrança</label>
+              <select id="fech-status-cobranca" class="w-full rounded-xl border border-slate-300 p-2.5 bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white font-bold">
+                <option value="pendente">Pendente de Faturamento</option>
+                <option value="faturado">Faturado (Boleto / NF Emitida)</option>
+                <option value="pago">Pago / Honorários Liquidados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <button type="button" id="btn-cancelar-fechamento" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+              Cancelar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md">
+              Salvar Fechamento Financeiro
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
   </div>
 
   <!-- Script da Aplicação Administrativa & ATS -->
@@ -2108,10 +2297,13 @@ import { LABORE_COMPANY } from '../../lib/types';
     // Abas de Modo
     const tabBanco = document.getElementById('tab-banco');
     const tabKanban = document.getElementById('tab-kanban');
+    const tabFinanceiro = document.getElementById('tab-financeiro');
     const tabBadgeBanco = document.getElementById('tab-badge-banco');
     const tabBadgeKanban = document.getElementById('tab-badge-kanban');
+    const tabBadgeFinanceiro = document.getElementById('tab-badge-financeiro');
     const viewBancoTalentos = document.getElementById('view-banco-talentos');
     const viewKanbanAts = document.getElementById('view-kanban-ats');
+    const viewFinanceiro = document.getElementById('view-financeiro');
 
     // Elementos do Banco / Tabela
     const tabelaCorpo = document.getElementById('tabela-corpo');
@@ -2254,28 +2446,40 @@ import { LABORE_COMPANY } from '../../lib/types';
       activeView = modo;
       localStorage.setItem(ACTIVE_VIEW_KEY, modo);
 
+      const inativoClass = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
+
+      tabBanco.className = inativoClass;
+      tabKanban.className = inativoClass;
+      if (tabFinanceiro) tabFinanceiro.className = inativoClass;
+
+      viewBancoTalentos.classList.add('hidden');
+      viewKanbanAts.classList.add('hidden');
+      if (viewFinanceiro) viewFinanceiro.classList.add('hidden');
+
       if (modo === 'banco') {
         tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm';
-        tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
         viewBancoTalentos.classList.remove('hidden');
-        viewKanbanAts.classList.add('hidden');
         renderizarBanco();
-      } else {
+      } else if (modo === 'kanban') {
         tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#d86606] text-white shadow-sm';
-        tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
-        viewBancoTalentos.classList.add('hidden');
         viewKanbanAts.classList.remove('hidden');
         renderizarKanban();
+      } else if (modo === 'financeiro') {
+        if (tabFinanceiro) tabFinanceiro.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-emerald-600 text-white shadow-sm';
+        if (viewFinanceiro) viewFinanceiro.classList.remove('hidden');
+        renderizarFinanceiro();
       }
     }
 
     tabBanco.addEventListener('click', () => alternarAba('banco'));
     tabKanban.addEventListener('click', () => alternarAba('kanban'));
+    if (tabFinanceiro) tabFinanceiro.addEventListener('click', () => alternarAba('financeiro'));
 
     // ==========================================
     // 3. CARREGAMENTO E PERSISTÊNCIA DOS DADOS
     // ==========================================
     function carregarTudo() {
+      carregarFinanceiro();
       // Carregar Candidatos
       try {
         const rawCands = localStorage.getItem(STORAGE_KEY);
@@ -4258,6 +4462,324 @@ Você ainda está disponível para novas vagas? Caso positivo, responda com seu 
           : 'ml-1 px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
         nrScoreBadge.textContent = `Nota ${nr.nota}/10 (${nr.status})`;
       }
+    }
+
+
+    // ==========================================
+    // 16. MÓDULO FINANCEIRO & GARANTIA REPOSIÇÃO
+    // ==========================================
+    const FINANCEIRO_STORAGE_KEY = 'labore_financeiro_v1';
+
+    let contratosFinanceiros = [];
+
+// Abas financeiras já declaradas no topo
+
+    const finKpiRecebidos = document.getElementById('fin-kpi-recebidos');
+    const finKpiAreceber = document.getElementById('fin-kpi-areceber');
+    const finKpiPendente = document.getElementById('fin-kpi-pendente');
+    const finKpiGarantias = document.getElementById('fin-kpi-garantias');
+    const finFiltroStatus = document.getElementById('fin-filtro-status');
+    const tabelaFinanceiroCorpo = document.getElementById('tabela-financeiro-corpo');
+
+    const modalNovoFechamento = document.getElementById('modal-novo-fechamento');
+    const btnAbrirNovoFechamento = document.getElementById('btn-abrir-novo-fechamento');
+    const btnFecharFechamento = document.getElementById('btn-fechar-fechamento');
+    const btnCancelarFechamento = document.getElementById('btn-cancelar-fechamento');
+    const formNovoFechamento = document.getElementById('form-novo-fechamento');
+    const fechVagaSelect = document.getElementById('fech-vaga-select');
+    const fechEmpresa = document.getElementById('fech-empresa');
+    const fechCandidato = document.getElementById('fech-candidato');
+    const fechSalario = document.getElementById('fech-salario');
+    const fechHonorarios = document.getElementById('fech-honorarios');
+    const fechDataInicio = document.getElementById('fech-data-inicio');
+    const fechDiasGarantia = document.getElementById('fech-dias-garantia');
+    const fechStatusCobranca = document.getElementById('fech-status-cobranca');
+    const btnExportarFinanceiro = document.getElementById('btn-exportar-financeiro');
+
+    function getSeedContratosFinanceiros() {
+      return [
+        {
+          id: 'fin-001',
+          vagaTitulo: 'Técnico em Segurança do Trabalho',
+          empresa: 'Construtora Constrix',
+          candidatoNome: 'Carlos Eduardo Nogueira',
+          salario: 'R$ 3.850,00',
+          honorarioValor: 1925.00,
+          honorarioFmt: 'R$ 1.925,00 (50%)',
+          dataAdmissao: '2026-10-10',
+          diasGarantiaTotal: 90,
+          status: 'pago',
+        },
+        {
+          id: 'fin-002',
+          vagaTitulo: 'Operador de Empilhadeira e Logística',
+          empresa: 'Usina Cocal / Logística',
+          candidatoNome: 'Lucas Henrique de Souza',
+          salario: 'R$ 2.650,00',
+          honorarioValor: 1325.00,
+          honorarioFmt: 'R$ 1.325,00 (50%)',
+          dataAdmissao: '2026-10-12',
+          diasGarantiaTotal: 60,
+          status: 'faturado',
+        },
+        {
+          id: 'fin-003',
+          vagaTitulo: 'Analista de Recursos Humanos Pleno',
+          empresa: 'Grupo Matsuda',
+          candidatoNome: 'Mariana Alves Santos',
+          salario: 'R$ 4.200,00',
+          honorarioValor: 2100.00,
+          honorarioFmt: 'R$ 2.100,00 (50%)',
+          dataAdmissao: '2026-10-14',
+          diasGarantiaTotal: 90,
+          status: 'pendente',
+        },
+      ];
+    }
+
+    function carregarFinanceiro() {
+      try {
+        const raw = localStorage.getItem(FINANCEIRO_STORAGE_KEY);
+        if (raw) {
+          contratosFinanceiros = JSON.parse(raw);
+        } else {
+          contratosFinanceiros = getSeedContratosFinanceiros();
+          salvarFinanceiro(contratosFinanceiros, false);
+        }
+      } catch (err) {
+        contratosFinanceiros = getSeedContratosFinanceiros();
+      }
+
+      renderizarFinanceiro();
+    }
+
+    function salvarFinanceiro(lista, reRender = true) {
+      contratosFinanceiros = lista;
+      localStorage.setItem(FINANCEIRO_STORAGE_KEY, JSON.stringify(lista));
+      if (reRender) renderizarFinanceiro();
+    }
+
+    function renderizarFinanceiro() {
+      // KPIs
+      let totalRecebidos = 0;
+      let totalAreceber = 0;
+      let totalPendente = 0;
+      let countGarantiasAtivas = 0;
+
+      const hoje = new Date();
+
+      contratosFinanceiros.forEach((c) => {
+        if (c.status === 'pago') totalRecebidos += c.honorarioValor;
+        else if (c.status === 'faturado') totalAreceber += c.honorarioValor;
+        else if (c.status === 'pendente') totalPendente += c.honorarioValor;
+
+        // Calcula garantia
+        const dataAdm = new Date(c.dataAdmissao + 'T12:00:00');
+        const diffDias = Math.floor((hoje - dataAdm) / (1000 * 60 * 60 * 24));
+        const diasRestantes = c.diasGarantiaTotal - diffDias;
+        if (diasRestantes > 0) countGarantiasAtivas++;
+      });
+
+      finKpiRecebidos.textContent = totalRecebidos.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      finKpiAreceber.textContent = totalAreceber.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      finKpiPendente.textContent = totalPendente.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      finKpiGarantias.textContent = `${countGarantiasAtivas} ativas`;
+
+      tabBadgeFinanceiro.textContent = totalRecebidos.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+      // Filtro
+      const filtro = finFiltroStatus.value;
+      const filtrados = contratosFinanceiros.filter((c) => {
+        if (filtro !== 'all' && c.status !== filtro) return false;
+        return true;
+      });
+
+      tabelaFinanceiroCorpo.innerHTML = '';
+
+      filtrados.forEach((c) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition text-xs';
+
+        // Cálculo dos dias de garantia
+        const dataAdm = new Date(c.dataAdmissao + 'T12:00:00');
+        const diffDias = Math.max(0, Math.floor((hoje - dataAdm) / (1000 * 60 * 60 * 24)));
+        const diasRestantes = Math.max(0, c.diasGarantiaTotal - diffDias);
+        const percGarantia = Math.min(100, Math.round((diffDias / c.diasGarantiaTotal) * 100));
+
+        let badgeGarantiaHtml = '';
+        if (diasRestantes <= 0) {
+          badgeGarantiaHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-black bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">✓ Período Cumprido (Garantia Concluída)</span>';
+        } else if (diasRestantes <= 15) {
+          badgeGarantiaHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 animate-pulse">⚠️ Alerta: Restam ${diasRestantes} dias</span>`;
+        } else if (diasRestantes <= 35) {
+          badgeGarantiaHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Atenção: Restam ${diasRestantes} dias</span>`;
+        } else {
+          badgeGarantiaHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Seguro: Restam ${diasRestantes} de ${c.diasGarantiaTotal}d</span>`;
+        }
+
+        // Status da fatura
+        let statusBadgeHtml = '';
+        if (c.status === 'pago') {
+          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">✓ Pago / Liquidado</span>';
+        } else if (c.status === 'faturado') {
+          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-[#0284c7] dark:bg-sky-950 dark:text-sky-300">Boleto Emitido</span>';
+        } else {
+          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-[#d86606] dark:bg-orange-950 dark:text-orange-300">Pendente de Emissão</span>';
+        }
+
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <strong class="text-slate-900 dark:text-white block">${c.vagaTitulo}</strong>
+            <span class="text-[11px] text-slate-500">${c.empresa}</span>
+          </td>
+
+          <td class="py-3 px-4">
+            <span class="font-bold text-slate-800 dark:text-slate-200 block">${c.candidatoNome}</span>
+            <span class="text-[10px] text-slate-400">Admissão: ${new Date(c.dataAdmissao + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
+          </td>
+
+          <td class="py-3 px-4">
+            <strong class="text-emerald-600 dark:text-emerald-400 block">${c.honorarioFmt}</strong>
+            <span class="text-[10px] text-slate-400">Salário: ${c.salario}</span>
+          </td>
+
+          <td class="py-3 px-4">
+            <select class="select-fin-status text-[11px] font-bold rounded-lg border border-slate-200 dark:border-slate-700 p-1 bg-white dark:bg-slate-800 cursor-pointer" data-id="${c.id}">
+              <option value="pendente" ${c.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+              <option value="faturado" ${c.status === 'faturado' ? 'selected' : ''}>Faturado</option>
+              <option value="pago" ${c.status === 'pago' ? 'selected' : ''}>Pago</option>
+            </select>
+          </td>
+
+          <td class="py-3 px-4">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                ${badgeGarantiaHtml}
+                <span class="text-[10px] text-slate-400 font-mono">${diffDias}d decorridos</span>
+              </div>
+              <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-purple-600 h-full rounded-full" style="width: ${percGarantia}%"></div>
+              </div>
+            </div>
+          </td>
+
+          <td class="py-3 px-4 text-right">
+            <button
+              class="btn-fin-excluir p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900"
+              data-id="${c.id}"
+              title="Excluir Fechamento"
+            >
+              ✕
+            </button>
+          </td>
+        `;
+
+        tabelaFinanceiroCorpo.appendChild(tr);
+      });
+
+      // Eventos de alteração de status da fatura
+      document.querySelectorAll('.select-fin-status').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const id = sel.getAttribute('data-id');
+          const novoStatus = e.target.value;
+          const idx = contratosFinanceiros.findIndex((c) => c.id === id);
+          if (idx !== -1) {
+            contratosFinanceiros[idx].status = novoStatus;
+            salvarFinanceiro(contratosFinanceiros, true);
+          }
+        });
+      });
+
+      // Eventos de exclusão
+      document.querySelectorAll('.btn-fin-excluir').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          if (confirm('Deseja excluir este registro financeiro?')) {
+            salvarFinanceiro(contratosFinanceiros.filter((c) => c.id !== id), true);
+          }
+        });
+      });
+    }
+
+    if (finFiltroStatus) finFiltroStatus.addEventListener('change', renderizarFinanceiro);
+
+    // Modal Novo Fechamento
+    if (btnAbrirNovoFechamento) {
+      btnAbrirNovoFechamento.addEventListener('click', () => {
+        // Popula select de vagas
+        fechVagaSelect.innerHTML = '';
+        jobs.forEach((j) => {
+          const opt = document.createElement('option');
+          opt.value = j.id;
+          opt.textContent = `${j.title} (${j.companyName})`;
+          if (j.id === activeJobId) opt.selected = true;
+          fechVagaSelect.appendChild(opt);
+        });
+
+        const hoje = new Date().toISOString().slice(0, 10);
+        fechDataInicio.value = hoje;
+
+        const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
+        if (vagaAtiva) {
+          fechEmpresa.value = vagaAtiva.companyName;
+          fechSalario.value = vagaAtiva.salary || 'R$ 3.500,00';
+          fechHonorarios.value = 'R$ 1.750,00 (50%)';
+        }
+
+        modalNovoFechamento.classList.remove('hidden');
+      });
+    }
+
+    if (btnFecharFechamento) btnFecharFechamento.addEventListener('click', () => modalNovoFechamento.classList.add('hidden'));
+    if (btnCancelarFechamento) btnCancelarFechamento.addEventListener('click', () => modalNovoFechamento.classList.add('hidden'));
+
+    if (formNovoFechamento) {
+      formNovoFechamento.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const vagaId = fechVagaSelect.value;
+        const vaga = jobs.find((j) => j.id === vagaId);
+
+        // Extrai valor numérico dos honorários
+        const honTxt = fechHonorarios.value.replace(/[^0-9,.]/g, '').replace(',', '.');
+        const honVal = parseFloat(honTxt) || 1500.0;
+
+        const novoFechamento = {
+          id: 'fin-' + Date.now().toString(36),
+          vagaTitulo: vaga ? vaga.title : 'Vaga Avulsa',
+          empresa: fechEmpresa.value.trim(),
+          candidatoNome: fechCandidato.value.trim(),
+          salario: fechSalario.value.trim(),
+          honorarioValor: honVal,
+          honorarioFmt: fechHonorarios.value.trim(),
+          dataAdmissao: fechDataInicio.value || new Date().toISOString().slice(0, 10),
+          diasGarantiaTotal: parseInt(fechDiasGarantia.value) || 90,
+          status: fechStatusCobranca.value,
+        };
+
+        contratosFinanceiros = [novoFechamento, ...contratosFinanceiros];
+        salvarFinanceiro(contratosFinanceiros, true);
+        modalNovoFechamento.classList.add('hidden');
+        alert(`Fechamento da vaga registrado com sucesso! Honorário de ${novoFechamento.honorarioFmt} lançado.`);
+      });
+    }
+
+    if (btnExportarFinanceiro) {
+      btnExportarFinanceiro.addEventListener('click', () => {
+        let csv = 'Vaga;Empresa;Candidato;Salario;Honorario;Admissao;Garantia_Dias;Status\n';
+        contratosFinanceiros.forEach((c) => {
+          csv += `"${c.vagaTitulo}";"${c.empresa}";"${c.candidatoNome}";"${c.salario}";"${c.honorarioFmt}";"${c.dataAdmissao}";"${c.diasGarantiaTotal}";"${c.status}"\n`;
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.setAttribute('href', url);
+        link.setAttribute('download', `labore_financeiro_${new Date().toISOString().slice(0, 10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
     }
 
     // Iniciar aplicação

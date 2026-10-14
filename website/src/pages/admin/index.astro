@@ -19,23 +19,25 @@ import { LABORE_COMPANY } from '../../lib/types';
       #modal-nova-vaga,
       #modal-vincular-candidato,
       #painel-configuracao-aso,
+      #painel-configuracao-parecer,
       .no-print {
         display: none !important;
       }
-      #modal-guia-aso {
+      /* Modo Impressão da Guia ASO */
+      body.printing-aso #modal-guia-aso {
         display: block !important;
         position: static !important;
         background: white !important;
         padding: 0 !important;
         z-index: 99999 !important;
       }
-      #modal-guia-aso > div {
+      body.printing-aso #modal-guia-aso > div {
         max-width: 100% !important;
         box-shadow: none !important;
         border: none !important;
         padding: 0 !important;
       }
-      #folha-guia-aso {
+      body.printing-aso #folha-guia-aso {
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -48,17 +50,37 @@ import { LABORE_COMPANY } from '../../lib/types';
         color: black !important;
         background: white !important;
       }
-      #folha-guia-aso * {
-        color: black !important;
+      /* Modo Impressão do Parecer Executivo Shortlist */
+      body.printing-parecer #modal-parecer-executivo {
+        display: block !important;
+        position: static !important;
+        background: white !important;
+        padding: 0 !important;
+        z-index: 99999 !important;
       }
-      #folha-guia-aso .bg-ribbon-labore {
+      body.printing-parecer #modal-parecer-executivo > div {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      body.printing-parecer #folha-parecer-executivo {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        border: 2px solid #091e3a !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: 9pt !important;
+        color: black !important;
+        background: white !important;
+      }
+      .bg-ribbon-labore {
         background: linear-gradient(90deg, #178cd0 0%, #178cd0 22%, #FDE407 36%, #559e0d 50%, #d86606 78%, #E16302 100%) !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-      }
-      #folha-guia-aso .table-bordered td,
-      #folha-guia-aso .table-bordered th {
-        border: 1px solid #94a3b8 !important;
       }
     }
   </style>
@@ -414,8 +436,22 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <!-- Botões de Ação do ATS -->
           <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
+
+            <button
+              id="btn-abrir-parecer-executivo"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#091e3a] hover:bg-[#075985] text-white text-xs font-bold shadow-sm transition"
+              title="Gerar Relatório Executivo dos Finalistas para a Empresa Cliente com blindagem de contatos"
+            >
+              <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              📄 Parecer Executivo (Shortlist)
+            </button>
+
             <button
               id="btn-abrir-vincular-candidato"
+
               class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
               title="Puxar candidatos do banco geral para esta vaga"
             >
@@ -1405,6 +1441,178 @@ import { LABORE_COMPANY } from '../../lib/types';
                 <div class="border-t border-slate-400 pt-1">
                   <strong>Médico Examinador</strong><br />
                   <span class="text-slate-500">Carimbo e CRM-SP</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- 9. MODAL: RELATÓRIO / PARECER EXECUTIVO SHORTLIST (Blindagem Comercial) -->
+    <div id="modal-parecer-executivo" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-6xl w-full max-h-[95vh] overflow-y-auto shadow-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4">
+
+        <!-- Topo do Modal (oculto na impressão) -->
+        <div class="no-print flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-lg">📄</span>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                Parecer Executivo de Apresentação de Candidatos (Shortlist)
+              </h2>
+              <p class="text-xs text-slate-500">Relatório formal para a diretoria do cliente com pareceres comportamentais e blindagem de honorários.</p>
+            </div>
+          </div>
+          <button id="btn-fechar-parecer" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-lg text-lg">
+            ✕
+          </button>
+        </div>
+
+        <!-- Grade de Trabalho: Configuração à Esquerda, Visualização à Direita -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- PAINEL DE CONFIGURAÇÃO (Oculto na impressão) -->
+          <div id="painel-configuracao-parecer" class="no-print lg:col-span-5 space-y-4 text-xs bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700 max-h-[80vh] overflow-y-auto">
+
+            <!-- Ações Principais -->
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-700">
+              <button
+                id="btn-imprimir-parecer"
+                type="button"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-[#091e3a] hover:bg-[#0284c7] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
+              >
+                🖨️ Imprimir / Salvar em PDF
+              </button>
+              <button
+                id="btn-copiar-parecer-texto"
+                type="button"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition text-center"
+              >
+                📋 Copiar p/ WhatsApp/E-mail
+              </button>
+            </div>
+
+            <!-- Blindagem Comercial de Honorários -->
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl space-y-1.5">
+              <label class="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-200 cursor-pointer">
+                <input type="checkbox" id="chk-blindar-contatos" class="rounded text-[#E16302] w-4 h-4" checked />
+                <span>🔒 Blindar Contatos (Anti-Fraude de Comissão)</span>
+              </label>
+              <p class="text-[11px] text-amber-800 dark:text-amber-300">
+                Oculta telefone e e-mail no documento enviado ao cliente, forçando que as entrevistas sejam agendadas exclusivamente através da Labore.
+              </p>
+            </div>
+
+            <!-- Seleção de Candidatos Finalistas -->
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                Selecione os Finalistas desta Vaga (Shortlist)
+              </label>
+              <div id="lista-checks-finalistas" class="space-y-1.5 max-h-48 overflow-y-auto p-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                <!-- Checkboxes populados dinamicamente via JS -->
+              </div>
+            </div>
+
+            <!-- Parecer do Recrutador -->
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Síntese / Parecer Geral da Seleção Labore
+              </label>
+              <textarea
+                id="parecer-geral-texto"
+                rows="3"
+                class="w-full rounded-xl border border-slate-300 p-2.5 bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                placeholder="Apresentamos à diretoria os profissionais finalistas aprovados nas etapas de triagem técnica, checagem de NRs e entrevista comportamental..."
+              ></textarea>
+            </div>
+
+            <div class="p-3 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 rounded-xl text-[11px] text-sky-900 dark:text-sky-300">
+              💡 <strong>Dica de Fechamento:</strong> Este parecer agrega autoridade imediata à sua agência perante diretores e gerentes de RH, justificando valores de R$ 2.000+ por processo seletivo.
+            </div>
+
+          </div>
+
+          <!-- PAINEL DE VISUALIZAÇÃO DA FOLHA TIMBRADA EXECUTIVA (Imprime perfeitamente) -->
+          <div class="lg:col-span-7 overflow-y-auto max-h-[85vh] p-2 sm:p-4 bg-slate-100 dark:bg-slate-950 rounded-2xl border border-slate-300 dark:border-slate-800 shadow-inner flex justify-center">
+
+            <!-- FOLHA DO PARECER EXECUTIVO -->
+            <div id="folha-parecer-executivo" class="bg-white text-slate-900 p-6 sm:p-8 rounded-xl shadow-lg border border-slate-300 max-w-2xl w-full text-[11px] leading-tight space-y-4 font-sans">
+
+              <!-- Cabeçalho Executivo Oficial -->
+              <div class="flex items-center justify-between border-b-2 border-[#091e3a] pb-3">
+                <div class="flex items-center gap-3">
+                  <img src="/logo-labore-transparent.png" alt="Labore Logo" class="h-14 w-auto object-contain" width="56" height="56" />
+                  <div>
+                    <h1 class="text-base font-black text-[#091e3a] tracking-tight uppercase leading-none">
+                      LABORE RECURSOS HUMANOS & ENGENHARIA
+                    </h1>
+                    <p class="text-[10px] text-slate-600 font-semibold mt-0.5">
+                      Recrutamento Estratégico por Competências & Consultoria em Engenharia SST
+                    </p>
+                    <p class="text-[9px] text-slate-500 mt-0.5">
+                      R. José Bongiovani, 538 - Pres. Prudente - SP • Fone: (18) 99742-1188 • selecao@laborerh.com.br
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="px-2.5 py-1 rounded bg-amber-100 text-[#d86606] font-black text-[9px] border border-amber-300 uppercase block tracking-wider">
+                    CONFIDENCIAL
+                  </span>
+                  <span id="preview-parecer-data" class="text-[9px] text-slate-500 block mt-1">14/10/2026</span>
+                </div>
+              </div>
+
+              <!-- Ribbon Decorativo Labore -->
+              <div class="h-1.5 w-full bg-ribbon-labore rounded-full"></div>
+
+              <!-- Título do Documento -->
+              <div class="text-center py-1.5 bg-slate-50 rounded-lg border border-slate-200">
+                <h2 class="text-xs font-black uppercase text-[#091e3a] tracking-wider">
+                  RELATÓRIO EXECUTIVO DE APRESENTAÇÃO DE CANDIDATOS (SHORTLIST)
+                </h2>
+                <p class="text-[10px] font-bold text-[#0284c7] mt-0.5" id="preview-parecer-vaga-empresa">
+                  Vaga: Técnico em Segurança do Trabalho • Empresa: Construtora Constrix
+                </p>
+              </div>
+
+              <!-- Parecer Geral da Seleção -->
+              <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/50 text-[10px] text-slate-700 leading-relaxed italic" id="preview-parecer-geral">
+                "Apresentamos à diretoria os profissionais finalistas aprovados nas etapas de triagem técnica, checagem de qualificações/NRs e entrevista por competências realizada pela equipe de Recursos Humanos da Labore."
+              </div>
+
+              <!-- Lista de Candidatos Finalistas -->
+              <div id="preview-finalistas-container" class="space-y-3">
+                <!-- Renderizado via JS -->
+              </div>
+
+              <!-- Aviso de Proteção de Honorários e Contatos -->
+              <div class="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200 text-[9.5px] text-amber-950 space-y-1">
+                <strong class="block text-[#d86606] uppercase font-black">
+                  🔒 Agendamento de Entrevistas & Blindagem de Honorários (Cláusula de R&S):
+                </strong>
+                <p>
+                  Para agendar entrevistas com os finalistas acima ou aprovar a contratação, entre em contato exclusivamente com a coordenação de R&S da Labore pelo telefone/WhatsApp <strong>(18) 99742-1188</strong>.
+                </p>
+                <p class="text-[8.5px] text-amber-900/80">
+                  Conforme contrato de prestação de serviços, a contratação direta ou indireta de qualquer profissional apresentado neste relatório no período de até 180 dias vinculará o faturamento regular dos honorários de recrutamento da Labore.
+                </p>
+              </div>
+
+              <!-- Assinatura da Agência -->
+              <div class="pt-4 flex items-center justify-between text-[9px] border-t border-slate-200">
+                <div>
+                  <strong class="text-slate-900">Labore Recursos Humanos e Engenharia</strong><br />
+                  <span class="text-slate-500">Unidade Presidente Prudente - SP</span>
+                </div>
+                <div class="text-right">
+                  <strong class="text-slate-900">Coordenação de Recrutamento & Seleção</strong><br />
+                  <span class="text-slate-500">contato@laborerh.com.br</span>
                 </div>
               </div>
 
@@ -2903,6 +3111,227 @@ Favor confirmar o recebimento desta convocação.`;
           abrirModalGuiaAso(candId);
         });
       });
+    }
+
+
+    // Elementos do Modal de Parecer Executivo Shortlist
+    const modalParecer = document.getElementById('modal-parecer-executivo');
+    const btnAbrirParecer = document.getElementById('btn-abrir-parecer-executivo');
+    const btnFecharParecer = document.getElementById('btn-fechar-parecer');
+    const btnImprimirParecer = document.getElementById('btn-imprimir-parecer');
+    const btnCopiarParecerTexto = document.getElementById('btn-copiar-parecer-texto');
+
+    const chkBlindarContatos = document.getElementById('chk-blindar-contatos');
+    const listaChecksFinalistas = document.getElementById('lista-checks-finalistas');
+    const parecerGeralTexto = document.getElementById('parecer-geral-texto');
+
+    const previewParecerData = document.getElementById('preview-parecer-data');
+    const previewParecerVagaEmpresa = document.getElementById('preview-parecer-vaga-empresa');
+    const previewParecerGeral = document.getElementById('preview-parecer-geral');
+    const previewFinalistasContainer = document.getElementById('preview-finalistas-container');
+
+    let finalistasSelecionadosIds = [];
+
+    function abrirModalParecerExecutivo() {
+      const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
+      if (!vagaAtiva) {
+        alert('Selecione uma vaga antes de gerar o Parecer Executivo.');
+        return;
+      }
+
+      previewParecerData.textContent = new Date().toLocaleDateString('pt-BR');
+      previewParecerVagaEmpresa.textContent = `Vaga: ${vagaAtiva.title} • Empresa: ${vagaAtiva.companyName}`;
+      parecerGeralTexto.value = `Apresentamos formalmente à diretoria da ${vagaAtiva.companyName} os profissionais finalistas triados, testados e aprovados pela equipe da Labore Recursos Humanos para a função de ${vagaAtiva.title}.`;
+
+      // Busca os candidatos da vaga ativa
+      const candidatosNaVaga = candidates.filter((c) => c.jobId === vagaAtiva.id);
+      
+      listaChecksFinalistas.innerHTML = '';
+      if (candidatosNaVaga.length === 0) {
+        listaChecksFinalistas.innerHTML = `
+          <div class="p-3 text-center text-slate-400 text-xs">
+            Nenhum candidato vinculado a esta vaga ainda. Vincule candidatos no funil antes de gerar o relatório.
+          </div>
+        `;
+        finalistasSelecionadosIds = [];
+      } else {
+        // Seleciona por padrão até 3 candidatos (preferencialmente os que estão em entrevista, cliente ou aso)
+        finalistasSelecionadosIds = candidatosNaVaga.slice(0, 3).map((c) => c.id);
+
+        candidatosNaVaga.forEach((c) => {
+          const isChecked = finalistasSelecionadosIds.includes(c.id);
+          const item = document.createElement('label');
+          item.className = 'flex items-center justify-between p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer border border-slate-100 dark:border-slate-800';
+
+          item.innerHTML = `
+            <div class="flex items-center gap-2">
+              <input type="checkbox" class="chk-finalista rounded text-[#0284c7]" value="${c.id}" ${isChecked ? 'checked' : ''} />
+              <div>
+                <span class="font-bold text-slate-900 dark:text-white block text-xs">${c.name}</span>
+                <span class="text-[10px] text-slate-500">${c.targetRole} • Etapa: ${c.kanbanStage || 'Triagem'}</span>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-emerald-600">${c.salaryExpectation || ''}</span>
+          `;
+
+          listaChecksFinalistas.appendChild(item);
+        });
+
+        // Eventos dos checkboxes de finalistas
+        listaChecksFinalistas.querySelectorAll('.chk-finalista').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const id = chk.value;
+            if (chk.checked) {
+              if (!finalistasSelecionadosIds.includes(id)) finalistasSelecionadosIds.push(id);
+            } else {
+              finalistasSelecionadosIds = finalistasSelecionadosIds.filter((cid) => cid !== id);
+            }
+            atualizarPreviewFolhaParecer();
+          });
+        });
+      }
+
+      atualizarPreviewFolhaParecer();
+      modalParecer.classList.remove('hidden');
+    }
+
+    function atualizarPreviewFolhaParecer() {
+      const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
+      previewParecerGeral.textContent = `"${parecerGeralTexto.value.trim() || 'Apresentamos à diretoria os profissionais finalistas qualificados pela Labore.'}"`;
+
+      previewFinalistasContainer.innerHTML = '';
+
+      const selecionados = candidates.filter((c) => finalistasSelecionadosIds.includes(c.id));
+
+      if (selecionados.length === 0) {
+        previewFinalistasContainer.innerHTML = `
+          <div class="p-6 text-center text-slate-400 border border-dashed border-slate-200 rounded-lg">
+            Nenhum candidato selecionado para a shortlist. Marque ao menos um candidato no painel à esquerda.
+          </div>
+        `;
+        return;
+      }
+
+      const blindar = chkBlindarContatos.checked;
+
+      selecionados.forEach((c, idx) => {
+        const bloco = document.createElement('div');
+        bloco.className = 'p-3 rounded-lg border border-slate-200 bg-white text-[10px] space-y-2';
+
+        // Menções a NRs
+        const nrMatches = (c.coursesAndCerts || '').match(/NR-\d+/gi) || [];
+
+        bloco.innerHTML = `
+          <div class="flex items-start justify-between border-b border-slate-100 pb-1.5">
+            <div>
+              <span class="text-[9px] font-black uppercase text-[#0284c7] block">Candidato Finalista #${idx + 1}</span>
+              <h3 class="text-xs font-black text-slate-900">${c.name}</h3>
+              <span class="text-[10px] text-slate-600 font-medium">${c.targetRole} • ${c.educationLevel || 'Ensino Médio'}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[9px] text-slate-400 block uppercase font-bold">Pretensão:</span>
+              <strong class="text-emerald-700 font-black text-[11px]">${c.salaryExpectation || 'A combinar'}</strong>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[9.5px]">
+            <div>
+              <strong class="text-slate-700 block">Histórico & Qualificações:</strong>
+              <p class="text-slate-600 leading-tight">${c.summary || c.experience || 'Profissional com sólida trajetória no setor.'}</p>
+            </div>
+            <div>
+              <strong class="text-slate-700 block">Parecer da Seleção Labore:</strong>
+              <p class="text-slate-700 italic leading-tight">"${c.notes || 'Candidato pontual, com ótima comunicação verbal e perfil perfeitamente aderente à cultura da empresa.'}"</p>
+            </div>
+          </div>
+
+          ${nrMatches.length > 0 ? `
+            <div class="flex items-center gap-1.5 pt-1">
+              <span class="text-[9px] font-bold text-slate-500">Normas & Cursos:</span>
+              ${nrMatches.map((nr) => `<span class="px-1.5 py-0.2 rounded text-[8.5px] font-black bg-amber-100 text-[#d86606]">${nr}</span>`).join(' ')}
+            </div>
+          ` : ''}
+
+          <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px]">
+            <div>
+              <span class="text-slate-400">Localidade:</span> <strong class="text-slate-700">${c.city}</strong>
+            </div>
+            <div>
+              <span class="text-slate-400">Contato:</span>
+              ${blindar 
+                ? '<strong class="text-amber-700 font-mono">🔒 (18) *****-**** (Intermediação Labore)</strong>' 
+                : `<strong class="text-slate-800 font-mono">${c.phone}</strong>`}
+            </div>
+          </div>
+        `;
+
+        previewFinalistasContainer.appendChild(bloco);
+      });
+    }
+
+    if (btnAbrirParecer) {
+      btnAbrirParecer.addEventListener('click', abrirModalParecerExecutivo);
+    }
+
+    if (btnFecharParecer) {
+      btnFecharParecer.addEventListener('click', () => modalParecer.classList.add('hidden'));
+    }
+
+    if (chkBlindarContatos) {
+      chkBlindarContatos.addEventListener('change', atualizarPreviewFolhaParecer);
+    }
+
+    if (parecerGeralTexto) {
+      parecerGeralTexto.addEventListener('input', atualizarPreviewFolhaParecer);
+    }
+
+    if (btnImprimirParecer) {
+      btnImprimirParecer.addEventListener('click', () => {
+        document.body.className = 'printing-parecer';
+        window.print();
+        document.body.className = '';
+      });
+    }
+
+    if (btnCopiarParecerTexto) {
+      btnCopiarParecerTexto.addEventListener('click', () => {
+        const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
+        const selecionados = candidates.filter((c) => finalistasSelecionadosIds.includes(c.id));
+        
+        let texto = `*LABORE RECURSOS HUMANOS & ENGENHARIA*\n`;
+        texto += `*RELATÓRIO DE APRESENTAÇÃO DE FINALISTAS (SHORTLIST)*\n\n`;
+        texto += `*Vaga:* ${vagaAtiva ? vagaAtiva.title : 'A definir'}\n`;
+        texto += `*Cliente:* ${vagaAtiva ? vagaAtiva.companyName : 'Confidencial'}\n`;
+        texto += `*Data:* ${new Date().toLocaleDateString('pt-BR')}\n\n`;
+        texto += `"${parecerGeralTexto.value.trim()}"\n\n`;
+        texto += `*CANDIDATOS FINALISTAS SELECIONADOS:*\n`;
+
+        selecionados.forEach((c, i) => {
+          texto += `\n*${i + 1}. ${c.name}*\n`;
+          texto += `• Cargo: ${c.targetRole}\n`;
+          texto += `• Formação: ${c.educationLevel || 'Ensino Médio'}\n`;
+          texto += `• Pretensão: ${c.salaryExpectation || 'A combinar'}\n`;
+          texto += `• Parecer: "${c.notes || 'Excelente perfil técnico e comportamental.'}"\n`;
+          texto += `• Contato: Intermediação exclusiva Labore RH\n`;
+        });
+
+        texto += `\n📌 *Para agendar a entrevista com os finalistas, favor responder a esta mensagem ou ligar para (18) 99742-1188.*`;
+
+        navigator.clipboard.writeText(texto).then(() => {
+          alert('Relatório copiado com sucesso para a área de transferência! Cole no WhatsApp ou E-mail da diretoria.');
+        }).catch(() => {
+          alert('Texto gerado:\n\n' + texto);
+        });
+      });
+    }
+
+    // Atualizar listener do botão imprimir ASO para usar a classe printing-aso
+    if (btnImprimirGuiaAso) {
+      btnImprimirGuiaAso.onclick = () => {
+        document.body.className = 'printing-aso';
+        window.print();
+        document.body.className = '';
+      };
     }
 
     // Iniciar aplicação

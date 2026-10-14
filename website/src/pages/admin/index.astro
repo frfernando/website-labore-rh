@@ -2742,6 +2742,14 @@ import { LABORE_COMPANY } from '../../lib/types';
       const btnExportar = document.getElementById('btn-exportar-csv');
       const btnBalcao = document.getElementById('btn-abrir-manual');
 
+      if (btnBalcao) {
+        if (user.role === 'recepcao') {
+          btnBalcao.classList.add('ring-2', 'ring-amber-400');
+        } else {
+          btnBalcao.classList.remove('ring-2', 'ring-amber-400');
+        }
+      }
+
       // Regras de Abas & Visibilidade
       if (user.role === 'diretoria') {
         if (tabFinanceiro) tabFinanceiro.classList.remove('hidden');
@@ -4001,7 +4009,6 @@ import { LABORE_COMPANY } from '../../lib/types';
       }
 
       const separador = linhas[0].includes(';') ? ';' : ',';
-      const cabecalhos = linhas[0].split(separador).map((h) => h.trim().toLowerCase().replace(/["']/g, ''));
 
       const parsed = [];
       for (let i = 1; i < linhas.length; i++) {
@@ -4275,6 +4282,7 @@ Patricia Helena Souza;Analista de Recrutamento & Seleção;Recursos Humanos;(18)
 Sua admissão para a vaga de *${asoCargo.value}* na empresa *${asoEmpresa.value}* foi aprovada!
 
 🩺 *Encaminhamento para Exame Admissional (ASO):*
+• Previsão de Admissão: ${dataFmt}
 • Local: Sede da Labore SST
 • Endereço: Rua José Bongiovani, 538 - Vila Liberdade, Pres. Prudente - SP
 • Data Prevista: 
@@ -4405,7 +4413,6 @@ Favor confirmar o recebimento desta convocação.`;
     }
 
     function atualizarPreviewFolhaParecer() {
-      const vagaAtiva = jobs.find((j) => j.id === activeJobId) || jobs[0];
       previewParecerGeral.textContent = `"${parecerGeralTexto.value.trim() || 'Apresentamos à diretoria os profissionais finalistas qualificados pela Labore.'}"`;
 
       previewFinalistasContainer.innerHTML = '';
@@ -5148,15 +5155,7 @@ Você ainda está disponível para novas vagas? Caso positivo, responda com seu 
           badgeGarantiaHtml = `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Seguro: Restam ${diasRestantes} de ${c.diasGarantiaTotal}d</span>`;
         }
 
-        // Status da fatura
-        let statusBadgeHtml = '';
-        if (c.status === 'pago') {
-          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">✓ Pago / Liquidado</span>';
-        } else if (c.status === 'faturado') {
-          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-[#0284c7] dark:bg-sky-950 dark:text-sky-300">Boleto Emitido</span>';
-        } else {
-          statusBadgeHtml = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-[#d86606] dark:bg-orange-950 dark:text-orange-300">Pendente de Emissão</span>';
-        }
+
 
         tr.innerHTML = `
           <td class="py-3 px-4">

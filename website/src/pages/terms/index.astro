@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { LABORE_COMPANY } from '../../config/site.config';
 ---
 
 <Layout title="Termos de Serviço & Condições Gerais de Uso">
@@ -16,9 +17,9 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="prose prose-slate dark:prose-invert max-w-none space-y-6 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Aceitação dos Termos</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Partes e Aceitação</h2>
           <p class="mt-2">
-            Ao acessar e utilizar este website ou contratar qualquer um de nossos serviços digitais, você concorda expressamente em cumprir e vincular-se aos presentes Termos de Serviço e a todas as leis e regulamentos aplicáveis à sua jurisdição.
+            Este site é operado por <strong>{LABORE_COMPANY.name}</strong>, com sede em {LABORE_COMPANY.address}, {LABORE_COMPANY.city} - {LABORE_COMPANY.state}. Ao acessar o portal ou utilizar nossos serviços de recrutamento, consultoria em RH e engenharia de segurança do trabalho, você concorda com estes Termos e com a legislação aplicável.
           </p>
         </div>
 

@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyMobileCTA from '../components/StickyMobileCTA.astro';
 import CookieConsent from '../components/compliance/CookieConsent.astro';
+import { LABORE_COMPANY } from '../config/site.config';
 
 interface Props {
   title: string;
@@ -76,12 +77,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh
 
     <!-- CRO & Conversão Mobile (Fixa no rodapé para smartphones) -->
     <StickyMobileCTA
-      phoneNumber="551832210105"
+      phoneNumber={LABORE_COMPANY.whatsappClean}
       message="Olá! Vim pelo site da Labore e gostaria de obter informações."
-      telephoneNumber="+551832210105"
+      telephoneNumber={`+${LABORE_COMPANY.whatsappClean}`}
     />
 
     <!-- 🍪 CMP Internacional: Banner de Cookies & Privacidade (LGPD) -->
-    <CookieConsent companyName="Labore Recursos Humanos e Engenharia" privacyPolicyUrl="/privacy" />
+    <CookieConsent companyName={LABORE_COMPANY.name} privacyPolicyUrl="/privacy" />
   </body>
 </html>

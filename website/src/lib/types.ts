@@ -79,4 +79,11 @@ export interface CompanyInfo {
 }
 
 // Re-exporta a configuração mestre da agência
-export { AGENCY_CONFIG, LABORE_COMPANY } from '../config/site.config';
+export {
+  AGENCY_CONFIG,
+  LABORE_COMPANY,
+  COMPANY_ABOUT,
+  COMPANY_MISSION,
+  COMPANY_VISION,
+  COMPANY_VALUES,
+} from '../config/site.config';

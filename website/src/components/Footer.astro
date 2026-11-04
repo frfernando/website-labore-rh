@@ -1,5 +1,6 @@
 ---
 import { LABORE_COMPANY } from '../lib/types';
+import { COMPANY_ABOUT } from '../config/site.config';
 
 interface Props {
   siteName?: string;
@@ -34,7 +35,7 @@ const currentYear = new Date().getFullYear();
           </div>
         </div>
         <p class="text-xs text-slate-500 leading-relaxed">
-          Assessoria completa em Recursos Humanos, Recrutamento & Seleção e Engenharia de Segurança do Trabalho em Presidente Prudente e região do Oeste Paulista.
+          {COMPANY_ABOUT.intro} Engenharia de Segurança do Trabalho, laudos e NRs para {LABORE_COMPANY.city} e região.
         </p>
         <div class="pt-2">
           <a
@@ -65,6 +66,9 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a href="/#como-funciona" class="hover:text-[#091e3a] transition">Como Funciona a Seleção</a>
+          </li>
+          <li>
+            <a href="/#a-empresa" class="hover:text-[#091e3a] transition">A Empresa</a>
           </li>
           <li>
             <a href="/cadastrar-curriculo#dicas" class="hover:text-[#091e3a] transition">Orientações para Entrevista</a>
@@ -146,7 +150,8 @@ const currentYear = new Date().getFullYear();
     <!-- Linha final de copyright e compliance -->
     <div class="border-t border-slate-200/80 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <p>
-        &copy; {currentYear} {LABORE_COMPANY.name}. Todos os direitos reservados. CNPJ ativo no estado de São Paulo.
+        &copy; {currentYear} {LABORE_COMPANY.name}. Todos os direitos reservados.
+        {LABORE_COMPANY.cnpj && !LABORE_COMPANY.cnpj.startsWith('00.') ? ` CNPJ ${LABORE_COMPANY.cnpj}.` : ''}
       </p>
 
       <div class="flex items-center gap-6">

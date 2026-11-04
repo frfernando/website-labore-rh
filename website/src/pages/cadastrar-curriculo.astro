@@ -390,6 +390,18 @@ import { LABORE_COMPANY } from '../lib/types';
         </div>
       </form>
     </div>
+
+    <aside class="mt-10 max-w-2xl mx-auto text-center text-sm text-slate-600 leading-relaxed px-4">
+      <p>
+        A Labore conduz processos seletivos por competências, com parceria de longo prazo com empresas da região.
+        <a href="/#como-funciona" class="text-[#0284c7] font-semibold hover:underline">Veja as etapas do processo seletivo</a>.
+      </p>
+      <p class="mt-3">
+        Equipe de seleção:
+        <a href={`mailto:${LABORE_COMPANY.emailSelecao}`} class="font-semibold text-[#0369a1] hover:underline">{LABORE_COMPANY.emailSelecao}</a>
+        {' '}• {LABORE_COMPANY.phoneRecruitment}
+      </p>
+    </aside>
   </div>
 
   <script is:inline>

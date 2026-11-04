@@ -1,14 +1,14 @@
 ---
-title: "Recrutamento & Seleção Especializado"
-description: "Identificação, triagem e seleção de talentos com foco no alinhamento cultural, técnico e comportamental para indústrias, comércios e serviços de Presidente Prudente e região."
+title: "Recrutamento e Seleção de Candidatos"
+description: "Detecção de talentos alinhados ao perfil da vaga, com banco de candidatos cadastrados, triados, informatizados e atualizados em Presidente Prudente e região."
 icon: "users"
 order: 1
 featured: true
 benefits:
-  - "Triagem técnica e comportamental com testes específicos"
-  - "Redução do turnover e assertividade na contratação"
-  - "Banco de talentos regional atualizado diariamente"
+  - "Entrevista por competências e testes específicos"
+  - "Banco de talentos triado e atualizado"
+  - "Acompanhamento na integração do profissional"
 ctaText: "Contratar Talentos"
 ---
 
-Processo seletivo humanizado e técnico para preenchimento de posições operacionais, administrativas e de gestão.
+Recrutamento e seleção como ferramenta estratégica: pessoas certas nos lugares certos, com assertividade na busca de candidatos que atendam o perfil da vaga de modo ágil.

@@ -2,6 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import Turnstile from '../components/Turnstile.astro';
 import { LABORE_COMPANY } from '../lib/types';
+import {
+  COMPANY_ABOUT,
+  COMPANY_MISSION,
+  COMPANY_VISION,
+  COMPANY_VALUES,
+  SELECTION_PROCESS_STAGES,
+  RH_SERVICE_OFFERINGS,
+  TRUST_PILLARS,
+} from '../config/site.config';
+
+const metaDescription = `${LABORE_COMPANY.name} — consultoria em gestão de pessoas, recrutamento e seleção e engenharia de segurança do trabalho em ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}. ${LABORE_COMPANY.address}, ${LABORE_COMPANY.neighborhood}. Tel. ${LABORE_COMPANY.phone}.`;
 
 // Vagas abertas simuladas reais da região com metadados para busca e pré-preenchimento
 const openJobs = [
@@ -54,7 +65,7 @@ const openJobs = [
 
 <Layout
   title="Labore Recursos Humanos e Engenharia | Presidente Prudente - SP"
-  description="Líder regional em Recrutamento & Seleção, Gestão Estratégica de Pessoas e Engenharia de Segurança do Trabalho em Presidente Prudente - SP. R. José Bongiovani, 538. Fone: (18) 3221-0105."
+  description={metaDescription}
 >
   <!-- =========================================================================
        1. HERO SECTION: HARMONIA CROMÁTICA OFICIAL LABORE
@@ -107,7 +118,7 @@ const openJobs = [
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Cadastre seu currículo diretamente no portal mais consultado pelas indústrias, comércios e empresas do Oeste Paulista. Atendimento humano, processos ágeis e total proteção aos seus dados.
+            {COMPANY_ABOUT.intro} Cadastre seu currículo no nosso banco de talentos — atendimento presencial na sede ou 100% online, com proteção de dados (LGPD).
           </p>
 
           <!-- Barra de Busca Rápida de Carreiras -->
@@ -178,7 +189,7 @@ const openJobs = [
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Da seleção de executivos e operacionais à emissão de laudos de PGR, PCMSO, LTCAT e gestão de eventos do eSocial. Reduza o passivo trabalhista e acelere sua produtividade.
+            {COMPANY_ABOUT.partnership} Integramos recrutamento, consultoria em RH, treinamentos (incluindo NRs) e engenharia de segurança — laudos PGR, PCMSO, LTCAT e eventos do eSocial.
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -243,8 +254,8 @@ const openJobs = [
             <div class="space-y-3.5 text-xs">
               <div class="p-3.5 rounded-2xl bg-[#f0f7fc] border border-sky-100 flex items-center justify-between">
                 <div>
-                  <span class="text-slate-500 block text-[11px]">Banco de Currículos Ativo</span>
-                  <span class="text-base font-black text-[#0369a1]">+1.850 Profissionais</span>
+                  <span class="text-slate-500 block text-[11px]">Recrutamento & Seleção</span>
+                  <span class="text-base font-black text-[#0369a1]">Banco informatizado</span>
                 </div>
                 <div class="h-9 w-9 rounded-xl bg-sky-100 text-[#0369a1] flex items-center justify-center font-bold text-xs">
                   RH
@@ -295,33 +306,64 @@ const openJobs = [
 
       </div>
 
-      <!-- FAIXA DE TRUST & INDICADORES -->
+      <!-- FAIXA DE CONFIANÇA (conteúdo institucional — sem métricas inventadas) -->
       <div class="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-        <div>
-          <span class="block text-2xl sm:text-3xl font-black text-[#0369a1]">+1.850</span>
-          <span class="text-xs text-slate-600 font-medium">Currículos Ativos Cadastrados</span>
-        </div>
-        <div>
-          <span class="block text-2xl sm:text-3xl font-black text-[#366d07]">7 Dias</span>
-          <span class="text-xs text-slate-600 font-medium">Tempo Médio de Shortlist</span>
-        </div>
-        <div>
-          <span class="block text-2xl sm:text-3xl font-black text-[#c25704]">98,4%</span>
-          <span class="text-xs text-slate-600 font-medium">Retenção aos 90 Dias</span>
-        </div>
-        <div>
-          <span class="block text-2xl sm:text-3xl font-black text-[#091e3a]">100%</span>
-          <span class="text-xs text-slate-600 font-medium">Conformidade eSocial & MTE</span>
-        </div>
+        {TRUST_PILLARS.map((pillar, i) => (
+          <div>
+            <span class={`block text-lg sm:text-xl font-black ${i === 0 ? 'text-[#0369a1]' : i === 1 ? 'text-[#366d07]' : i === 2 ? 'text-[#c25704]' : 'text-[#091e3a]'}`}>
+              {pillar.label}
+            </span>
+            <span class="text-xs text-slate-600 font-medium">{pillar.detail}</span>
+          </div>
+        ))}
       </div>
 
     </div>
   </section>
 
   <!-- =========================================================================
+       1.b A EMPRESA — Missão, visão e valores (PDF 06-2025)
+       ========================================================================= -->
+  <section id="a-empresa" class="py-20 bg-white border-t border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-bold text-[#0369a1] uppercase tracking-wider block">A Empresa</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#091e3a]">
+            Consultoria em talentos, processos e gestão de pessoas
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{COMPANY_ABOUT.team}</p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{COMPANY_ABOUT.partnership}</p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{COMPANY_ABOUT.followUp}</p>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-3xl bg-[#f0f7fc] border border-sky-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0369a1] mb-2">Missão</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">{COMPANY_MISSION}</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#fef6ee] border border-orange-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#c25704] mb-2">Visão</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">{COMPANY_VISION}</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#f8fafc] border border-slate-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#091e3a] mb-3">Valores</h3>
+            <ul class="flex flex-wrap gap-2">
+              {COMPANY_VALUES.map((value) => (
+                <li class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
+                  {value}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
        2. BENTO GRID: CAPACIDADES INTEGRADAS
        ========================================================================= -->
-  <section id="servicos-rh" class="py-20 bg-white">
+  <section id="servicos-rh" class="py-20 bg-[#f8fafc] border-t border-slate-200/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="text-xs font-bold text-[#0369a1] uppercase tracking-wider block mb-2">
@@ -348,29 +390,27 @@ const openJobs = [
               <span class="text-xs text-slate-500 font-medium">Garantia Contratual de Reposição</span>
             </div>
             <h3 class="text-2xl font-extrabold text-[#091e3a] mb-3">
-              Recrutamento por Competências & Hunting Executivo
+              Recrutamento e Seleção por Competências
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-6">
-              Metodologia proprietária que avalia o candidato além do currículo em papel: realizamos testes de perfil comportamental (DISC), entrevistas técnicas e parecer psicológico detalhado antes de apresentar os finalistas para a sua empresa.
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Recrutamento e seleção como ferramenta estratégica: detectamos as pessoas certas para os lugares certos, com banco de candidatos cadastrados, triados, informatizados e atualizados.
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div class="p-3 bg-white rounded-xl border border-slate-200/80">
-                <strong class="text-[#091e3a] block font-bold mb-1">Fase 1: Alinhamento</strong>
-                <span class="text-slate-500">Mapeamento da cultura e do perfil do cargo.</span>
-              </div>
-              <div class="p-3 bg-white rounded-xl border border-slate-200/80">
-                <strong class="text-[#091e3a] block font-bold mb-1">Fase 2: Triagem & Testes</strong>
-                <span class="text-slate-500">Avaliação técnica, psicológica e de NRs.</span>
-              </div>
-              <div class="p-3 bg-white rounded-xl border border-slate-200/80">
-                <strong class="text-[#091e3a] block font-bold mb-1">Fase 3: Apresentação</strong>
-                <span class="text-slate-500">Shortlist qualificada em até 7 dias úteis.</span>
-              </div>
-            </div>
+            <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Etapas do processo seletivo</p>
+            <ul class="text-xs text-slate-600 space-y-1.5 columns-1 sm:columns-2 gap-4 mb-4">
+              {SELECTION_PROCESS_STAGES.slice(0, 8).map((stage) => (
+                <li class="flex gap-2 break-inside-avoid">
+                  <span class="text-[#559e0d] font-bold shrink-0">✓</span>
+                  <span>{stage}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="text-[11px] text-slate-500">
+              Entre outras etapas: {SELECTION_PROCESS_STAGES.slice(8).join('; ')}.
+            </p>
           </div>
           <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-xs text-slate-500">Mais de 50 empresas atendidas na região</span>
-            <a href="#contato" class="text-xs font-bold text-[#0369a1] hover:underline">Solicitar Hunting ➜</a>
+            <span class="text-xs text-slate-500">Atendimento: {LABORE_COMPANY.emailSelecao} • {LABORE_COMPANY.phoneRecruitment}</span>
+            <a href="#contato" class="text-xs font-bold text-[#0369a1] hover:underline">Solicitar proposta ➜</a>
           </div>
         </div>
 
@@ -476,6 +516,31 @@ const openJobs = [
           </div>
         </div>
 
+      </div>
+
+      <!-- Portfólio RH (documento institucional 06-2025) -->
+      <div class="mt-16 pt-12 border-t border-slate-200/80">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="text-xs font-bold text-[#0369a1] uppercase tracking-wider block mb-2">Portfólio Labore RH</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-[#091e3a]">Soluções em Gestão de Pessoas</h3>
+          <p class="mt-3 text-sm text-slate-600">
+            Além de recrutamento e engenharia de segurança, a Labore estrutura processos de RH para empresas de diversos portes e segmentos.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {RH_SERVICE_OFFERINGS.map((service) => (
+            <article class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#0284c7]/40 transition flex flex-col">
+              <span class="text-[10px] font-bold text-slate-400 mb-1">0{service.order}</span>
+              <h4 class="text-sm font-bold text-[#091e3a] mb-2 leading-snug">{service.title}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed flex-grow">{service.summary}</p>
+              <ul class="mt-3 pt-3 border-t border-slate-100 space-y-1">
+                {service.highlights.map((h) => (
+                  <li class="text-[10px] text-slate-500">• {h}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -599,7 +664,7 @@ const openJobs = [
   <!-- =========================================================================
        4. COMO FUNCIONA: JORNADA TRANSPARENTE EM 4 PASSOS
        ========================================================================= -->
-  <section class="py-20 bg-white border-t border-slate-200/80">
+  <section id="como-funciona" class="py-20 bg-white border-t border-slate-200/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="text-xs font-bold text-[#0369a1] uppercase tracking-wider block mb-2">
@@ -712,7 +777,7 @@ const openJobs = [
             <span class="faq-icon text-[#0284c7] font-bold text-lg">＋</span>
           </button>
           <div class="p-5 pt-0 text-xs text-slate-600 leading-relaxed hidden faq-content border-t border-slate-100">
-            <strong>Sim!</strong> Nossa sede fica na Rua José Bongiovani, 538, no bairro Vila Liberdade em Presidente Prudente - SP. Atendemos de segunda a sexta-feira, das 08h às 18h, com equipe disponível para receber seu currículo impresso ou auxiliar no preenchimento digital.
+            <strong>Sim!</strong> Nossa sede fica na {LABORE_COMPANY.address}, {LABORE_COMPANY.neighborhood}, em {LABORE_COMPANY.city} - {LABORE_COMPANY.state}. {LABORE_COMPANY.workingHours}. Equipe disponível para receber currículo impresso ou auxiliar no cadastro digital.
           </div>
         </div>
       </div>
@@ -759,8 +824,20 @@ const openJobs = [
               </svg>
               <div>
                 <strong class="text-[#091e3a] block font-bold">Telefone & WhatsApp</strong>
-                Fixo: {LABORE_COMPANY.phone}<br />
+                Comercial: {LABORE_COMPANY.phone}<br />
+                Seleção: {LABORE_COMPANY.phoneRecruitment}<br />
                 WhatsApp: {LABORE_COMPANY.whatsapp}
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-[#f8fafc] border border-slate-200 shadow-xs">
+              <svg class="w-5 h-5 text-[#0369a1] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <div>
+                <strong class="text-[#091e3a] block font-bold">E-mail</strong>
+                Geral: <a href={`mailto:${LABORE_COMPANY.email}`} class="text-[#0369a1] font-semibold hover:underline">{LABORE_COMPANY.email}</a><br />
+                Seleção: <a href={`mailto:${LABORE_COMPANY.emailSelecao}`} class="text-[#0369a1] font-semibold hover:underline">{LABORE_COMPANY.emailSelecao}</a>
               </div>
             </div>
 

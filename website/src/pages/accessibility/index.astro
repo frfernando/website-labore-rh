@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { LABORE_COMPANY } from '../../config/site.config';
 ---
 
 <Layout title="Declaração de Acessibilidade (WCAG 2.2 AA) | Conformance Report">
@@ -62,9 +63,11 @@ import Layout from '../../layouts/Layout.astro';
             Se você encontrou qualquer barreira de acesso neste site ou necessita de um formato alternativo de documento, entre em contato diretamente com a nossa equipe de engenharia. Respondemos formalmente em até <strong>2 dias úteis</strong>:
           </p>
           <div class="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
-            <a href="mailto:acessibilidade@sanbernarda.com" class="text-brand-600 dark:text-brand-400 underline">acessibilidade@sanbernarda.com</a>
+            <a href={`mailto:${LABORE_COMPANY.email}`} class="text-brand-600 dark:text-brand-400 underline">{LABORE_COMPANY.email}</a>
             <span class="text-slate-400">•</span>
-            <span class="text-slate-700 dark:text-slate-300">WhatsApp / Telefone: +55 (18) 3222-0000</span>
+            <a href={`tel:${LABORE_COMPANY.phoneClean}`} class="text-slate-700 dark:text-slate-300">{LABORE_COMPANY.phone}</a>
+            <span class="text-slate-400">•</span>
+            <a href={`https://wa.me/${LABORE_COMPANY.whatsappClean}`} class="text-brand-600 dark:text-brand-400 underline">WhatsApp</a>
           </div>
         </div>
       </div>

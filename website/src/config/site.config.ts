@@ -34,8 +34,11 @@ export interface AgencyConfig {
   whatsapp: string;
   whatsappClean: string;
   email: string;
+  emailSelecao: string;
+  phoneRecruitment: string;
   workingHours: string;
   mapsUrl: string;
+  institutionalDocVersion: string;
   features: {
     engineeringSST: boolean;   // Habilita módulo de SST / Laudos / eSocial
     kanbanATS: boolean;        // Habilita pipeline de vagas no painel
@@ -59,7 +62,10 @@ export const AGENCY_CONFIG: AgencyConfig = {
   whatsapp: '(18) 3221-0105',
   whatsappClean: '551832210105',
   email: 'contato@laborerh.com.br',
+  emailSelecao: 'selecao@laborerh.com.br',
+  phoneRecruitment: '(18) 99742-1188',
   workingHours: 'Segunda a Sexta: 08h às 18h',
+  institutionalDocVersion: '06-2025',
   mapsUrl: 'https://maps.google.com/?q=R.+Jos%C3%A9+Bongiovani,+538+-+Vila+Liberdade,+Pres.+Prudente+-+SP,+19050-680',
   features: {
     engineeringSST: true,
@@ -87,15 +93,30 @@ export const AGENCY_CONFIG: AgencyConfig = {
 export const LABORE_COMPANY = {
   name: AGENCY_CONFIG.name,
   tradeName: AGENCY_CONFIG.tradeName,
+  cnpj: AGENCY_CONFIG.cnpj,
   address: AGENCY_CONFIG.address,
   neighborhood: AGENCY_CONFIG.neighborhood,
   city: AGENCY_CONFIG.city,
   state: AGENCY_CONFIG.state,
   cep: AGENCY_CONFIG.cep,
   phone: AGENCY_CONFIG.phone,
+  phoneClean: '551832210105',
+  phoneRecruitment: AGENCY_CONFIG.phoneRecruitment,
   whatsapp: AGENCY_CONFIG.whatsapp,
   whatsappClean: AGENCY_CONFIG.whatsappClean,
   email: AGENCY_CONFIG.email,
+  emailSelecao: AGENCY_CONFIG.emailSelecao,
   workingHours: AGENCY_CONFIG.workingHours,
   mapsUrl: AGENCY_CONFIG.mapsUrl,
 };
+
+export {
+  COMPANY_ABOUT,
+  COMPANY_MISSION,
+  COMPANY_VISION,
+  COMPANY_VALUES,
+  SELECTION_PROCESS_STAGES,
+  RH_SERVICE_OFFERINGS,
+  TRUST_PILLARS,
+  INSTITUTIONAL_SOURCE,
+} from '../data/company-institutional';

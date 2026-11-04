@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { LABORE_COMPANY } from '../../config/site.config';
 ---
 
 <Layout title="Política de Privacidade Global | GDPR, CCPA, LGPD & PIPEDA">
@@ -19,14 +20,21 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm leading-relaxed">
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Princípios & Escopo Global</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Controlador dos Dados</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">
+            <strong>{LABORE_COMPANY.name}</strong>, com sede em {LABORE_COMPANY.address}, {LABORE_COMPANY.neighborhood} — {LABORE_COMPANY.city} - {LABORE_COMPANY.state}, CEP {LABORE_COMPANY.cep}, é a controladora dos dados pessoais tratados neste portal e nos processos seletivos. Contato do encarregado/DPO: <a href={`mailto:${LABORE_COMPANY.email}`} class="text-blue-600 hover:underline">{LABORE_COMPANY.email}</a> • Telefone {LABORE_COMPANY.phone}.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Princípios & Escopo Global</h2>
           <p class="mt-2 text-slate-600 dark:text-slate-400">
             Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas informações pessoais. Nossa infraestrutura foi desenhada sob o princípio de <em>Privacy by Design and by Default</em>, em estrita conformidade com o <strong>Regulamento Geral de Proteção de Dados da UE (GDPR 2016/679)</strong>, a <strong>California Consumer Privacy Act / CPRA</strong>, o <strong>PIPEDA e Law 25 do Canadá</strong> e a <strong>Lei Geral de Proteção de Dados do Brasil (LGPD nº 13.709/2018)</strong>.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Dados Pessoais Coletados & Finalidade</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Dados Pessoais Coletados & Finalidade</h2>
           <div class="mt-4 overflow-x-auto">
             <table class="min-w-full text-xs text-left border border-slate-200 dark:border-slate-800">
               <thead class="bg-slate-50 dark:bg-slate-900 font-semibold text-slate-900 dark:text-white">
@@ -58,7 +66,7 @@ import Layout from '../../layouts/Layout.astro';
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Seus Direitos por Jurisdição</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. Seus Direitos por Jurisdição</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50 dark:bg-slate-900">
               <h3 class="font-bold text-slate-900 dark:text-white">🇪🇺 União Europeia & UK (GDPR)</h3>
@@ -76,12 +84,13 @@ import Layout from '../../layouts/Layout.astro';
         </div>
 
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-slate-50 dark:bg-slate-900">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">4. Encarregado de Dados (DPO) & Exercício de Direitos</h2>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">5. Encarregado de Dados (DPO) & Exercício de Direitos</h2>
           <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
             Para exercer qualquer um dos seus direitos de privacidade, revogar consentimento ou solicitar o download/exclusão completa de seus dados, envie um e-mail para:
           </p>
           <p class="mt-2 font-semibold text-brand-600 dark:text-brand-400 text-xs">
-            dpo@sanbernarda.com (Prazo de resposta legal: até 15 dias para LGPD / 30 dias para GDPR)
+            <a href={`mailto:${LABORE_COMPANY.email}`} class="underline">{LABORE_COMPANY.email}</a>
+            {LABORE_COMPANY.emailSelecao ? ` ou ${LABORE_COMPANY.emailSelecao} (processos seletivos)` : ''} — Prazo de resposta legal: até 15 dias (LGPD) / 30 dias (GDPR).
           </p>
         </div>
       </div>

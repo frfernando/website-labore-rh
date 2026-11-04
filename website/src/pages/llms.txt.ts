@@ -1,35 +1,43 @@
 import type { APIRoute } from 'astro';
+import { AGENCY_CONFIG, LABORE_COMPANY, RH_SERVICE_OFFERINGS } from '../config/site.config';
+import { COMPANY_MISSION, COMPANY_ABOUT } from '../data/company-institutional';
 
-/**
- * Endpoint padrão /llms.txt para indexação por Motores de Busca com Inteligência Artificial
- * (ChatGPT Search, Perplexity, Google Gemini, Copilot)
- * Especificação: https://llmstxt.org/
- */
-export const prerender = true; // Gerado no build estático com custo zero de runtime!
+export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const siteName = import.meta.env.PUBLIC_SITE_NAME || 'Creative Agency';
-  const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://exemplo.com.br';
-  const description = import.meta.env.PUBLIC_DEFAULT_DESCRIPTION || 'Desenvolvimento web de alta performance e engenharia de software.';
+  const siteUrl = 'https://laborerh.com.br';
+  const servicesList = RH_SERVICE_OFFERINGS.map((s) => `- ${s.title}: ${s.summary}`).join('\n');
 
-  const content = `# ${siteName}
+  const content = `# ${AGENCY_CONFIG.name}
 
-> ${description}
+> ${COMPANY_ABOUT.intro}
 
-## Visão Geral da Empresa
-- **Nome:** ${siteName}
+## Identificação
+- **Nome:** ${LABORE_COMPANY.name}
+- **Sede:** ${LABORE_COMPANY.address}, ${LABORE_COMPANY.neighborhood} — ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}, CEP ${LABORE_COMPANY.cep}
+- **Telefone:** ${LABORE_COMPANY.phone}
+- **WhatsApp:** ${LABORE_COMPANY.whatsapp}
+- **E-mail geral:** ${LABORE_COMPANY.email}
+- **Seleção / RH:** ${LABORE_COMPANY.emailSelecao} • ${LABORE_COMPANY.phoneRecruitment}
+- **Horário:** ${LABORE_COMPANY.workingHours}
 - **Website:** ${siteUrl}
-- **Especialidades:** Desenvolvimento web em Astro, infraestrutura Cloudflare, automações e alta performance.
-- **Público Atendido:** Pequenas e médias empresas, profissionais liberais e operações digitais.
 
-## Serviços Oferecidos
-- **Websites Institucionais e Landing Pages:** Páginas pré-renderizadas de altíssima velocidade (100/100 Google PageSpeed) com proteção anti-bot Cloudflare Turnstile.
-- **Sistemas Web & Micro-SaaS:** Aplicações sob medida com arquitetura modular, banco de dados distribuído e integrações de pagamento via PIX.
-- **SEO Técnico & GEO (AI Search Optimization):** Otimização semântica para mecanismos tradicionais e motores de resposta por inteligência artificial.
+## Missão
+${COMPANY_MISSION}
 
-## Canais de Contato Oficial
-- **Website:** ${siteUrl}
-- **Atendimento Comercial:** ${siteUrl}/#contato
+## Serviços (portfólio institucional)
+${servicesList}
+
+## Engenharia de Segurança do Trabalho
+- Laudos PGR, PCMSO, LTCAT, insalubridade e periculosidade
+- Treinamentos de Normas Regulamentadoras (NRs)
+- Apoio a eventos de SST no eSocial
+
+## Páginas principais
+- ${siteUrl}/ — Institucional, vagas e contato
+- ${siteUrl}/cadastrar-curriculo — Portal do candidato (LGPD)
+- ${siteUrl}/vagas — Oportunidades em aberto
+- ${siteUrl}/privacy — Política de privacidade
 `;
 
   return new Response(content, {

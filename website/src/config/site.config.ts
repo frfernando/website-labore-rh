@@ -41,7 +41,9 @@ export interface AgencyConfig {
   institutionalDocVersion: string;
   features: {
     engineeringSST: boolean;   // Habilita módulo de SST / Laudos / eSocial
-    kanbanATS: boolean;        // Habilita pipeline de vagas no painel
+    portalB2B: boolean;        // Portal da empresa contratante (/cliente)
+    kanbanATS: boolean;        // Pipeline de vagas no painel
+    financeiroGarantias: boolean; // Comissões e garantia de reposição
     batchImport: boolean;      // Habilita importador Excel/XML/CSV/PDF
     deskRegistration: boolean; // Habilita cadastro manual de balcão
   };
@@ -52,7 +54,7 @@ export const AGENCY_CONFIG: AgencyConfig = {
   id: 'labore-prudente',
   name: 'Labore Recursos Humanos e Engenharia',
   tradeName: 'LABORE',
-  cnpj: '00.000.000/0001-00',
+  cnpj: '',
   address: 'R. José Bongiovani, 538',
   neighborhood: 'Vila Liberdade',
   city: 'Presidente Prudente',
@@ -69,7 +71,9 @@ export const AGENCY_CONFIG: AgencyConfig = {
   mapsUrl: 'https://maps.google.com/?q=R.+Jos%C3%A9+Bongiovani,+538+-+Vila+Liberdade,+Pres.+Prudente+-+SP,+19050-680',
   features: {
     engineeringSST: true,
-    kanbanATS: true,
+    portalB2B: false,
+    kanbanATS: false,
+    financeiroGarantias: false,
     batchImport: true,
     deskRegistration: true,
   },
@@ -102,6 +106,7 @@ export const LABORE_COMPANY = {
   phone: AGENCY_CONFIG.phone,
   phoneClean: '551832210105',
   phoneRecruitment: AGENCY_CONFIG.phoneRecruitment,
+  phoneRecruitmentClean: '5518997421188',
   whatsapp: AGENCY_CONFIG.whatsapp,
   whatsappClean: AGENCY_CONFIG.whatsappClean,
   email: AGENCY_CONFIG.email,
@@ -109,6 +114,11 @@ export const LABORE_COMPANY = {
   workingHours: AGENCY_CONFIG.workingHours,
   mapsUrl: AGENCY_CONFIG.mapsUrl,
 };
+
+export const SITE_ORIGIN = 'https://laborerh.com.br';
+export const DEFAULT_OG_IMAGE = '/images/hero-impact.jpg';
+export const DEFAULT_OG_WIDTH = 1280;
+export const DEFAULT_OG_HEIGHT = 720;
 
 export {
   COMPANY_ABOUT,

@@ -1,50 +1,50 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
 import { LABORE_COMPANY } from '../../config/site.config';
 ---
 
-<Layout title="Política de Privacidade Global | GDPR, CCPA, LGPD & PIPEDA">
-  <section class="py-16 sm:py-24 bg-white dark:bg-slate-950">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-8 mb-10">
-        <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400 mb-4">
-          <span>🔒</span> Multi-Jurisdiction Privacy Standard (GDPR / CCPA / LGPD / PIPEDA)
-        </div>
-        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-5xl tracking-tight">
-          Política de Privacidade & Proteção de Dados
-        </h1>
-        <p class="mt-4 text-base text-slate-600 dark:text-slate-400">
-          Última atualização: <strong>Setembro de 2026</strong> • Vigência Internacional
-        </p>
-      </div>
+<Layout
+  title={`Política de Privacidade | ${LABORE_COMPANY.name}`}
+  description={`Como a ${LABORE_COMPANY.name} trata dados pessoais de candidatos e empresas em ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}, em conformidade com a LGPD.`}
+>
+  <PageEditorialHero
+    eyebrow="Privacidade & LGPD"
+    title="Política de Privacidade e Proteção de Dados"
+    description="Conformidade LGPD, GDPR, CCPA e PIPEDA. Última atualização: setembro de 2026."
+    variant="cream"
+    align="start"
+  />
 
-      <div class="prose prose-slate dark:prose-invert max-w-none space-y-8 text-sm leading-relaxed">
+  <section class="lab-surface-white lab-section-y">
+    <div class="lab-page mx-auto max-w-4xl">
+      <div class="lab-prose max-w-none space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Controlador dos Dados</h2>
-          <p class="mt-2 text-slate-600 dark:text-slate-400">
+          <h2 class="text-xl font-bold text-slate-900">1. Controlador dos Dados</h2>
+          <p class="mt-2 text-slate-600">
             <strong>{LABORE_COMPANY.name}</strong>, com sede em {LABORE_COMPANY.address}, {LABORE_COMPANY.neighborhood} — {LABORE_COMPANY.city} - {LABORE_COMPANY.state}, CEP {LABORE_COMPANY.cep}, é a controladora dos dados pessoais tratados neste portal e nos processos seletivos. Contato do encarregado/DPO: <a href={`mailto:${LABORE_COMPANY.email}`} class="text-blue-600 hover:underline">{LABORE_COMPANY.email}</a> • Telefone {LABORE_COMPANY.phone}.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Princípios & Escopo Global</h2>
-          <p class="mt-2 text-slate-600 dark:text-slate-400">
+          <h2 class="text-xl font-bold text-slate-900">2. Princípios & Escopo Global</h2>
+          <p class="mt-2 text-slate-600">
             Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas informações pessoais. Nossa infraestrutura foi desenhada sob o princípio de <em>Privacy by Design and by Default</em>, em estrita conformidade com o <strong>Regulamento Geral de Proteção de Dados da UE (GDPR 2016/679)</strong>, a <strong>California Consumer Privacy Act / CPRA</strong>, o <strong>PIPEDA e Law 25 do Canadá</strong> e a <strong>Lei Geral de Proteção de Dados do Brasil (LGPD nº 13.709/2018)</strong>.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Dados Pessoais Coletados & Finalidade</h2>
+          <h2 class="text-xl font-bold text-slate-900">3. Dados Pessoais Coletados & Finalidade</h2>
           <div class="mt-4 overflow-x-auto">
-            <table class="min-w-full text-xs text-left border border-slate-200 dark:border-slate-800">
-              <thead class="bg-slate-50 dark:bg-slate-900 font-semibold text-slate-900 dark:text-white">
+            <table class="min-w-full text-xs text-left border border-slate-200">
+              <thead class="bg-slate-50 font-semibold text-slate-900">
                 <tr>
                   <th class="p-3 border-b">Categoria de Dado</th>
                   <th class="p-3 border-b">Finalidade Específica</th>
                   <th class="p-3 border-b">Base Legal (GDPR Art. 6 / LGPD Art. 7)</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+              <tbody class="divide-y divide-slate-200 text-slate-600">
                 <tr>
                   <td class="p-3 font-medium">Nome e E-mail</td>
                   <td class="p-3">Resposta a solicitações de contato comercial e suporte.</td>
@@ -66,29 +66,29 @@ import { LABORE_COMPANY } from '../../config/site.config';
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. Seus Direitos por Jurisdição</h2>
+          <h2 class="text-xl font-bold text-slate-900">4. Seus Direitos por Jurisdição</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50 dark:bg-slate-900">
-              <h3 class="font-bold text-slate-900 dark:text-white">🇪🇺 União Europeia & UK (GDPR)</h3>
-              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <h3 class="font-bold text-slate-900">🇪🇺 União Europeia & UK (GDPR)</h3>
+              <p class="mt-1 text-xs text-slate-500">
                 Direito de acesso (Art. 15), retificação (Art. 16), apagamento/esquecimento (Art. 17), limitação (Art. 18), portabilidade (Art. 20) e oposição a processamento automatizado.
               </p>
             </div>
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50 dark:bg-slate-900">
-              <h3 class="font-bold text-slate-900 dark:text-white">🇺🇸 Estados Unidos & Califórnia (CCPA / CPRA)</h3>
-              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50">
+              <h3 class="font-bold text-slate-900">🇺🇸 Estados Unidos & Califórnia (CCPA / CPRA)</h3>
+              <p class="mt-1 text-xs text-slate-500">
                 Direito de saber, direito de excluir, direito de corrigir e o direito expresso de optar por não vender ou compartilhar dados pessoais ("Do Not Sell or Share My Info").
               </p>
             </div>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-6 bg-slate-50 dark:bg-slate-900">
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">5. Encarregado de Dados (DPO) & Exercício de Direitos</h2>
-          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50">
+          <h2 class="text-base font-bold text-slate-900">5. Encarregado de Dados (DPO) & Exercício de Direitos</h2>
+          <p class="mt-2 text-xs text-slate-600">
             Para exercer qualquer um dos seus direitos de privacidade, revogar consentimento ou solicitar o download/exclusão completa de seus dados, envie um e-mail para:
           </p>
-          <p class="mt-2 font-semibold text-brand-600 dark:text-brand-400 text-xs">
+          <p class="mt-2 font-semibold text-brand-600 text-xs">
             <a href={`mailto:${LABORE_COMPANY.email}`} class="underline">{LABORE_COMPANY.email}</a>
             {LABORE_COMPANY.emailSelecao ? ` ou ${LABORE_COMPANY.emailSelecao} (processos seletivos)` : ''} — Prazo de resposta legal: até 15 dias (LGPD) / 30 dias (GDPR).
           </p>

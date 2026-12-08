@@ -1,0 +1,44 @@
+---
+interface Props {
+  variant: 'empresas' | 'sst' | 'carreira';
+  reverse?: boolean;
+  accent: string;
+  accentSoft: string;
+}
+
+const { reverse = false, accent, accentSoft } = Astro.props;
+---
+
+<div class="story-section-shapes pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute inset-0 bg-[#faf9f7]" />
+
+  <div
+    class:list={[
+      'absolute h-[min(70%,28rem)] w-[min(90%,36rem)] rounded-full blur-3xl opacity-60',
+      reverse ? 'right-[-18%] top-[8%]' : 'left-[-16%] top-[12%]',
+    ]}
+    style={`background: radial-gradient(circle, ${accentSoft} 0%, transparent 68%);`}
+  />
+
+  <svg
+    class:list={[
+      'absolute h-[min(50%,22rem)] w-[min(42%,18rem)] opacity-40',
+      reverse ? 'left-[-6%] bottom-[8%]' : 'right-[-8%] top-[18%]',
+    ]}
+    viewBox="0 0 320 280"
+    fill="none"
+  >
+    <path
+      d="M40 200 C100 120 180 240 260 160 C300 120 320 140 300 200 C240 260 120 280 40 200 Z"
+      fill={accent}
+      fill-opacity="0.07"
+    />
+  </svg>
+
+  <div
+    class:list={[
+      'absolute bottom-0 h-40 w-full sm:h-48',
+    ]}
+    style={`background: linear-gradient(to top, ${accentSoft}40, transparent);`}
+  />
+</div>

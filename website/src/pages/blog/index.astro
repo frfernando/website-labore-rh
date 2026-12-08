@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
+import { getPublishedBlogPosts, blogSlug } from '../../lib/blog';
+import { LABORE_COMPANY } from '../../config/site.config';
+
+const posts = await getPublishedBlogPosts();
+---
+
+<Layout
+  title={`Novidades e conteúdos | ${LABORE_COMPANY.name}`}
+  description="Artigos sobre recrutamento, carreira na região de Presidente Prudente, segurança do trabalho e gestão de pessoas publicados pela Labore RH e Engenharia."
+  pageType="CollectionPage"
+>
+  <PageEditorialHero
+    eyebrow="Micro blog"
+    title="Tendências e novidades"
+    description={`Conteúdos práticos para candidatos e empresas sobre RH, seleção e segurança do trabalho em ${LABORE_COMPANY.city} e região.`}
+    variant="sky"
+  />
+
+  <section class="lab-surface-white lab-section-y" aria-label="Lista de publicações">
+    <div class="lab-page mx-auto max-w-7xl">
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {posts.map((post) => (
+          <li>
+            <article class="layer-premium-card group lab-panel flex h-full flex-col overflow-hidden transition hover:border-[#0284c7]/30">
+              <a href={`/blog/${blogSlug(post)}`} class="block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]">
+                {post.data.heroImage ? (
+                  <img
+                    src={post.data.heroImage}
+                    alt={post.data.title}
+                    width="640"
+                    height="360"
+                    class="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="aspect-[16/10] w-full bg-gradient-to-br from-[#0369a1] to-[#091e3a]" aria-hidden="true" />
+                )}
+              </a>
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <div class="mb-2 flex flex-wrap gap-2">
+                  {post.data.tags.slice(0, 2).map((tag) => (
+                    <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                      {tag.replace(/-/g, ' ')}
+                    </span>
+                  ))}
+                </div>
+                <h2 class="text-lg font-bold text-[#0369a1] group-hover:text-[#0284c7]">
+                  <a href={`/blog/${blogSlug(post)}`}>{post.data.title}</a>
+                </h2>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{post.data.description}</p>
+                <p class="mt-4 text-xs text-slate-500">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
+                  </time>
+                  · {post.data.author}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

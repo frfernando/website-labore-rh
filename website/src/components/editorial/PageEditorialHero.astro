@@ -1,0 +1,49 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: 'center' | 'start';
+  variant?: 'cream' | 'sky' | 'white' | 'muted';
+  id?: string;
+  eyebrowTone?: 'sky' | 'orange' | 'green';
+}
+
+const { eyebrow, title, description, align = 'center', id, eyebrowTone = 'sky' } = Astro.props;
+
+const eyebrowClass = {
+  sky: 'text-[#b9e0f6]',
+  orange: 'text-[#fbcfae]',
+  green: 'text-[#c7eda9]',
+} as const;
+
+const centered = align === 'center';
+---
+
+<section id={id} class="layer-editorial-hero text-white">
+  <div
+    class:list={[
+      'lab-page lab-section-hero-y relative z-[1] mx-auto',
+      centered ? 'max-w-5xl text-center' : 'max-w-7xl',
+    ]}
+  >
+    <p class:list={['text-[11px] font-bold uppercase tracking-[0.22em]', eyebrowClass[eyebrowTone]]}>
+      {eyebrow}
+    </p>
+    <h1 class:list={['type-masthead mt-4', centered ? 'mx-auto' : 'max-w-4xl']}>{title}</h1>
+    {
+      description && (
+        <p
+          class:list={[
+            'mt-5 max-w-2xl text-base leading-relaxed text-white/78 sm:text-lg',
+            centered ? 'mx-auto' : '',
+          ]}
+        >
+          {description}
+        </p>
+      )
+    }
+    <slot />
+  </div>
+  <div class="relative z-[1] h-1 w-full bg-ribbon-labore" aria-hidden="true" />
+</section>

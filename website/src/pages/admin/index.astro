@@ -1,6 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { LABORE_COMPANY } from '../../lib/types';
+import { AGENCY_CONFIG } from '../../config/site.config';
+
+const kanbanATS = AGENCY_CONFIG.features.kanbanATS;
+const financeiroGarantias = AGENCY_CONFIG.features.financeiroGarantias;
+const modulosAvancados = kanbanATS || financeiroGarantias;
 ---
 
 
@@ -86,10 +91,20 @@ import { LABORE_COMPANY } from '../../lib/types';
   </style>
 
 <Layout
-  title="Painel Cockpit RH & ATS Kanban | Labore Recursos Humanos & Engenharia"
-  description="Painel interno para gestão de talentos, recrutamento e seleção (ATS Kanban), triagem, dossiê com parecer e importação em lote."
+  title={kanbanATS
+    ? 'Painel Cockpit RH & ATS Kanban | Labore Recursos Humanos & Engenharia'
+    : 'Painel RH | Labore Recursos Humanos e Engenharia'}
+  description={kanbanATS
+    ? 'Painel interno para gestão de talentos, recrutamento e seleção (ATS Kanban), triagem, dossiê com parecer e importação em lote.'
+    : 'Painel interno para o banco de talentos, triagem, dossiê e importação em lote.'}
+  noindex
 >
-  <div id="admin-app" class="min-h-screen bg-slate-100 dark:bg-slate-950 py-6 px-3 sm:px-6 lg:px-8">
+  <div
+    id="admin-app"
+    class="min-h-screen bg-slate-100 dark:bg-slate-950 py-6 px-3 sm:px-6 lg:px-8"
+    data-kanban={kanbanATS ? 'on' : 'off'}
+    data-financeiro={financeiroGarantias ? 'on' : 'off'}
+  >
 
     <!-- 1. TELA DE LOGIN (Se não autenticado) -->
     <div id="login-screen" class="max-w-md mx-auto my-12 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8">
@@ -99,7 +114,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
         <h1 class="text-2xl font-black text-slate-900 dark:text-white">Acesso Administrativo</h1>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          {LABORE_COMPANY.name} • Gestão de Talentos & ATS SST
+          {LABORE_COMPANY.name} • {kanbanATS ? 'Gestão de Talentos & ATS SST' : 'Banco de Talentos'}
         </p>
       </div>
 
@@ -138,9 +153,9 @@ import { LABORE_COMPANY } from '../../lib/types';
 
         <button
           type="submit"
-          class="w-full rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0284c7] to-[#075985] hover:from-[#0284c7] hover:to-[#0c4a6e] text-white font-bold py-3 text-sm shadow-md transition"
+          class="w-full rounded-full bg-gradient-to-r from-[#0284c7] via-[#0284c7] to-[#075985] hover:from-[#0284c7] hover:to-[#0c4a6e] text-white font-bold py-3 text-sm shadow-md transition"
         >
-          Entrar no Painel RH & ATS
+          Entrar no Painel RH
         </button>
 
         <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
@@ -148,7 +163,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             Acesso Rápido por Perfil (RBAC Multiusuário):
           </p>
           <div class="grid grid-cols-2 gap-2 text-left">
-            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:border-purple-800 transition" data-email="admin@laborerh.com.br">
+            <button type="button" class="btn-quick-login p-2.5 rounded-full border border-purple-200 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:border-purple-800 transition" data-email="admin@laborerh.com.br">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">CS</span>
                 <div>
@@ -158,7 +173,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               </div>
             </button>
 
-            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:border-sky-800 transition" data-email="recrutamento@laborerh.com.br">
+            <button type="button" class="btn-quick-login p-2.5 rounded-full border border-sky-200 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:border-sky-800 transition" data-email="recrutamento@laborerh.com.br">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-sky-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">MS</span>
                 <div>
@@ -168,7 +183,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               </div>
             </button>
 
-            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 transition" data-email="sst@laborerh.com.br">
+            <button type="button" class="btn-quick-login p-2.5 rounded-full border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 transition" data-email="sst@laborerh.com.br">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">PR</span>
                 <div>
@@ -178,7 +193,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               </div>
             </button>
 
-            <button type="button" class="btn-quick-login p-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-800 transition" data-email="recepcao@laborerh.com.br">
+            <button type="button" class="btn-quick-login p-2.5 rounded-full border border-amber-200 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:border-amber-800 transition" data-email="recepcao@laborerh.com.br">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-black text-[10px] flex items-center justify-center shrink-0">AP</span>
                 <div>
@@ -202,7 +217,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-xl font-extrabold text-slate-900 dark:text-white leading-none">
-                Cockpit Labore • RH & ATS
+                Cockpit Labore • {kanbanATS ? 'RH & ATS' : 'Banco de Talentos'}
               </h1>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#468a0a]/20 text-[#366d14] dark:bg-[#468a0a]/30 dark:text-[#84cc16] border border-[#468a0a]/40">
                 Online
@@ -218,7 +233,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
           <button
             id="btn-abrir-manual"
-            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
+            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -228,7 +243,7 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <button
             id="btn-abrir-importador"
-            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#d86606] hover:bg-[#c25704] text-white text-xs font-bold shadow-sm transition"
+            class="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#d86606] hover:bg-[#c25704] text-white text-xs font-bold shadow-sm transition"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -238,7 +253,7 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <button
             id="btn-exportar-csv"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 transition"
             title="Exportar listagem atual para CSV/Excel"
           >
             <svg class="w-4 h-4 text-[#468a0a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -249,7 +264,7 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <button
             id="btn-abrir-auditoria-lgpd"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 transition"
             title="Painel de Governança e Auditoria de Acessos LGPD"
           >
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -284,20 +299,20 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <button
             id="btn-logout"
-            class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300 transition"
+            class="px-3 py-2 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300 transition"
           >
             Sair
           </button>
         </div>
       </div>
 
-      <!-- Alternador de Modos (Mode Switcher): Banco de Talentos vs. Pipeline Kanban ATS -->
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <!-- Alternador de Modos. Na fase 1 só o banco de talentos fica visível. -->
+      <div class:list={['flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm', { hidden: !modulosAvancados }]}>
         <div class="flex items-center gap-2">
           <button
             id="tab-banco"
             type="button"
-            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm"
+            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -309,7 +324,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <button
             id="tab-kanban"
             type="button"
-            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+            class:list={['tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800', { hidden: !kanbanATS }]}
           >
             <svg class="w-4 h-4 text-[#d86606]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
@@ -321,7 +336,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <button
             id="tab-financeiro"
             type="button"
-            class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+            class:list={['tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800', { hidden: !financeiroGarantias }]}
           >
             <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -331,9 +346,11 @@ import { LABORE_COMPANY } from '../../lib/types';
           </button>
         </div>
 
-        <div class="text-[11px] text-slate-500 dark:text-slate-400 pr-2 hidden lg:block">
-          ⚡ <strong>Labore ATS Pro</strong> • Gestão Visual de Processos Seletivos
-        </div>
+        {kanbanATS && (
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 pr-2 hidden lg:block">
+            ⚡ <strong>Labore ATS Pro</strong> • Gestão Visual de Processos Seletivos
+          </div>
+        )}
       </div>
 
       <!-- ========================================== -->
@@ -455,7 +472,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               </div>
               <button
                 id="btn-limpar-filtros"
-                class="py-2 px-3 text-xs rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                class="py-2 px-3 text-xs rounded-full border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                 title="Limpar todos os filtros"
               >
                 Limpar
@@ -538,7 +555,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-abrir-convocacao-kanban"
               type="button"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
               title="Convocar todos os candidatos desta vaga via WhatsApp"
             >
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -550,7 +567,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               id="btn-abrir-parecer-executivo"
 
               type="button"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#091e3a] hover:bg-[#075985] text-white text-xs font-bold shadow-sm transition"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#091e3a] hover:bg-[#075985] text-white text-xs font-bold shadow-sm transition"
               title="Gerar Relatório Executivo dos Finalistas para a Empresa Cliente com blindagem de contatos"
             >
               <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -562,7 +579,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-abrir-vincular-candidato"
 
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-sm transition"
               title="Puxar candidatos do banco geral para esta vaga"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -573,7 +590,7 @@ import { LABORE_COMPANY } from '../../lib/types';
 
             <button
               id="btn-abrir-nova-vaga"
-              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#d86606] hover:bg-[#c25704] text-white text-xs font-bold shadow-sm transition"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#d86606] hover:bg-[#c25704] text-white text-xs font-bold shadow-sm transition"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -804,14 +821,14 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-exportar-financeiro"
               type="button"
-              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              class="px-3.5 py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Exportar Relatório
             </button>
             <button
               id="btn-abrir-novo-fechamento"
               type="button"
-              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition"
+              class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition"
             >
               ➕ Novo Fechamento / Comissão
             </button>
@@ -856,7 +873,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             </div>
             <p id="dossie-cargo" class="text-sm font-semibold text-[#0284c7] dark:text-[#38bdf8] mt-0.5">Cargo Pretendido</p>
           </div>
-          <button id="btn-fechar-dossie" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+          <button id="btn-fechar-dossie" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full">
             ✕
           </button>
         </div>
@@ -932,7 +949,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <button
                 id="btn-abrir-teste-disc"
                 type="button"
-                class="px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xs transition flex items-center gap-1"
+                class="px-3 py-1.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xs transition flex items-center gap-1"
               >
                 ⚡ Aplicar / Refazer Teste
               </button>
@@ -1009,7 +1026,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <div class="flex justify-end mt-2">
               <button
                 id="btn-salvar-notas"
-                class="px-4 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0369a1] transition"
+                class="px-4 py-1.5 rounded-full bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0369a1] transition"
               >
                 Salvar Parecer Interno
               </button>
@@ -1035,7 +1052,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-anonimizar-candidato"
               type="button"
-              class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition flex items-center gap-1.5"
+              class="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold transition flex items-center gap-1.5"
               title="Substitui dados identificáveis por hashes irreversíveis conforme Art. 18 da LGPD"
             >
               <span>🔒 Anonimizar Dados (Art. 18)</span>
@@ -1065,7 +1082,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-dossie-guia-aso"
               type="button"
-              class="px-3 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-300 transition flex items-center gap-1.5"
+              class="px-3 py-2 rounded-full border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-300 transition flex items-center gap-1.5"
             >
               🩺 Emitir Guia ASO
             </button>
@@ -1073,7 +1090,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               id="btn-baixar-curriculo-pdf"
               href="#"
               download="curriculo.pdf"
-              class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition"
             >
               <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1083,7 +1100,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <button
               id="btn-imprimir-dossie"
 
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+              class="px-3 py-2 rounded-full border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
             >
               Imprimir Dossiê
             </button>
@@ -1091,7 +1108,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               id="btn-whatsapp-dossie"
               href="#"
               target="_blank"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition"
             >
               Chamar no WhatsApp
             </a>
@@ -1114,7 +1131,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             </h2>
             <p class="text-xs text-slate-500 mt-1">Importe centenas de currículos de uma só vez via Excel (.xlsx, .xls), XML, CSV ou texto de PDFs.</p>
           </div>
-          <button id="btn-fechar-importador" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+          <button id="btn-fechar-importador" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full">
             ✕
           </button>
         </div>
@@ -1142,10 +1159,10 @@ import { LABORE_COMPANY } from '../../lib/types';
             <span class="text-sky-700 dark:text-sky-400">Simule a importação de currículos de Presidente Prudente em 1 clique.</span>
           </div>
           <div class="flex gap-2">
-            <button id="btn-demo-csv" class="px-3 py-1.5 rounded-lg bg-[#0284c7] text-white font-bold hover:bg-[#0369a1] transition">
+            <button id="btn-demo-csv" class="px-3 py-1.5 rounded-full bg-[#0284c7] text-white font-bold hover:bg-[#0369a1] transition">
               Testar CSV
             </button>
-            <button id="btn-demo-xml" class="px-3 py-1.5 rounded-lg bg-[#d86606] text-white font-bold hover:bg-[#c25704] transition">
+            <button id="btn-demo-xml" class="px-3 py-1.5 rounded-full bg-[#d86606] text-white font-bold hover:bg-[#c25704] transition">
               Testar XML
             </button>
           </div>
@@ -1179,10 +1196,10 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
-            <button id="btn-cancelar-preview" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">
+            <button id="btn-cancelar-preview" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 text-xs font-semibold">
               Descartar
             </button>
-            <button id="btn-confirmar-importacao" class="px-5 py-2 rounded-xl bg-[#468a0a] hover:bg-[#366d14] text-white text-xs font-bold shadow-md">
+            <button id="btn-confirmar-importacao" class="px-5 py-2 rounded-full bg-[#468a0a] hover:bg-[#366d14] text-white text-xs font-bold shadow-md">
               Confirmar e Salvar no Banco
             </button>
           </div>
@@ -1200,7 +1217,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <h2 class="text-xl font-bold text-slate-900 dark:text-white">Cadastro de Currículo no Balcão</h2>
             <p class="text-xs text-slate-500 mt-1">Registrar candidato que compareceu à sede da Labore ou enviou currículo impresso.</p>
           </div>
-          <button id="btn-fechar-manual" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+          <button id="btn-fechar-manual" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full">
             ✕
           </button>
         </div>
@@ -1263,10 +1280,10 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" id="btn-cancelar-manual" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <button type="button" id="btn-cancelar-manual" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold">
+            <button type="submit" class="px-5 py-2 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold">
               Salvar Candidato
             </button>
           </div>
@@ -1285,7 +1302,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             </h2>
             <p class="text-xs text-slate-500 mt-1">Crie um novo processo seletivo para gerenciar candidatos no funil ATS.</p>
           </div>
-          <button id="btn-fechar-nova-vaga" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+          <button id="btn-fechar-nova-vaga" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full">
             ✕
           </button>
         </div>
@@ -1388,10 +1405,10 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" id="btn-cancelar-nova-vaga" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <button type="button" id="btn-cancelar-nova-vaga" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#d86606] hover:bg-[#c25704] text-white font-bold shadow-md">
+            <button type="submit" class="px-5 py-2 rounded-full bg-[#d86606] hover:bg-[#c25704] text-white font-bold shadow-md">
               Criar Vaga & Abrir Funil
             </button>
           </div>
@@ -1412,7 +1429,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               Selecione profissionais do banco geral para ingressar na etapa <strong class="text-slate-800 dark:text-slate-200">1. Triagem</strong> desta vaga.
             </p>
           </div>
-          <button id="btn-fechar-vincular" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+          <button id="btn-fechar-vincular" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full">
             ✕
           </button>
         </div>
@@ -1436,7 +1453,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
 
         <div class="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-800">
-          <button type="button" id="btn-concluir-vincular" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs dark:bg-slate-700 dark:hover:bg-slate-600">
+          <button type="button" id="btn-concluir-vincular" class="px-5 py-2 rounded-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs dark:bg-slate-700 dark:hover:bg-slate-600">
             Concluir
           </button>
         </div>
@@ -1459,7 +1476,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <p class="text-xs text-slate-500">Mapeamento de riscos do PGR/PCMSO e emissão da guia admissional da Labore.</p>
             </div>
           </div>
-          <button id="btn-fechar-guia-aso" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-lg text-lg">
+          <button id="btn-fechar-guia-aso" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-full text-lg">
             ✕
           </button>
         </div>
@@ -1475,7 +1492,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <button
                 id="btn-imprimir-guia-aso"
                 type="button"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-[#091e3a] hover:bg-[#0284c7] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
+                class="flex-1 py-2.5 px-3 rounded-full bg-[#091e3a] hover:bg-[#0284c7] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
               >
                 🖨️ Imprimir Guia Oficial
               </button>
@@ -1483,7 +1500,7 @@ import { LABORE_COMPANY } from '../../lib/types';
                 id="btn-whatsapp-guia-aso"
                 href="#"
                 target="_blank"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition text-center"
+                class="flex-1 py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition text-center"
               >
                 💬 Enviar no WhatsApp
               </a>
@@ -1780,7 +1797,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <p class="text-xs text-slate-500">Relatório formal para a diretoria do cliente com pareceres comportamentais e blindagem de honorários.</p>
             </div>
           </div>
-          <button id="btn-fechar-parecer" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-lg text-lg">
+          <button id="btn-fechar-parecer" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-full text-lg">
             ✕
           </button>
         </div>
@@ -1796,14 +1813,14 @@ import { LABORE_COMPANY } from '../../lib/types';
               <button
                 id="btn-imprimir-parecer"
                 type="button"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-[#091e3a] hover:bg-[#0284c7] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
+                class="flex-1 py-2.5 px-3 rounded-full bg-[#091e3a] hover:bg-[#0284c7] text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition"
               >
                 🖨️ Imprimir / Salvar em PDF
               </button>
               <button
                 id="btn-copiar-parecer-texto"
                 type="button"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition text-center"
+                class="flex-1 py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 transition text-center"
               >
                 📋 Copiar p/ WhatsApp/E-mail
               </button>
@@ -1948,7 +1965,7 @@ import { LABORE_COMPANY } from '../../lib/types';
         <button
           id="btn-abrir-convocacao-lote"
           type="button"
-          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+          class="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
         >
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
@@ -1965,7 +1982,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             <option value="aprovado">Marcar como Aprovado</option>
             <option value="banco_talentos">Mover p/ Banco</option>
           </select>
-          <button id="btn-aplicar-status-lote" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200">
+          <button id="btn-aplicar-status-lote" type="button" class="px-2.5 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200">
             Aplicar
           </button>
         </div>
@@ -1995,7 +2012,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <p class="text-xs text-slate-500">Disparo semi-automatizado de convites para entrevistas e exames com personalização dinâmica.</p>
             </div>
           </div>
-          <button id="btn-fechar-convocacao-massa" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-lg text-lg">
+          <button id="btn-fechar-convocacao-massa" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1.5 rounded-full text-lg">
             ✕
           </button>
         </div>
@@ -2094,7 +2111,7 @@ import { LABORE_COMPANY } from '../../lib/types';
                 <button
                   id="btn-disparar-proximo"
                   type="button"
-                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
+                  class="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition"
                 >
                   🚀 Abrir Próximo da Fila
                 </button>
@@ -2130,7 +2147,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               Avalie as tendências de comportamento do candidato e valide seu domínio das Normas Regulamentadoras.
             </p>
           </div>
-          <button id="btn-fechar-teste-disc" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg text-lg">
+          <button id="btn-fechar-teste-disc" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full text-lg">
             ✕
           </button>
         </div>
@@ -2278,10 +2295,10 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" id="btn-cancelar-teste-disc" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <button type="button" id="btn-cancelar-teste-disc" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold shadow-md">
+            <button type="submit" class="px-5 py-2 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold shadow-md">
               Gravar Avaliação no Dossiê
             </button>
           </div>
@@ -2307,7 +2324,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               Lance a comissão devida pela empresa cliente e inicie o monitoramento da garantia de reposição.
             </p>
           </div>
-          <button id="btn-fechar-fechamento" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg text-lg">
+          <button id="btn-fechar-fechamento" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full text-lg">
             ✕
           </button>
         </div>
@@ -2367,10 +2384,10 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <button type="button" id="btn-cancelar-fechamento" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <button type="button" id="btn-cancelar-fechamento" class="px-4 py-2 rounded-full border border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300">
               Cancelar
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md">
+            <button type="submit" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md">
               Salvar Fechamento Financeiro
             </button>
           </div>
@@ -2462,7 +2479,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <span class="text-[10px] text-slate-500">
             Segurança em conformidade com o padrão ISO/IEC 27001 e diretrizes ANPD.
           </span>
-          <button id="btn-fechar-auditoria-lgpd-footer" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-lg transition">
+          <button id="btn-fechar-auditoria-lgpd-footer" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold rounded-full transition">
             Fechar
           </button>
         </div>
@@ -2474,7 +2491,11 @@ import { LABORE_COMPANY } from '../../lib/types';
 
   <!-- Script da Aplicação Administrativa & ATS -->
   <script is:inline>
-    const STORAGE_KEY = 'labore_candidates_v1';
+    const adminRoot = document.getElementById('admin-app');
+    const kanbanATS = adminRoot?.dataset.kanban === 'on';
+    const financeiroGarantias = adminRoot?.dataset.financeiro === 'on';
+
+    const STORAGE_KEY = 'labore_candidates_v2';
     const JOBS_STORAGE_KEY = 'labore_jobs_v1';
     const ACTIVE_JOB_KEY = 'labore_active_job_v1';
     const ACTIVE_VIEW_KEY = 'labore_admin_view_v1';
@@ -2750,40 +2771,28 @@ import { LABORE_COMPANY } from '../../lib/types';
         }
       }
 
-      // Regras de Abas & Visibilidade
-      if (user.role === 'diretoria') {
-        if (tabFinanceiro) tabFinanceiro.classList.remove('hidden');
-        if (tabKanban) tabKanban.classList.remove('hidden');
-        if (tabBanco) tabBanco.classList.remove('hidden');
+      const kanbanPermitido = kanbanATS && user.role !== 'recepcao';
+      const financeiroPermitido = financeiroGarantias && user.role === 'diretoria';
+
+      if (tabFinanceiro) tabFinanceiro.classList.toggle('hidden', !financeiroPermitido);
+      if (tabKanban) tabKanban.classList.toggle('hidden', !kanbanPermitido);
+      if (tabBanco) tabBanco.classList.remove('hidden');
+
+      if (user.role === 'diretoria' || user.role === 'recrutadora') {
         if (btnImportar) btnImportar.classList.remove('hidden');
         if (btnExportar) btnExportar.classList.remove('hidden');
-      } else if (user.role === 'recrutadora') {
-        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
-        if (tabKanban) tabKanban.classList.remove('hidden');
-        if (tabBanco) tabBanco.classList.remove('hidden');
-        if (btnImportar) btnImportar.classList.remove('hidden');
-        if (btnExportar) btnExportar.classList.remove('hidden');
-        if (activeView === 'financeiro') {
-          alternarAba('kanban');
-        }
       } else if (user.role === 'sst_medico') {
-        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
-        if (tabKanban) tabKanban.classList.remove('hidden');
-        if (tabBanco) tabBanco.classList.remove('hidden');
         if (btnImportar) btnImportar.classList.add('hidden');
         if (btnExportar) btnExportar.classList.remove('hidden');
-        if (activeView === 'financeiro') {
-          alternarAba('kanban');
-        }
       } else if (user.role === 'recepcao') {
-        if (tabFinanceiro) tabFinanceiro.classList.add('hidden');
-        if (tabKanban) tabKanban.classList.add('hidden');
-        if (tabBanco) tabBanco.classList.remove('hidden');
         if (btnImportar) btnImportar.classList.add('hidden');
         if (btnExportar) btnExportar.classList.add('hidden');
-        if (activeView === 'financeiro' || activeView === 'kanban') {
-          alternarAba('banco');
-        }
+      }
+
+      if (activeView === 'financeiro' && !financeiroPermitido) {
+        alternarAba(kanbanPermitido ? 'kanban' : 'banco');
+      } else if (activeView === 'kanban' && !kanbanPermitido) {
+        alternarAba('banco');
       }
     }
 
@@ -2849,43 +2858,46 @@ import { LABORE_COMPANY } from '../../lib/types';
     // 2. GERENCIAMENTO DE ABAS (BANCO vs KANBAN)
     // ==========================================
     function alternarAba(modo) {
+      if (modo === 'kanban' && !kanbanATS) modo = 'banco';
+      if (modo === 'financeiro' && !financeiroGarantias) modo = 'banco';
+
       activeView = modo;
       localStorage.setItem(ACTIVE_VIEW_KEY, modo);
 
-      const inativoClass = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
+      const inativoClass = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800';
 
       tabBanco.className = inativoClass;
-      tabKanban.className = inativoClass;
-      if (tabFinanceiro) tabFinanceiro.className = inativoClass;
+      if (tabKanban) tabKanban.className = inativoClass + (kanbanATS ? '' : ' hidden');
+      if (tabFinanceiro) tabFinanceiro.className = inativoClass + (financeiroGarantias ? '' : ' hidden');
 
       viewBancoTalentos.classList.add('hidden');
-      viewKanbanAts.classList.add('hidden');
+      if (viewKanbanAts) viewKanbanAts.classList.add('hidden');
       if (viewFinanceiro) viewFinanceiro.classList.add('hidden');
 
       if (modo === 'banco') {
-        tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm';
+        tabBanco.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all bg-[#0284c7] text-white shadow-sm';
         viewBancoTalentos.classList.remove('hidden');
         renderizarBanco();
-      } else if (modo === 'kanban') {
-        tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-[#d86606] text-white shadow-sm';
+      } else if (modo === 'kanban' && tabKanban && viewKanbanAts) {
+        tabKanban.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all bg-[#d86606] text-white shadow-sm';
         viewKanbanAts.classList.remove('hidden');
         renderizarKanban();
       } else if (modo === 'financeiro') {
-        if (tabFinanceiro) tabFinanceiro.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-emerald-600 text-white shadow-sm';
+        if (tabFinanceiro) tabFinanceiro.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all bg-emerald-600 text-white shadow-sm';
         if (viewFinanceiro) viewFinanceiro.classList.remove('hidden');
         renderizarFinanceiro();
       }
     }
 
     tabBanco.addEventListener('click', () => alternarAba('banco'));
-    tabKanban.addEventListener('click', () => alternarAba('kanban'));
+    tabKanban?.addEventListener('click', () => alternarAba('kanban'));
     if (tabFinanceiro) tabFinanceiro.addEventListener('click', () => alternarAba('financeiro'));
 
     // ==========================================
     // 3. CARREGAMENTO E PERSISTÊNCIA DOS DADOS
     // ==========================================
     function carregarTudo() {
-      carregarFinanceiro();
+      if (financeiroGarantias) carregarFinanceiro();
       // Carregar Candidatos
       try {
         const rawCands = localStorage.getItem(STORAGE_KEY);
@@ -2929,7 +2941,7 @@ import { LABORE_COMPANY } from '../../lib/types';
       candidates = lista;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
       if (reRender) {
-        if (activeView === 'banco') renderizarBanco();
+        if (activeView === 'banco' || !kanbanATS) renderizarBanco();
         else renderizarKanban();
       }
     }
@@ -2937,7 +2949,7 @@ import { LABORE_COMPANY } from '../../lib/types';
     function salvarVagas(lista, reRender = true) {
       jobs = lista;
       localStorage.setItem(JOBS_STORAGE_KEY, JSON.stringify(lista));
-      if (reRender) {
+      if (reRender && kanbanATS) {
         renderizarVagasSelect();
         renderizarKanban();
       }
@@ -3206,7 +3218,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               <div class="inline-flex items-center gap-1.5 justify-end">
 
                 <button
-                  class="p-1.5 rounded-lg border border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-300 btn-emitir-guia-aso"
+                  class="p-1.5 rounded-full border border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-300 btn-emitir-guia-aso"
                   data-id="${c.id}"
                   title="Emitir Guia Admissional ASO / SST"
                 >
@@ -3214,7 +3226,7 @@ import { LABORE_COMPANY } from '../../lib/types';
                 </button>
 
                 <button
-                  class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 btn-ver-dossie"
+                  class="p-1.5 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 btn-ver-dossie"
                   data-id="${c.id}"
                   title="Ver Dossiê Completo"
                 >
@@ -3227,7 +3239,7 @@ import { LABORE_COMPANY } from '../../lib/types';
                 <a
                   href="${waLink}"
                   target="_blank"
-                  class="p-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
+                  class="p-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-300"
                   title="Chamar no WhatsApp"
                 >
                   <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -3236,7 +3248,7 @@ import { LABORE_COMPANY } from '../../lib/types';
                 </a>
 
                 <button
-                  class="p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:hover:bg-rose-950/40 btn-excluir"
+                  class="p-1.5 rounded-full border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:hover:bg-rose-950/40 btn-excluir"
                   data-id="${c.id}"
                   title="Excluir Candidato"
                 >
@@ -3308,6 +3320,7 @@ import { LABORE_COMPANY } from '../../lib/types';
     // 6. RENDERIZAÇÃO DO PIPELINE KANBAN ATS
     // ==========================================
     function renderizarVagasSelect() {
+      if (!kanbanATS || !kanbanVagaSelect) return;
       kanbanVagaSelect.innerHTML = '';
       if (jobs.length === 0) {
         const opt = document.createElement('option');
@@ -3326,13 +3339,14 @@ import { LABORE_COMPANY } from '../../lib/types';
       });
     }
 
-    kanbanVagaSelect.addEventListener('change', (e) => {
+    kanbanVagaSelect?.addEventListener('change', (e) => {
       activeJobId = e.target.value;
       localStorage.setItem(ACTIVE_JOB_KEY, activeJobId);
       renderizarKanban();
     });
 
     function renderizarKanban() {
+      if (!kanbanATS || !kanbanVagaSelect) return;
       renderizarVagasSelect();
 
       // Atualiza badge de vagas na aba
@@ -3667,7 +3681,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           </div>
 
           <button
-            class="btn-adicionar-a-vaga px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-sm transition"
+            class="btn-adicionar-a-vaga px-3 py-1.5 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-sm transition"
             data-id="${c.id}"
           >
             ➕ Vincular à Vaga
@@ -4799,7 +4813,7 @@ Você ainda está disponível para novas vagas? Caso positivo, responda com seu 
             <a
               href="${waLink}"
               target="_blank"
-              class="btn-disparar-item px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition"
+              class="btn-disparar-item px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition"
               data-idx="${idx}"
             >
               🚀 Disparar
@@ -5195,7 +5209,7 @@ Você ainda está disponível para novas vagas? Caso positivo, responda com seu 
 
           <td class="py-3 px-4 text-right">
             <button
-              class="btn-fin-excluir p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900"
+              class="btn-fin-excluir p-1.5 rounded-full border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900"
               data-id="${c.id}"
               title="Excluir Fechamento"
             >

@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { blogSlug } from '../../lib/blog';
+import { LABORE_COMPANY } from '../../config/site.config';
+import { articleNode, breadcrumbNode } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: blogSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const slug = blogSlug(post);
+const title = `${post.data.title} | Labore RH`;
+const published = post.data.pubDate.toISOString();
+const modified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+const hero = post.data.heroImage ?? '/images/hero-impact.jpg';
+const localHero = hero.startsWith('/');
+---
+
+<Layout
+  title={title}
+  description={post.data.description}
+  image={hero}
+  imageWidth={localHero ? 960 : 1280}
+  imageHeight={localHero ? 720 : 720}
+  imageAlt={post.data.title}
+  ogType="article"
+  publishedTime={published}
+  modifiedTime={modified}
+  jsonLd={[
+    articleNode({
+      url: `/blog/${slug}`,
+      title: post.data.title,
+      description: post.data.description,
+      image: hero,
+      datePublished: published,
+      dateModified: modified,
+      author: post.data.author,
+    }),
+    breadcrumbNode([
+      { name: 'Início', path: '/' },
+      { name: 'Novidades', path: '/blog' },
+      { name: post.data.title, path: `/blog/${slug}` },
+    ]),
+  ]}
+>
+  <article class="lab-surface-cream lab-section-y">
+    <div class="lab-page mx-auto max-w-3xl">
+      <nav class="mb-8 text-sm font-medium text-[#0369a1]" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Início</a>
+        <span class="mx-2 text-slate-400" aria-hidden="true">/</span>
+        <a href="/blog" class="hover:underline">Tendências e novidades</a>
+        <span class="mx-2 text-slate-400" aria-hidden="true">/</span>
+        <span class="text-slate-600">{post.data.title}</span>
+      </nav>
+
+      {post.data.heroImage && (
+        <img
+          src={post.data.heroImage}
+          alt={post.data.title}
+          width="960"
+          height="720"
+          class="mb-8 aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-slate-200"
+          loading="eager"
+          decoding="async"
+        />
+      )}
+
+      <header class="border-b border-slate-200 pb-8">
+        <div class="flex flex-wrap gap-2">
+          {post.data.tags.map((tag) => (
+            <span class="rounded-full bg-[#f0f7fc] px-2.5 py-0.5 text-[11px] font-semibold text-[#0369a1]">
+              {tag.replace(/-/g, ' ')}
+            </span>
+          ))}
+        </div>
+        <h1 class="type-h1 mt-4">{post.data.title}</h1>
+        <p class="type-lead mt-4">{post.data.description}</p>
+        <p class="type-xs mt-4">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
+          </time>
+          · {post.data.author}
+        </p>
+      </header>
+
+      <div class="lab-prose mt-10 max-w-none">
+        <Content />
+      </div>
+
+      <footer class="mt-12 rounded-2xl border border-sky-100 bg-[#f0f7fc] p-6 sm:p-8">
+        <h2 class="type-h3">Fale com a Labore</h2>
+        <p class="type-sm mt-2">
+          Dúvidas sobre seleção, cadastro ou segurança do trabalho? {LABORE_COMPANY.workingHours} — {LABORE_COMPANY.phone} ou{' '}
+          <a href={`mailto:${LABORE_COMPANY.email}`} class="font-semibold text-[#0284c7] hover:underline">
+            {LABORE_COMPANY.email}
+          </a>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            href="/cadastrar-curriculo"
+            class="layer-btn-primary px-5"
+          >
+            Cadastrar currículo
+          </a>
+          <a
+            href="/contato"
+            class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#0284c7] px-5 text-sm font-semibold text-[#0369a1] transition hover:bg-white"
+          >
+            Solicitar consultoria
+          </a>
+        </div>
+      </footer>
+    </div>
+  </article>
+</Layout>

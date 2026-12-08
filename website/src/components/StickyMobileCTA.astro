@@ -21,13 +21,13 @@ const telUrl = telephoneNumber ? `tel:${telephoneNumber.replace(/\D/g, '')}` : `
 ---
 
 <!-- Barra Fixa de Conversão Mobile (Sticky CTA) - Visível apenas em smartphones -->
-<div class="fixed bottom-0 left-0 right-0 z-40 block sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 shadow-2xl dark:bg-slate-900/95 dark:border-slate-800">
+<div class="micro-sticky-bar fixed bottom-0 left-0 right-0 z-40 block border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md sm:hidden">
   <div class="flex items-center gap-2">
     {showCallButton && (
       <a
         href={telUrl}
         aria-label="Ligar agora"
-        class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200"
       >
         <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
           <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
@@ -39,7 +39,7 @@ const telUrl = telephoneNumber ? `tel:${telephoneNumber.replace(/\D/g, '')}` : `
       href={waUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition active:scale-95"
+      class="layer-btn-whatsapp flex-1 h-11 gap-2 px-4 !min-h-11 text-sm"
     >
       <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
         <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.979-.276-.1-.477-.15-.678.15-.2.301-.778.979-.954 1.18-.175.201-.351.226-.652.076-.301-.15-1.27-.468-2.42-1.493-.894-.799-1.499-1.786-1.674-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.201-.301.301-.502.1-.201.05-.376-.025-.527-.075-.15-.678-1.632-.929-2.234-.244-.587-.492-.508-.678-.517-.176-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.109.15.201 2.122 3.24 5.141 4.542.718.31 1.278.495 1.716.634.72.229 1.375.197 1.892.12.578-.087 1.782-.728 2.032-1.431.251-.703.251-1.305.176-1.431-.075-.125-.276-.201-.577-.351z"/>

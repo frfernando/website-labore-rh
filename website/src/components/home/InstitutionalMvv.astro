@@ -1,0 +1,40 @@
+---
+import { LABORE_COMPANY } from '../../lib/types';
+import {
+  COMPANY_MISSION,
+  COMPANY_VISION,
+  COMPANY_VALUES,
+  COMPANY_ABOUT,
+  INSTITUTIONAL_SOURCE,
+} from '../../data/company-institutional';
+---
+
+<article class="lab-panel-pad rounded-[1.35rem] bg-white ring-1 ring-[#091e3a]/8">
+  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0369a1]">Missão</p>
+  <p class="mt-4 text-lg font-medium leading-relaxed text-[#091e3a]">{COMPANY_MISSION}</p>
+</article>
+<article class="lab-panel-pad rounded-[1.35rem] bg-white ring-1 ring-[#091e3a]/8">
+  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0369a1]">Visão</p>
+  <p class="mt-4 text-lg font-medium leading-relaxed text-[#091e3a]">{COMPANY_VISION}</p>
+</article>
+<article class="lab-panel-pad rounded-[1.35rem] bg-white ring-1 ring-[#091e3a]/8 lg:col-span-2">
+  <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0369a1]">Valores</p>
+  <ol class="mt-4 grid gap-x-10 sm:grid-cols-2">
+    {COMPANY_VALUES.map((value, index) => (
+      <li class="grid grid-cols-[2.75rem_1fr] items-baseline gap-3 border-b border-[#091e3a]/10 py-3">
+        <span class="text-sm font-semibold tabular-nums text-[#0369a1]" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span class="text-base font-semibold text-[#091e3a]">{value}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-6 text-base leading-relaxed text-[#334155]">{COMPANY_ABOUT.partnership}</p>
+  <footer class="mt-6 border-t border-[#091e3a]/10 pt-4 text-sm leading-relaxed text-[#475569]">
+    <p>
+      {LABORE_COMPANY.address}, {LABORE_COMPANY.neighborhood} — {LABORE_COMPANY.city}/{LABORE_COMPANY.state}
+    </p>
+    <p class="mt-1">{LABORE_COMPANY.workingHours}</p>
+    <p class="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#475569]">{INSTITUTIONAL_SOURCE}</p>
+  </footer>
+</article>

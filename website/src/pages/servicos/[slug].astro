@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
+import { getCollection, render } from 'astro:content';
+import { LABORE_COMPANY, SELECTION_PROCESS_STAGES, SITE_ORIGIN } from '../../config/site.config';
+import { breadcrumbNode, serviceNode } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const sst = [
+  'engenharia-seguranca-trabalho',
+  'laudos-ocupacionais-pgr-pcmso',
+  'treinamentos-normas-regulamentadoras',
+].includes(service.id);
+
+---
+
+<Layout
+  title={`${service.data.title} | Labore · Presidente Prudente`}
+  description={service.data.description}
+  jsonLd={[
+    serviceNode({
+      url: `${SITE_ORIGIN}/servicos/${service.id}`,
+      name: service.data.title,
+      description: service.data.description,
+    }),
+    breadcrumbNode([
+      { name: 'Início', path: '/' },
+      { name: 'Serviços', path: '/servicos' },
+      { name: service.data.title, path: `/servicos/${service.id}` },
+    ]),
+  ]}
+>
+  <PageEditorialHero
+    eyebrow={sst ? 'Engenharia e SST' : 'Gestão de pessoas'}
+    title={service.data.title}
+    description={service.data.description}
+    eyebrowTone={sst ? 'orange' : 'sky'}
+    align="start"
+  />
+  <article class="lab-surface-cream lab-section-y">
+    <div class="lab-page mx-auto max-w-3xl">
+      <nav class="mb-8 text-sm font-medium text-[#0369a1]" aria-label="Breadcrumb">
+        <a href="/" class="hover:underline">Início</a>
+        <span class="mx-2 text-slate-400" aria-hidden="true">/</span>
+        <a href="/servicos" class="hover:underline">Serviços</a>
+        <span class="mx-2 text-slate-400" aria-hidden="true">/</span>
+        <span class="text-slate-600">{service.data.title}</span>
+      </nav>
+
+      <ul class="grid gap-3 sm:grid-cols-3">
+        {service.data.benefits.map((benefit) => (
+          <li class="rounded-[1.25rem] bg-white p-5 text-sm leading-snug text-[#091e3a] shadow-[var(--shadow-elev-2)]">{benefit}</li>
+        ))}
+      </ul>
+
+      <div class="lab-prose mt-10">
+        <Content />
+      </div>
+
+      {service.id === 'recrutamento-e-selecao' && (
+        <section id="etapas" class="mt-12 scroll-mt-[5.5rem]" aria-labelledby="etapas-titulo">
+          <h2 id="etapas-titulo" class="text-xl font-semibold tracking-[-0.02em] text-[#091e3a]">
+            Etapas do processo seletivo
+          </h2>
+          <ol class="mt-5 divide-y divide-[#091e3a]/10 border-y border-[#091e3a]/10">
+            {SELECTION_PROCESS_STAGES.map((stage, index) => (
+              <li class="grid grid-cols-[2.25rem_1fr] items-baseline gap-3 py-3">
+                <span class="text-sm font-semibold tabular-nums text-[#0369a1]" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="text-sm leading-relaxed text-[#334155] sm:text-base">{stage}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <footer class="mt-12 rounded-2xl border border-sky-100 bg-[#f0f7fc] p-6 sm:p-8">
+        <h2 class="type-h3">{service.data.ctaText}</h2>
+        <p class="type-sm mt-2">
+          {LABORE_COMPANY.workingHours}. Telefone {LABORE_COMPANY.phone} ou e-mail {LABORE_COMPANY.email}.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="/contato" class="layer-btn-primary px-5">{service.data.ctaText}</a>
+          <a href="/servicos" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#0284c7] px-5 text-sm font-semibold text-[#0369a1]">
+            Ver todos os serviços
+          </a>
+        </div>
+      </footer>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,313 @@
+/**
+ * Micro-elementos visuais — feedback tátil, desenho de links, entrada suave.
+ * Zero JS; respeita prefers-reduced-motion.
+ */
+
+:root {
+    --micro-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --micro-duration-fast: 0.18s;
+    --micro-duration: 0.32s;
+    --micro-duration-slow: 0.52s;
+}
+
+@layer components {
+    .micro-link-draw {
+        text-decoration: none;
+        background-image: linear-gradient(currentColor, currentColor);
+        background-position: 0% 100%;
+        background-repeat: no-repeat;
+        background-size: 0% 1px;
+        transition:
+            background-size var(--micro-duration) var(--micro-ease-out),
+            color var(--micro-duration-fast) ease;
+    }
+
+    .micro-link-draw:hover,
+    .micro-link-draw:focus-visible {
+        background-size: 100% 1px;
+    }
+
+    .micro-nav-draw {
+        position: relative;
+        text-decoration: none;
+    }
+
+    .micro-nav-draw::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        height: 2px;
+        width: 100%;
+        max-width: 0;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #b9e0f6, #fbcfae);
+        transition: max-width var(--micro-duration) var(--micro-ease-out);
+    }
+
+    .micro-nav-draw:hover::after,
+    .micro-nav-draw:focus-visible::after {
+        max-width: 100%;
+    }
+
+    .site-header--bar .micro-nav-draw::after {
+        background: linear-gradient(90deg, #0284c7, #559e0d);
+    }
+
+    .micro-ribbon-shimmer {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .micro-ribbon-shimmer::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+            105deg,
+            transparent 38%,
+            rgb(255 255 255 / 0.5) 50%,
+            transparent 62%
+        );
+        transform: translateX(-130%);
+        animation: micro-ribbon-sweep 5s var(--micro-ease-out) infinite;
+    }
+
+    @keyframes micro-ribbon-sweep {
+        0%,
+        70% {
+            transform: translateX(-130%);
+        }
+
+        100% {
+            transform: translateX(130%);
+        }
+    }
+
+    .micro-enter-item {
+        animation: micro-fade-up var(--micro-duration-slow) var(--micro-ease-out) both;
+    }
+
+    .micro-enter-item:nth-child(1) {
+        animation-delay: 0.04s;
+    }
+
+    .micro-enter-item:nth-child(2) {
+        animation-delay: 0.11s;
+    }
+
+    .micro-enter-item:nth-child(3) {
+        animation-delay: 0.18s;
+    }
+
+    .micro-enter-item:nth-child(4) {
+        animation-delay: 0.24s;
+    }
+
+    .micro-enter-delay-search {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes micro-fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(0.65rem);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .filter-btn:active,
+    .faq-filter:active,
+    .contato-intent:active,
+    .lab-chip-idle:active,
+    .lab-chip-active:active {
+        transform: scale(0.97);
+        transition: transform 0.12s ease;
+    }
+
+    .micro-job-card {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .micro-job-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, #0284c7 0%, #559e0d 55%, #e16302 100%);
+        transform: scaleY(0);
+        transform-origin: top center;
+        transition: transform var(--micro-duration) var(--micro-ease-out);
+    }
+
+    .micro-job-card:hover::before,
+    .micro-job-card:focus-within::before {
+        transform: scaleY(1);
+    }
+
+    .micro-list-dot {
+        display: inline-block;
+        transition:
+            transform var(--micro-duration-fast) ease,
+            color var(--micro-duration-fast) ease;
+    }
+
+    .micro-job-card:hover .micro-list-dot,
+    .micro-job-card:focus-within .micro-list-dot {
+        transform: scale(1.2);
+        color: #468a0a;
+    }
+
+    .micro-badge-soft {
+        transition:
+            transform var(--micro-duration-fast) var(--micro-ease-out),
+            box-shadow var(--micro-duration-fast) ease;
+    }
+
+    .micro-job-card:hover .micro-badge-soft,
+    .micro-job-card:focus-within .micro-badge-soft {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 10px rgb(9 30 58 / 0.07);
+    }
+
+    .layer-premium-card .layer-process-badge {
+        transition: transform var(--micro-duration) var(--micro-ease-out);
+    }
+
+    .layer-premium-card:hover .layer-process-badge,
+    .layer-premium-card:focus-within .layer-process-badge {
+        transform: scale(1.06);
+    }
+
+    .layer-glass-hero.micro-glass-focus:focus-within {
+        transition: box-shadow var(--micro-duration) ease;
+        box-shadow:
+            var(--shadow-glass-hero),
+            0 0 0 3px rgb(2 132 199 / 0.22);
+    }
+
+    .layer-faq-item[open] .micro-details-body {
+        animation: micro-details-open var(--micro-duration) var(--micro-ease-out);
+    }
+
+    @keyframes micro-details-open {
+        from {
+            opacity: 0;
+            transform: translateY(-0.25rem);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .layer-faq-chevron {
+        transition:
+            transform var(--micro-duration) var(--micro-ease-out),
+            background-color var(--micro-duration-fast) ease,
+            border-color var(--micro-duration-fast) ease,
+            box-shadow var(--micro-duration-fast) ease;
+    }
+
+    .layer-faq-item[open] .layer-faq-chevron {
+        box-shadow: 0 2px 8px rgb(2 132 199 / 0.15);
+    }
+
+    .micro-arrow-cta::after {
+        content: '→';
+        display: inline-block;
+        margin-left: 0.35rem;
+        font-weight: 700;
+        transition: transform var(--micro-duration-fast) var(--micro-ease-out);
+    }
+
+    .micro-arrow-cta:hover::after,
+    .micro-arrow-cta:focus-visible::after {
+        transform: translateX(0.2rem);
+    }
+
+    .micro-brand-tilt .header-brand-logo {
+        transition: transform var(--micro-duration) var(--micro-ease-out);
+    }
+
+    .micro-brand-tilt:hover .header-brand-logo,
+    .micro-brand-tilt:focus-visible .header-brand-logo {
+        transform: scale(1.05) rotate(-2deg);
+    }
+
+    .site-header.is-sticker .micro-brand-tilt:hover .header-brand-logo,
+    .site-header.is-sticker .micro-brand-tilt:focus-visible .header-brand-logo {
+        transform: scale(1.03);
+    }
+
+    .micro-sticky-bar {
+        box-shadow:
+            0 -10px 40px -12px rgb(9 30 58 / 0.12),
+            0 -1px 0 rgb(226 232 240 / 0.9);
+    }
+
+    .micro-sticky-bar a:active {
+        transform: scale(0.98);
+    }
+
+    .micro-scroll-hint {
+        animation: micro-bob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes micro-bob {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(0.2rem);
+        }
+    }
+
+    .layer-portfolio-card.micro-card-lift {
+        border-left-width: 4px;
+        transition:
+            border-left-color var(--micro-duration) ease,
+            box-shadow 0.4s var(--micro-ease-out),
+            transform 0.4s var(--micro-ease-out);
+    }
+
+    .layer-portfolio-card.micro-card-lift:hover {
+        border-left-color: #0369a1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .micro-ribbon-shimmer::after,
+    .micro-enter-item,
+    .micro-scroll-hint,
+    .layer-faq-item[open] .micro-details-body {
+        animation: none;
+    }
+
+    .micro-enter-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .filter-btn:active,
+    .faq-filter:active,
+    .contato-intent:active,
+    .lab-chip-idle:active,
+    .lab-chip-active:active,
+    .micro-sticky-bar a:active {
+        transform: none;
+    }
+}

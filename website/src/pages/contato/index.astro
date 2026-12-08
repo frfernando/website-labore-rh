@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
+import ContactFaleConosco from '../../components/contact/ContactFaleConosco.astro';
+import { LABORE_COMPANY } from '../../lib/types';
+---
+
+<Layout
+  title={`Fale Conosco | ${LABORE_COMPANY.name}`}
+  description={`Telefone, e-mail, WhatsApp e formulário para empresas e candidatos. Sede em ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}. ${LABORE_COMPANY.workingHours}.`}
+  pageType="ContactPage"
+>
+  <PageEditorialHero
+    id="contato"
+    eyebrow="Atendimento"
+    title="Fale conosco"
+    description="Canal único para dúvidas comerciais, SST e seleção. Resposta por e-mail ou telefone em horário comercial."
+    variant="sky"
+    eyebrowTone="green"
+    align="start"
+  />
+
+  <ContactFaleConosco />
+</Layout>

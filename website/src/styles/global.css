@@ -1,4 +1,47 @@
 @import "tailwindcss";
+@import "./typography.css";
+@import "./premium-layers.css";
+@import "./micro-visuals.css";
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -45,22 +88,49 @@
     --color-corporate-muted: #475569;
 
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
 
-    /* 🔡 Fluid Typography */
-    --text-fluid-hero: clamp(2.5rem, 6vw + 1rem, 5.5rem);
-    --text-fluid-h1: clamp(2rem, 4vw + 1rem, 3.75rem);
-    --text-fluid-h2: clamp(1.5rem, 2.5vw + 1rem, 2.5rem);
-    --text-fluid-h3: clamp(1.25rem, 1.5vw + 1rem, 1.875rem);
-    --text-fluid-body: clamp(0.95rem, 0.4vw + 0.85rem, 1.125rem);
+    /* Aliases legados → escala Typography OS */
+    --text-fluid-hero: var(--type-display);
+    --text-fluid-h1: var(--type-h1);
+    --text-fluid-h2: var(--type-h2);
+    --text-fluid-h3: var(--type-h3);
+    --text-fluid-body: var(--type-body);
 }
 
 :root {
     color-scheme: light;
+    /* Escala 8px — único padrão de espaçamento do site */
+    --lab-space-4: 1rem;
+    --lab-space-6: 1.5rem;
+    --lab-space-8: 2rem;
+    --lab-space-10: 2.5rem;
+    --lab-space-12: 3rem;
+    --lab-space-16: 4rem;
+    --lab-space-20: 5rem;
+    --lab-space-24: 6rem;
 }
 
 html {
     color-scheme: light !important;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    height: auto;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: visible;
+    min-height: 100%;
+    height: auto;
+}
+
+body.cookie-banner-visible {
+    padding-bottom: max(7rem, env(safe-area-inset-bottom, 0px));
+}
+
+.layer-page-bg {
+    isolation: isolate;
 }
 
 /* Utilitários Fluidos para uso com Tailwind v4 */
@@ -89,7 +159,37 @@ html {
     line-height: 1.6;
 }
 
+/* Botões em pílula. Fica fora do @layer para valer também quando o script troca a classe. */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    border-radius: 9999px;
+}
+
 /* Fita Gradiente Oficial Labore (DNA do Logotipo: Azul -> Amarelo sutil -> Verde -> Âmbar intenso #E16302) */
+.hero-tab-btn-active {
+    background-color: #ffffff;
+    color: #091e3a;
+    box-shadow: 0 1px 3px rgb(9 30 58 / 0.12);
+}
+
+.hero-tab-btn-inactive {
+    background-color: transparent;
+    color: rgb(255 255 255 / 0.88);
+}
+
+.hero-tab-btn-inactive:hover {
+    background-color: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+}
+
+.hero-tab-btn-active-empresa {
+    background-color: #d86606;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgb(9 30 58 / 0.2);
+}
+
 .bg-ribbon-labore {
     background: linear-gradient(90deg, #178cd0 0%, #178cd0 22%, #FDE407 36%, #559e0d 50%, #d86606 78%, #E16302 100%);
 }
@@ -103,4 +203,433 @@ html {
     background: linear-gradient(90deg, #0284c7 0%, #0284c7 18%, #FDE407 35%, #559e0d 48%, #d86606 75%, #E16302 88%, #E16302 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+/* Complementos visuais — blocos editoriais da home */
+@media (prefers-reduced-motion: no-preference) {
+    .story-visual:hover .story-visual-img {
+        transform: scale(1.02);
+    }
+}
+
+/* Texto legível com formas por baixo (sem caixa sólida; contraste via opacidade das formas) */
+.story-block-copy {
+    position: relative;
+}
+
+.story-section-shapes path,
+.story-section-shapes circle {
+    vector-effect: non-scaling-stroke;
+}
+
+/* —— Sticker menu (nav em pílula ao rolar) —— */
+.site-header.is-sticker {
+    position: fixed;
+    top: 0.65rem;
+    left: 0;
+    right: 0;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 0.75rem;
+    pointer-events: none;
+}
+
+@media (min-width: 640px) {
+    .site-header.is-sticker {
+        top: 0.85rem;
+        padding: 0 1rem;
+    }
+}
+
+.site-header.is-sticker .header-ribbon {
+    display: none;
+}
+
+.site-header.is-sticker .header-sticker-shell {
+    pointer-events: auto;
+    max-width: min(72rem, calc(100vw - 1.5rem));
+    height: auto;
+    min-height: 3.25rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(226 232 240 / 0.9);
+    background: rgb(255 255 255 / 0.94);
+    box-shadow:
+        0 4px 24px rgb(9 30 58 / 0.12),
+        0 1px 0 rgb(255 255 255 / 0.8) inset;
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+@media (min-width: 1024px) {
+    .site-header.is-sticker .header-sticker-shell {
+        padding: 0.4rem 0.65rem 0.4rem 1.1rem;
+        gap: 1rem;
+    }
+}
+
+.site-header.is-sticker .header-brand-logo {
+    height: 2.25rem;
+    width: 2.25rem;
+}
+
+.site-header.is-sticker .header-brand-title {
+    font-size: 1.125rem;
+    color: #091e3a !important;
+}
+
+.site-header.is-sticker .header-brand-lines {
+    display: none;
+}
+
+.site-header.is-sticker .header-nav {
+    gap: 1rem;
+    font-size: 0.8125rem;
+}
+
+.site-header.is-sticker .header-nav-link {
+    color: #1e293b !important;
+}
+
+.site-header.is-sticker .header-nav-link:hover {
+    color: #0284c7 !important;
+}
+
+.site-header.is-sticker .header-mobile-menu summary {
+    border-color: rgb(203 213 225);
+    color: #091e3a;
+}
+
+.site-header.is-sticker .header-mobile-menu > div {
+    border-color: rgb(226 232 240) !important;
+    background: rgb(255 255 255 / 0.98) !important;
+}
+
+.site-header.is-sticker .header-mobile-menu a {
+    color: #1e293b !important;
+}
+
+.site-header.is-sticker .header-mobile-menu a:hover {
+    background: rgb(241 245 249);
+}
+
+.site-header.is-sticker .header-cta {
+    background-color: #044473 !important;
+    border-color: rgb(4 68 115 / 0.4) !important;
+    color: #fff !important;
+    padding-inline: 1rem;
+    font-size: 0.8125rem;
+    min-height: 2.5rem;
+}
+
+.site-header.is-sticker .header-cta:hover {
+    background-color: #0369a1 !important;
+}
+
+.site-header.is-sticker .header-cta svg {
+    color: #b9e0f6 !important;
+}
+
+.site-header.is-sticker .header-cta-label-full {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .site-header.is-sticker .header-cta-label-full {
+        display: inline;
+    }
+
+    .site-header.is-sticker .header-cta-label-short {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-header .header-sticker-shell {
+        transition:
+            border-radius 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            background 0.35s ease,
+            padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+/* Modal LGPD (estilo corporativo — botões retangulares, não pílula global) */
+
+button.cookie-consent-btn {
+    border-radius: 0.375rem;
+}
+
+.cookie-consent-actions .cookie-consent-btn {
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .cookie-consent-actions .cookie-consent-btn {
+        width: auto;
+        min-width: 11.5rem;
+    }
+}
+
+/* —— Sistema editorial Labore (harmonia visual site-wide) —— */
+@layer components {
+    .lab-ribbon {
+        height: 0.25rem;
+        width: 4rem;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #178cd0 0%, #178cd0 22%, #FDE407 36%, #559e0d 50%, #d86606 78%, #E16302 100%);
+    }
+
+    .lab-eyebrow {
+        font-size: var(--type-eyebrow);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: var(--tracking-caps);
+        line-height: var(--leading-snug);
+        color: var(--color-type-link);
+    }
+
+    .lab-title {
+        font-size: var(--type-section);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: var(--tracking-tight);
+        text-wrap: balance;
+        color: var(--color-type-primary);
+    }
+
+    @media (min-width: 64rem) {
+        .lab-title {
+            line-height: 1.12;
+        }
+    }
+
+    .lab-lead {
+        font-size: var(--type-body);
+        line-height: var(--leading-relaxed);
+        color: var(--color-type-muted);
+        text-wrap: pretty;
+        max-width: var(--measure-lead);
+    }
+
+    .lab-gutter {
+        padding-inline: var(--lab-space-4);
+    }
+
+    @media (min-width: 640px) {
+        .lab-gutter {
+            padding-inline: var(--lab-space-6);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .lab-gutter {
+            padding-inline: var(--lab-space-8);
+        }
+    }
+
+    .lab-page {
+        margin-inline: auto;
+        width: 100%;
+        padding-inline: var(--lab-space-4);
+    }
+
+    @media (min-width: 640px) {
+        .lab-page {
+            padding-inline: var(--lab-space-6);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .lab-page {
+            padding-inline: var(--lab-space-8);
+        }
+    }
+
+    .lab-section-y {
+        padding-block: var(--lab-space-12);
+    }
+
+    @media (min-width: 640px) {
+        .lab-section-y {
+            padding-block: var(--lab-space-16);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .lab-section-y {
+            padding-block: var(--lab-space-20);
+        }
+    }
+
+    .lab-section-y-compact {
+        padding-block: var(--lab-space-8);
+    }
+
+    @media (min-width: 640px) {
+        .lab-section-y-compact {
+            padding-block: var(--lab-space-10);
+        }
+    }
+
+    .lab-section-hero-y {
+        padding-block: var(--lab-space-16);
+    }
+
+    @media (min-width: 640px) {
+        .lab-section-hero-y {
+            padding-block: var(--lab-space-20);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .lab-section-hero-y {
+            padding-block: var(--lab-space-24);
+        }
+    }
+
+    .lab-section-content-gap {
+        margin-top: var(--lab-space-8);
+    }
+
+    @media (min-width: 640px) {
+        .lab-section-content-gap {
+            margin-top: var(--lab-space-10);
+        }
+    }
+
+    .lab-panel-pad {
+        padding: var(--lab-space-8);
+    }
+
+    @media (min-width: 640px) {
+        .lab-panel-pad {
+            padding: var(--lab-space-10);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .lab-panel-pad {
+            padding: var(--lab-space-12);
+        }
+    }
+
+    .lab-scroll-mt {
+        scroll-margin-top: 5.5rem;
+    }
+
+    .lab-section-contato--page .layer-split-panel {
+        box-shadow: var(--shadow-elev-2);
+    }
+
+    @media (min-width: 64rem) {
+        .lab-section-contato--page .layer-split-panel {
+            border-radius: 1.25rem;
+        }
+    }
+
+    .lab-border-section {
+        border-top: 1px solid rgb(226 232 240 / 0.85);
+        box-shadow: 0 -1px 0 rgb(255 255 255 / 0.8) inset;
+    }
+
+    .lab-surface-cream {
+        background-color: #faf9f7;
+    }
+
+    .lab-surface-white {
+        background-color: #fff;
+    }
+
+    .lab-surface-sky {
+        background-color: rgb(240 247 252 / 0.65);
+    }
+
+    .lab-surface-muted {
+        background-color: #f8fafc;
+    }
+
+    .lab-panel {
+        border-radius: 1rem;
+        border: 1px solid rgb(226 232 240 / 0.9);
+        background-color: #fff;
+        box-shadow: var(--shadow-elev-1);
+    }
+
+    .lab-field {
+        min-height: 2.75rem;
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid #e2e8f0;
+        background-color: #faf9f7;
+        padding: 0.5rem 0.75rem;
+        font-size: var(--type-ui);
+        line-height: var(--leading-snug);
+        color: var(--color-type-body);
+        transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .lab-field:focus {
+        border-color: #0284c7;
+        background-color: #fff;
+        outline: none;
+        box-shadow: 0 0 0 2px rgb(2 132 199 / 0.2);
+    }
+
+    .lab-chip-idle {
+        border-radius: 9999px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        padding: 0.5rem 0.875rem;
+        font-size: var(--type-xs);
+        font-weight: 700;
+        color: #334155;
+        transition:
+            border-color 0.15s ease,
+            color 0.15s ease,
+            transform 0.12s ease;
+    }
+
+    .lab-chip-idle:hover {
+        border-color: rgb(2 132 199 / 0.4);
+        color: #0369a1;
+    }
+
+    .lab-chip-active {
+        border-radius: 9999px;
+        padding: 0.5rem 0.875rem;
+        font-size: var(--type-xs);
+        font-weight: 700;
+        color: #fff;
+        border: 1px solid rgb(4 68 115 / 0.35);
+        background-color: #044473;
+        box-shadow: 0 2px 8px rgb(4 68 115 / 0.22);
+        transition:
+            transform 0.12s ease,
+            background-color 0.2s ease;
+    }
+
+    .lab-chip-active:hover {
+        background-color: #0369a1;
+    }
+
+    @media (min-width: 64rem) {
+        .lab-chip-idle,
+        .lab-chip-active {
+            min-height: 2.75rem;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.8125rem;
+        }
+
+        .faq-filter {
+            min-height: 2.75rem;
+            padding-inline: 1.125rem;
+        }
+    }
 }

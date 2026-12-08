@@ -1,0 +1,57 @@
+---
+import StorySectionShapes from '../StorySectionShapes.astro';
+
+export type EditorialBlob = 'sky' | 'mint' | 'peach';
+
+interface Props {
+  id?: string;
+  reverse?: boolean;
+  blob: EditorialBlob;
+  variant: 'empresas' | 'sst' | 'carreira';
+  accent: string;
+  accentSoft: string;
+  borderTop?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  reverse = false,
+  blob,
+  variant,
+  accent,
+  accentSoft,
+  borderTop = false,
+  class: className,
+} = Astro.props;
+
+const blobClass = {
+  sky: 'from-[#e0f0fa]/80 via-white to-white',
+  mint: 'from-[#e3f6d4]/60 via-white to-white',
+  peach: 'from-[#fde9d7]/70 via-white to-white',
+} as const;
+---
+
+<article
+  id={id}
+  class:list={[
+    'editorial-article layer-section-depth lab-section-y relative isolate scroll-mt-[5.5rem] overflow-hidden',
+    borderTop ? 'border-t border-slate-100' : '',
+    className,
+  ]}
+>
+  <StorySectionShapes variant={variant} reverse={reverse} accent={accent} accentSoft={accentSoft} />
+  <div
+    class:list={['pointer-events-none absolute inset-0 bg-gradient-to-b opacity-70 mix-blend-multiply', blobClass[blob]]}
+    aria-hidden="true"
+  />
+  <div class="lab-page relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+  <div class:list={['relative min-w-0', reverse ? 'lg:order-2' : 'lg:order-1']}>
+      <slot name="visual" />
+    </div>
+    <div class:list={['story-block-copy relative z-10 min-w-0 lg:py-4', reverse ? 'lg:order-1' : 'lg:order-2']}>
+      <slot />
+    </div>
+  </div>
+  <slot name="full" />
+</article>

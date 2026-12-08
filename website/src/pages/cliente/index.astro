@@ -1,13 +1,40 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { LABORE_COMPANY } from '../../lib/types';
+import { AGENCY_CONFIG } from '../../config/site.config';
+
+const portalB2B = AGENCY_CONFIG.features.portalB2B;
 ---
 
 <Layout
-  title={`Portal do Cliente B2B | ${LABORE_COMPANY.name}`}
-  description="Área exclusiva para empresas parceiras acompanharem requisições de vagas, aprovação de shortlists e status de ASO admissional em tempo real."
+  title={portalB2B ? `Portal do Cliente B2B | ${LABORE_COMPANY.name}` : `Atendimento a Empresas | ${LABORE_COMPANY.name}`}
+  description={portalB2B
+    ? 'Área exclusiva para empresas parceiras acompanharem requisições de vagas, aprovação de shortlists e status de ASO admissional em tempo real.'
+    : 'Nesta primeira fase, empresas falam direto com a Labore. O portal do contratante entra na fase seguinte.'}
+  noindex
 >
-  <main class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
+  {!portalB2B && (
+    <section class="lab-gutter lab-section-y min-h-[70vh] bg-slate-50 font-sans text-slate-800">
+      <div class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#c25704]">Fase 1</p>
+        <h1 class="mt-2 text-2xl font-black text-[#091e3a]">Portal da empresa entra na fase seguinte</h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          O acompanhamento de vagas, shortlist e exames pelo contratante fica para depois.
+          Nesta fase, o contato com a Labore segue pelo telefone, WhatsApp e formulário do site.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/contato" class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0284c7] px-5 text-sm font-bold text-white">
+            Falar com a Labore
+          </a>
+          <a href="/" class="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-bold text-slate-700">
+            Voltar ao início
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+  {portalB2B && (
+  <div class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
 
       <!-- TELA 1: LOGIN CORPORATIVO B2B -->
@@ -59,7 +86,7 @@ import { LABORE_COMPANY } from '../../lib/types';
 
           <button
             type="submit"
-            class="w-full py-3 bg-corporate-900 hover:bg-corporate-800 text-white font-bold rounded-xl shadow-lg shadow-corporate-900/20 hover:shadow-xl transition-all flex items-center justify-center gap-2"
+            class="w-full py-3 bg-corporate-900 hover:bg-corporate-800 text-white font-bold rounded-full shadow-lg shadow-corporate-900/20 hover:shadow-xl transition-all flex items-center justify-center gap-2"
           >
             <span>Acessar Portal Corporativo</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,7 +123,7 @@ import { LABORE_COMPANY } from '../../lib/types';
           <div class="flex items-center gap-3 self-end md:self-auto">
             <button
               id="btn-nova-rp"
-              class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+              class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-full text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -105,7 +132,7 @@ import { LABORE_COMPANY } from '../../lib/types';
             </button>
             <button
               id="btn-b2b-logout"
-              class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+              class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full text-xs font-bold transition-all flex items-center gap-1.5"
               title="Encerrar Sessão B2B"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -230,7 +257,7 @@ import { LABORE_COMPANY } from '../../lib/types';
               </div>
               <button
                 id="btn-abrir-rp-tab"
-                class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+                class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-full text-xs font-bold transition-all flex items-center gap-1.5"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -299,7 +326,7 @@ import { LABORE_COMPANY } from '../../lib/types';
       </div>
 
     </div>
-  </main>
+  </div>
 
   <!-- MODAL: NOVA REQUISIÇÃO DE PESSOAL (RP) -->
   <div id="modal-b2b-nova-rp" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
@@ -372,8 +399,8 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
 
         <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-          <button type="button" id="btn-cancelar-modal-rp" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
-          <button type="submit" class="px-5 py-2 text-xs font-bold bg-corporate-900 hover:bg-corporate-800 text-white rounded-lg shadow-md">
+          <button type="button" id="btn-cancelar-modal-rp" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-full">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-corporate-900 hover:bg-corporate-800 text-white rounded-full shadow-md">
             Enviar Requisição para a Labore
           </button>
         </div>
@@ -408,8 +435,8 @@ import { LABORE_COMPANY } from '../../lib/types';
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="button" id="btn-cancelar-reprovar" class="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">Voltar</button>
-          <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg">Confirmar Descarte</button>
+          <button type="button" id="btn-cancelar-reprovar" class="px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-full">Voltar</button>
+          <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-full">Confirmar Descarte</button>
         </div>
       </form>
     </div>
@@ -422,6 +449,7 @@ import { LABORE_COMPANY } from '../../lib/types';
     </svg>
     <span id="b2b-toast-text">Operação realizada com sucesso!</span>
   </div>
+  )}
 
 </Layout>
 
@@ -648,19 +676,19 @@ import { LABORE_COMPANY } from '../../lib/types';
             ${c.statusB2B === 'pendente' ? `
               <button
                 onclick="window.aprovarEntrevista('${c.id}')"
-                class="flex-1 py-2 bg-corporate-900 hover:bg-corporate-800 text-white text-xs font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1 shadow-sm"
+                class="flex-1 py-2 bg-corporate-900 hover:bg-corporate-800 text-white text-xs font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 shadow-sm"
               >
                 <span>👍 Aprovar Entrevista</span>
               </button>
               <button
                 onclick="window.solicitarContratacao('${c.id}')"
-                class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-all text-center flex items-center justify-center gap-1 shadow-sm"
+                class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 shadow-sm"
               >
                 <span>🤝 Contratar</span>
               </button>
               <button
                 onclick="window.abrirModalReprovar('${c.id}')"
-                class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-lg transition-all text-center"
+                class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-full transition-all text-center"
                 title="Descartar Candidato"
               >
                 ✕
@@ -734,6 +762,8 @@ import { LABORE_COMPANY } from '../../lib/types';
 
   // INICIALIZAÇÃO
   document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('b2b-login-screen')) return;
+
     const loginScreen = document.getElementById('b2b-login-screen');
     const cockpit = document.getElementById('b2b-cockpit');
     const formLogin = document.getElementById('form-b2b-login');

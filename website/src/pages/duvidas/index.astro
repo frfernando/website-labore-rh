@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeFaqSection from '../../components/home/HomeFaqSection.astro';
+import { SITE_ORIGIN } from '../../config/site.config';
+import { faqPageNode } from '../../lib/schema';
+---
+
+<Layout
+  title="Perguntas frequentes | Labore · Presidente Prudente"
+  description="Central permanente de dúvidas da Labore: cadastro gratuito, processos seletivos, laudos de SST, treinamentos de NRs e como solicitar proposta em Presidente Prudente."
+  jsonLd={[faqPageNode(`${SITE_ORIGIN}/duvidas`)]}
+>
+  <HomeFaqSection
+    heading="h1"
+    intro="Página permanente para consulta e compartilhamento. As respostas cobrem cadastro gratuito, processos seletivos, laudos de SST e atendimento da Labore em Presidente Prudente."
+  />
+</Layout>

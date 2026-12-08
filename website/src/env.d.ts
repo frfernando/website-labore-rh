@@ -13,6 +13,7 @@ type ENV = {
   // Environment variables
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
   CONTACT_RECIPIENT_EMAIL?: string;
 };
 

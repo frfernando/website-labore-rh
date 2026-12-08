@@ -1,0 +1,10 @@
+---
+import { HOME_STORY_BLOCKS } from '../data/home-story-blocks';
+import StorySpread from './home/StorySpread.astro';
+---
+
+<section class="relative bg-white" aria-label="Soluções Labore em destaque">
+  {HOME_STORY_BLOCKS.map((block, index) => (
+    <StorySpread block={block} loading={index === 0 ? 'eager' : 'lazy'} />
+  ))}
+</section>

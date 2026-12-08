@@ -5,23 +5,64 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyMobileCTA from '../components/StickyMobileCTA.astro';
 import CookieConsent from '../components/compliance/CookieConsent.astro';
-import { LABORE_COMPANY } from '../config/site.config';
+import {
+  AGENCY_CONFIG,
+  DEFAULT_OG_HEIGHT,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_WIDTH,
+  LABORE_COMPANY,
+  SITE_ORIGIN,
+} from '../config/site.config';
+import { absUrl, jsonLdGraph, webPageNode, type JsonLd } from '../lib/schema';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
   lang?: string;
+  headerOverlay?: boolean;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  pageType?: string;
+  jsonLd?: JsonLd[];
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
   title,
-  description = 'Labore Recursos Humanos e Engenharia - Recrutamento, Seleção, Gestão de Pessoas e Segurança do Trabalho em Presidente Prudente - SP.',
-  image = '/og-image.jpg',
+  description = 'Labore Recursos Humanos e Engenharia — recrutamento, seleção, gestão de pessoas e segurança do trabalho em Presidente Prudente - SP.',
+  image = DEFAULT_OG_IMAGE,
+  imageWidth = DEFAULT_OG_WIDTH,
+  imageHeight = DEFAULT_OG_HEIGHT,
+  imageAlt = LABORE_COMPANY.name,
   lang = 'pt-BR',
+  headerOverlay = false,
+  noindex = false,
+  ogType = 'website',
+  pageType = 'WebPage',
+  jsonLd = [],
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh.com.br');
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImage = absUrl(image);
+const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+const structuredData = jsonLdGraph(
+  webPageNode({
+    url: canonical,
+    name: title,
+    description,
+    type: pageType,
+    image,
+  }),
+  jsonLd,
+);
 ---
 
 <!doctype html>
@@ -30,59 +71,73 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://laborerh
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" type="image/png" href="/logo-labore-transparent.png" />
+    <meta name="theme-color" content="#091e3a" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={AGENCY_CONFIG.theme.logoUrl} />
+    <link rel="apple-touch-icon" href={AGENCY_CONFIG.theme.logoUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${LABORE_COMPANY.name} — novidades`} href="/rss.xml" />
+    <link rel="alternate" hreflang="pt-BR" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- 🎬 ClientRouter (Astro 7+): View Transitions fluidas a 120fps sem piscar a tela -->
     <ClientRouter fallback="swap" />
 
-    <!-- SEO Primário -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={robots} />
+    <meta name="author" content={LABORE_COMPANY.name} />
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content={`${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}`} />
+    <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={LABORE_COMPANY.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-    <!-- Performance: Preconnect & Prefetch -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="min-h-screen bg-[#f8fafc] text-slate-800 antialiased flex flex-col selection:bg-[#0090d0] selection:text-white">
-    <!-- Acessibilidade Universal: Skip Link (WCAG 2.2 AA) -->
+  <body
+    class="layer-page-bg font-sans min-h-screen antialiased flex flex-col selection:bg-[#0090d0] selection:text-white text-[length:var(--type-body)] text-[color:var(--color-type-body)]"
+  >
     <a
       href="#conteudo-principal"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0090d0] focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#0090d0] focus:px-4 focus:py-2 focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-400"
     >
       Pular para o conteúdo principal
     </a>
 
-    <Header transition:persist />
-    <main id="conteudo-principal" class="flex-grow focus:outline-none" tabindex="-1">
+    <Header overlay={headerOverlay} />
+    <main id="conteudo-principal" class="relative z-[1] w-full flex-grow focus:outline-none" tabindex="-1">
       <slot />
     </main>
     <Footer transition:persist />
 
-    <!-- CRO & Conversão Mobile (Fixa no rodapé para smartphones) -->
     <StickyMobileCTA
       phoneNumber={LABORE_COMPANY.whatsappClean}
       message="Olá! Vim pelo site da Labore e gostaria de obter informações."
       telephoneNumber={`+${LABORE_COMPANY.whatsappClean}`}
     />
 
-    <!-- 🍪 CMP Internacional: Banner de Cookies & Privacidade (LGPD) -->
     <CookieConsent companyName={LABORE_COMPANY.name} privacyPolicyUrl="/privacy" />
+
+    <script>
+      import '../scripts/sticker-menu.ts';
+    </script>
   </body>
 </html>

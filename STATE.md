@@ -1,6 +1,6 @@
 # 📍 STATE.md — Estado Atual do Projeto & Memória Viva
 ## Cliente: Labore Recursos Humanos e Engenharia (labore-rh)
-## Atualizado em: 2026-10-26
+## Atualizado em: 2026-12-08
 
 > **MEMÓRIA DO PROJETO:**
 > Este arquivo é a Single Source of Truth do estado do projeto. Toda IA deve ler este arquivo primeiro para economizar tokens e saber o próximo passo sem precisar reler o histórico da conversa.
@@ -20,17 +20,18 @@
 - [x] Fase 6: Integrações de Borda (Rate Limiting, Turnstile, Repositório de Candidatos e APIs SSR)
 - [x] Fase 7: Deploy Cloudflare Pages Homologação
   - URL Principal: `https://labore-rh.pages.dev`
-  - URL Preview: `https://a255b612.labore-rh.pages.dev`
+  - URL Preview: `https://1cb470a8.labore-rh.pages.dev`
 - [ ] Fase 8: Handoff & Sustentação (DNS próprio final quando validado)
 
 ---
 
 ## 🎯 Tarefa Ativa Agora
-- **Tarefa:** Validação do preview publicado com o cliente.
+- **Tarefa:** Publicação no Cloudflare Pages e GitHub concluída (SEO técnico ADR 006, escala 8px ADR 005, Fase 1 ADR 004, blog, FAQ, serviços e ativos locais). Pendente DNS de `laborerh.com.br`, Search Console, CNPJ, Google Business e chave real do Resend.
 - **Responsável:** Arquiteto Web Elite V5.0
-- **URLs no Ar:**
+- **Prévia local:** `http://localhost:4324/` (dev Astro; a porta 4322 está ocupada pelo cliente `no-fato`)
+- **URLs publicadas:**
   - `https://labore-rh.pages.dev`
-  - `https://a255b612.labore-rh.pages.dev`
+  - `https://1cb470a8.labore-rh.pages.dev`
 
 ---
 
@@ -45,19 +46,18 @@
 - [x] Serviços MD: treinamento gerencial e profissional adicionados (itens 4–5 do PDF).
 - [x] Compilação estrita com Astro Check (`astro check`): 0 erros.
 - [x] Deploy no Cloudflare Pages realizado com sucesso (`labore-rh.pages.dev`).
+- [x] Fase 1: `portalB2B`, `kanbanATS` e `financeiroGarantias` desligados (ADR 004).
 
 ---
 
 ## 🧪 Última Evidência Técnica
-- **Comando:** `wrangler pages deploy dist/client --project-name labore-rh --branch main` (2026-10-26)
-- **Resultado:** HTTP 200 OK em `https://labore-rh.pages.dev`.
-- **Rotas Publicadas:**
-  - `/` (Home institucional)
-  - `/cadastrar-curriculo`
-  - `/vagas`
-  - `/admin`
-  - `/cliente`
-  - `/privacy`
-  - `/terms`
-  - `/accessibility`
-  - `/llms.txt`
+- **SEO código (2026-12-03):** `astro check` 0 erros. Home com JSON-LD EmploymentAgency + WebSite + WebPage + FAQPage. OG `pt_BR` + `site_name`. Fontes locais (sem Google Fonts). `/rss.xml` 7 itens. Sitemap 29 URLs com `lastmod`, sem `/llms.txt`. 404 custom com `noindex`. Blog com fotos locais. Canônico ainda `https://laborerh.com.br/` (domínio não resolve).
+- **Espaçamento (2026-12-03):** escala 8px em `global.css`. Desktop 1440: calha 32px, seção 80px, herói interno 96px, notícias 40px. Mobile ~422: calha 16px, seção 48px, notícias 32px, rodapé `pb-24` (96px) para a barra WhatsApp. Sem overflow horizontal. `/vagas` sobrepõe o herói em 32px (`-mt-8`).
+- **Revisão local (2026-12-03):** varredura do site. `astro check` 0 erros. Header deixa de persistir o overlay da home nas outras páginas. IDs da home: `#gestao-pessoas`, `#engenharia-sst`, `#para-candidatos`. Banco de candidatos inicial vazio (sem nomes inventados). Coleções vazias de FAQ e depoimentos saíram do `content.config`. FAQ na home e em `/duvidas`.
+- **Revisão anterior:** `http://localhost:4324/vagas` sem anúncio fictício. `POST /api/contact` e `POST /api/candidates` respondem `delivered: false` porque `RESEND_API_KEY` do `.env` ainda é a chave de exemplo.
+- **CNPJ:** o placeholder `00.000.000/0001-00` saiu de `site.config.ts`. O número oficial não está no PDF 06-2025.
+- **Comando:** `npm run build` + `wrangler pages deploy website/dist/client --project-name labore-rh --branch main` (2026-12-08)
+- **Deploy ativo (produção):** `https://1cb470a8.labore-rh.pages.dev` → alias `https://labore-rh.pages.dev` (42 arquivos novos/atualizados enviados + `_headers`)
+- **Nota:** deploy de `./dist` completo (worker Astro 7 + binding `SESSION`) retornou 404 sem Function; produção válida via `dist/client` (SSG). Revisar KV `SESSION` + `wrangler.jsonc` antes de SSR/API na borda.
+- **Build:** `astro check` (63 arquivos: 0 erros, 0 warnings, 0 hints); 36 rotas estáticas pré-renderizadas.
+- **Rotas publicadas (amostra):** `/`, `/a-empresa`, `/servicos`, `/servicos/[slug]`, `/contato`, `/duvidas`, `/vagas`, `/cadastrar-curriculo`, `/blog`, `/blog/[slug]`, `/admin`, `/privacy`, `/terms`, `/accessibility`, `/llms.txt`, `/robots.txt`, `/rss.xml`, `/sitemap.xml`, `/404.html`

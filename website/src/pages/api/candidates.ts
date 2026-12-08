@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { checkRateLimit } from '../../lib/rate-limiter';
+import { deliverLead, inbox } from '../../lib/deliver-lead';
 import { INITIAL_CANDIDATES } from '../../lib/seed-data';
 import type { Candidate } from '../../lib/types';
 
@@ -64,10 +65,11 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    const skills = Array.isArray(body.skills) ? body.skills.filter(Boolean).join(', ') : '';
     const newCandidate: Candidate = {
       id: 'cand-' + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
       name: body.name.trim(),
-      cpf: body.cpf ? body.cpf.trim() : 'Não informado',
+      cpf: body.cpf ? String(body.cpf).trim() : 'Não informado',
       email: body.email.trim(),
       phone: body.phone.trim(),
       birthDate: body.birthDate || '',
@@ -76,31 +78,56 @@ export const POST: APIRoute = async ({ request }) => {
       address: body.address || '',
       area: body.area || 'Outros',
       targetRole: body.targetRole.trim(),
-      educationLevel: body.educationLevel || 'Ensino Médio Completo',
+      educationLevel: body.educationLevel || body.education || 'Não informada',
       salaryExpectation: body.salaryExpectation || 'A combinar',
       availability: body.availability || 'Imediata',
       summary: body.summary || 'Cadastro realizado via portal.',
-      experience: body.experience || '',
-      coursesAndCerts: body.coursesAndCerts || '',
-      hasResumeFile: Boolean(body.hasResumeFile),
-      resumeFileName: body.resumeFileName || '',
-      resumeRawText: body.resumeRawText || '',
+      experience: body.experience || body.experienceText || '',
+      coursesAndCerts: body.coursesAndCerts || skills,
+      hasResumeFile: Boolean(body.resumeFileName || body.fileName),
+      resumeFileName: body.resumeFileName || body.fileName || '',
+      resumeRawText: body.resumeRawText || body.rawText || '',
       status: 'novo',
-      notes: body.notes || 'Candidatura espontânea recebida via portal.',
+      notes: body.notes || 'Candidatura recebida pelo portal.',
       createdAt: new Date().toISOString(),
       source: body.source || 'portal_web',
     };
 
     serverCandidates.unshift(newCandidate);
 
+    const delivery = await deliverLead({
+      to: inbox('selecao'),
+      replyTo: newCandidate.email,
+      subject: `Currículo Labore — ${newCandidate.targetRole} — ${newCandidate.name}`,
+      text: [
+        'Novo currículo pelo site da Labore.',
+        '',
+        `Protocolo: ${newCandidate.id.toUpperCase()}`,
+        `Nome: ${newCandidate.name}`,
+        `E-mail: ${newCandidate.email}`,
+        `Telefone: ${newCandidate.phone}`,
+        `Cidade: ${newCandidate.city}`,
+        `Área: ${newCandidate.area}`,
+        `Cargo: ${newCandidate.targetRole}`,
+        `Escolaridade: ${newCandidate.educationLevel}`,
+        `Pretensão: ${newCandidate.salaryExpectation}`,
+        `Arquivo informado: ${newCandidate.resumeFileName || 'nenhum'}`,
+        '',
+        `Resumo: ${newCandidate.summary}`,
+        '',
+        `Experiência: ${newCandidate.experience || 'não informada'}`,
+        `Cursos: ${newCandidate.coursesAndCerts || 'não informados'}`,
+        newCandidate.notes ? `\nNota: ${newCandidate.notes}` : '',
+      ].join('\n'),
+    });
+
     return new Response(
       JSON.stringify({
         success: true,
-        message: 'Currículo cadastrado com sucesso no banco de talentos da Labore!',
+        delivered: delivery.delivered,
         protocol: newCandidate.id.toUpperCase(),
-        data: newCandidate,
       }),
-      { status: 201, headers: { 'Content-Type': 'application/json' } }
+      { status: 201, headers: { 'Content-Type': 'application/json' } },
     );
   } catch (error: any) {
     return new Response(

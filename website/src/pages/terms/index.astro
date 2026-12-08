@@ -1,44 +1,47 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
 import { LABORE_COMPANY } from '../../config/site.config';
 ---
 
-<Layout title="Termos de Serviço & Condições Gerais de Uso">
-  <section class="py-16 sm:py-24 bg-white dark:bg-slate-950">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-8 mb-10">
-        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-5xl tracking-tight">
-          Termos de Serviço & Condições de Uso
-        </h1>
-        <p class="mt-4 text-base text-slate-600 dark:text-slate-400">
-          Última atualização: <strong>Setembro de 2026</strong>
-        </p>
-      </div>
+<Layout
+  title={`Termos de uso | ${LABORE_COMPANY.name}`}
+  description={`Condições de uso do site e dos canais digitais da ${LABORE_COMPANY.name} em ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}.`}
+>
+  <PageEditorialHero
+    eyebrow="Uso do portal"
+    title="Termos de Serviço e Condições de Uso"
+    description="Última atualização: setembro de 2026."
+    variant="cream"
+    align="start"
+  />
 
-      <div class="prose prose-slate dark:prose-invert max-w-none space-y-6 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+  <section class="lab-surface-white lab-section-y">
+    <div class="lab-page mx-auto max-w-4xl">
+      <div class="lab-prose max-w-none space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Partes e Aceitação</h2>
+          <h2 class="text-xl font-bold text-slate-900">1. Partes e Aceitação</h2>
           <p class="mt-2">
             Este site é operado por <strong>{LABORE_COMPANY.name}</strong>, com sede em {LABORE_COMPANY.address}, {LABORE_COMPANY.city} - {LABORE_COMPANY.state}. Ao acessar o portal ou utilizar nossos serviços de recrutamento, consultoria em RH e engenharia de segurança do trabalho, você concorda com estes Termos e com a legislação aplicável.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">2. Propriedade Intelectual & Licença</h2>
+          <h2 class="text-xl font-bold text-slate-900">2. Propriedade Intelectual & Licença</h2>
           <p class="mt-2">
             Todo o código-fonte, designs visuais, marcas registradas, logotipos e conteúdos apresentados neste portal são de propriedade exclusiva ou devidamente licenciados, protegidos pelas leis internacionais de direitos autorais e tratados de propriedade intelectual.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">3. Limitação de Responsabilidade & Disponibilidade</h2>
+          <h2 class="text-xl font-bold text-slate-900">3. Limitação de Responsabilidade & Disponibilidade</h2>
           <p class="mt-2">
             Nossos sistemas operam sobre a infraestrutura global da Cloudflare com alta redundância. No entanto, não nos responsabilizamos por indisponibilidades decorrentes de falhas estruturais de telecomunicações globais, ataques DDoS em massa ou eventos de força maior.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">4. Legislação Aplicável & Foro</h2>
+          <h2 class="text-xl font-bold text-slate-900">4. Legislação Aplicável & Foro</h2>
           <p class="mt-2">
             Para clientes no Brasil, estes termos são regidos pelas leis da República Federativa do Brasil. Para clientes internacionais da UE ou América do Norte, aplicam-se os regulamentos comerciais e de proteção ao consumidor da jurisdição de contratação.
           </p>

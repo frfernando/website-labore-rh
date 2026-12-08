@@ -1,0 +1,49 @@
+---
+const processSteps = [
+  {
+    n: '01',
+    title: 'Inscrição simples',
+    text: 'Formulário online ou currículo na sede. Sem taxas e com proteção LGPD.',
+  },
+  {
+    n: '02',
+    title: 'Triagem por perfil',
+    text: 'Análise de competências e alinhamento às vagas abertas na região.',
+  },
+  {
+    n: '03',
+    title: 'Entrevista humanizada',
+    text: 'Conversa acolhedora e preparação para o contato com a empresa contratante.',
+  },
+  {
+    n: '04',
+    title: 'Contratação segura',
+    text: 'ASO admissional e integração com foco em saúde e segurança no trabalho.',
+  },
+] as const;
+---
+
+<section id="como-funciona" class="scroll-mt-[5.5rem] bg-[#f7faf6] text-[#091e3a]" aria-labelledby="processo-title">
+  <div class="lab-page lab-section-y mx-auto max-w-7xl">
+    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3f6212]">Para candidatos</p>
+    <h2
+      id="processo-title"
+      class="mt-3 max-w-[16ch] text-[clamp(1.75rem,1.6vw+0.8rem,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em]"
+    >
+      Como funciona na Labore
+    </h2>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#334155]">Etapas claras, sem taxas para candidatos.</p>
+    <ol
+      class="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+      aria-label="Como funciona na Labore. No celular, deslize para o lado."
+    >
+      {processSteps.map((step) => (
+        <li class="w-[min(82vw,18rem)] shrink-0 snap-start rounded-[1.15rem] bg-white p-5 ring-1 ring-[#091e3a]/8 sm:w-auto">
+          <span class="text-sm font-semibold tabular-nums text-[#3f6212]">{step.n}</span>
+          <h3 class="mt-3 text-base font-semibold leading-snug text-[#091e3a]">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#334155]">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

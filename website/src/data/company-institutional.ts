@@ -161,8 +161,8 @@ export const RH_SERVICE_OFFERINGS: RhServiceOffering[] = [
 
 /** Pilares de confiança (sem métricas inventadas). */
 export const TRUST_PILLARS = [
-  { label: 'Sede própria', detail: 'Presidente Prudente — SP' },
-  { label: 'Banco de talentos', detail: 'Cadastro triado e atualizado' },
-  { label: 'Parceria', detail: 'Respeito à cultura de cada cliente' },
-  { label: 'RH + Engenharia', detail: 'Recursos Humanos e SST integrados' },
+  { label: 'Sede própria', detail: 'Presidente Prudente — SP', tone: 'sky' },
+  { label: 'Banco de talentos', detail: 'Cadastro triado e atualizado', tone: 'green' },
+  { label: 'Parceria', detail: 'Respeito à cultura de cada cliente', tone: 'orange' },
+  { label: 'RH + Engenharia', detail: 'Recursos Humanos e SST integrados', tone: 'navy' },
 ] as const;

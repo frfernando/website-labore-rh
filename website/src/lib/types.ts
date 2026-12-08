@@ -71,6 +71,8 @@ export interface CompanyInfo {
   state: string;
   cep: string;
   phone: string;
+  phoneRecruitment?: string;
+  phoneRecruitmentClean?: string;
   whatsapp: string;
   whatsappClean: string;
   email: string;

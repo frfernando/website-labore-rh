@@ -3,6 +3,7 @@ website/node_modules/
 website/.astro/
 website/dist/
 website/.wrangler/
+.wrangler/
 
 # Arquivos de Ambiente & Segredos
 website/.env
@@ -14,3 +15,4 @@ website/.dev.vars
 *.log
 .DS_Store
 Thumbs.db
+.gemini/

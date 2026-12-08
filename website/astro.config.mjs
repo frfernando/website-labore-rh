@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://laborerh.com.br',
   // 🚀 Astro 7.x + Cloudflare Pages/Workers
   adapter: cloudflare({
     platformProxy: {
@@ -14,12 +15,19 @@ export default defineConfig({
   // 🎨 Tailwind CSS v4 via Vite Plugin de alta velocidade (Oxide Engine)
   vite: {
     plugins: [tailwindcss()],
+    // Evita cache quebrado do astro:content no dev (Cloudflare adapter)
+    optimizeDeps: {
+      exclude: ['astro:content'],
+    },
+    ssr: {
+      noExternal: ['astro:content'],
+    },
   },
 
   // 🌐 i18n Nativo: Estratégia de prefixo para outros idiomas (pt-BR na raiz, /en para inglês)
   i18n: {
     defaultLocale: 'pt-BR',
-    locales: ['pt-BR', 'en'],
+    locales: ['pt-BR'],
     routing: {
       strategy: 'prefix-other-locales',
     },
@@ -35,10 +43,6 @@ export default defineConfig({
       {
         protocol: 'https',
         hostname: 'assets.sanbernarda.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
       },
     ],
   },

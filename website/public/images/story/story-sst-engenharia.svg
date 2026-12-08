@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Engenharia e segurança do trabalho">
+  <defs>
+    <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde9d7"/>
+      <stop offset="100%" stop-color="#fef6ee"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#E16302"/>
+      <stop offset="100%" stop-color="#c25704"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="48" fill="url(#s1)"/>
+  <path d="M0 360 Q200 280 320 340 T640 300 L640 480 L0 480 Z" fill="#0284c7" opacity=".06"/>
+  <rect x="100" y="96" width="440" height="288" rx="32" fill="#fff" opacity=".9"/>
+  <rect x="140" y="136" width="120" height="160" rx="12" fill="#e2e8f0"/>
+  <rect x="280" y="160" width="200" height="16" rx="8" fill="#0369a1" opacity=".25"/>
+  <rect x="280" y="188" width="160" height="10" rx="5" fill="#cbd5e1"/>
+  <rect x="280" y="206" width="180" height="10" rx="5" fill="#cbd5e1"/>
+  <path d="M400 280 L480 200 L560 280 Z" fill="url(#s2)"/>
+  <rect x="448" y="248" width="64" height="48" rx="8" fill="#FDE407"/>
+  <circle cx="200" cy="320" r="48" fill="url(#s2)" opacity=".9"/>
+  <path d="M176 308 L224 308 L200 268 Z" fill="#fff" opacity=".9"/>
+  <rect x="132" y="340" width="136" height="24" rx="12" fill="#559e0d" opacity=".85"/>
+</svg>

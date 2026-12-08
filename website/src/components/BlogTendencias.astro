@@ -1,0 +1,42 @@
+---
+import { getPublishedBlogPosts, blogSlug } from '../lib/blog';
+
+const posts = (await getPublishedBlogPosts()).filter((post) => post.data.featured).slice(0, 3);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<section class="lab-section-y-compact border-y border-[#091e3a]/8 bg-white" aria-labelledby="tendencias-titulo">
+  <div class="lab-page mx-auto max-w-7xl">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="tendencias-titulo" class="text-sm font-bold uppercase tracking-[0.18em] text-[#0369a1]">
+        Tendências e novidades
+      </h2>
+      <a href="/blog" class="text-sm font-semibold text-[#091e3a] underline-offset-4 hover:underline">
+        Ver blog
+      </a>
+    </div>
+
+    <ul class="mt-4 divide-y divide-[#091e3a]/8">
+      {posts.map((post) => (
+        <li>
+          <a
+            href={`/blog/${blogSlug(post)}`}
+            class="group flex flex-col gap-1 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] sm:flex-row sm:items-baseline sm:gap-6"
+          >
+            <time
+              datetime={post.data.pubDate.toISOString()}
+              class="shrink-0 text-xs font-semibold uppercase tracking-wider text-[#475569] sm:w-28"
+            >
+              {formatDate(post.data.pubDate)}
+            </time>
+            <span class="text-base font-semibold leading-snug text-[#091e3a] transition group-hover:text-[#0369a1]">
+              {post.data.title}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 import { INITIAL_CANDIDATES } from './seed-data';
 import type { Candidate, CandidateStatus } from './types';
 
-const STORAGE_KEY = 'labore_candidates_v1';
+const STORAGE_KEY = 'labore_candidates_v2';
 
 export function getCandidates(): Candidate[] {
   if (typeof window === 'undefined') {
@@ -15,7 +15,7 @@ export function getCandidates(): Candidate[] {
       return INITIAL_CANDIDATES;
     }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) {
+    if (!Array.isArray(parsed)) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_CANDIDATES));
       return INITIAL_CANDIDATES;
     }

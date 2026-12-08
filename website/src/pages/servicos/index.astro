@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageEditorialHero from '../../components/editorial/PageEditorialHero.astro';
+import { getCollection } from 'astro:content';
+import { LABORE_COMPANY } from '../../config/site.config';
+
+const services = await getCollection('services');
+const sstIds = [
+  'engenharia-seguranca-trabalho',
+  'laudos-ocupacionais-pgr-pcmso',
+  'treinamentos-normas-regulamentadoras',
+];
+
+const byOrder = (a: (typeof services)[number], b: (typeof services)[number]) => a.data.order - b.data.order;
+const rh = services.filter((service) => !sstIds.includes(service.id)).sort(byOrder);
+const sst = sstIds
+  .map((id) => services.find((service) => service.id === id))
+  .filter((service): service is (typeof services)[number] => Boolean(service));
+---
+
+<Layout
+  title={`Serviços de RH e Segurança do Trabalho | ${LABORE_COMPANY.name}`}
+  description="Recrutamento, consultoria em gestão de pessoas, laudos PGR e PCMSO e treinamentos de NRs da Labore em Presidente Prudente."
+  pageType="CollectionPage"
+>
+  <PageEditorialHero
+    eyebrow="Portfólio"
+    title="Serviços da Labore"
+    description="Consultoria em gestão de pessoas e engenharia de segurança do trabalho, com sede em Presidente Prudente."
+    variant="cream"
+  />
+
+  <div class="lab-surface-white lab-section-y">
+    <div class="lab-page mx-auto max-w-6xl space-y-12">
+      <section aria-labelledby="servicos-rh-lista">
+        <h2 id="servicos-rh-lista" class="text-xs font-bold uppercase tracking-[0.18em] text-[#0369a1]">Gestão de pessoas</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+          {rh.map((service) => (
+            <li>
+              <a href={`/servicos/${service.id}`} class="lab-panel block h-full p-5 transition hover:border-[#0284c7]/40">
+                <h3 class="text-lg font-bold text-[#091e3a]">{service.data.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{service.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="servicos-sst-lista">
+        <h2 id="servicos-sst-lista" class="text-xs font-bold uppercase tracking-[0.18em] text-[#c25704]">Engenharia e SST</h2>
+        <ul class="mt-5 grid gap-4 lg:grid-cols-3">
+          {sst.map((service) => (
+            <li>
+              <a href={`/servicos/${service.id}`} class="lab-panel block h-full border-l-4 border-l-[#E16302] p-5 transition hover:border-[#E16302]">
+                <h3 class="text-lg font-bold text-[#091e3a]">{service.data.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{service.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Layout>

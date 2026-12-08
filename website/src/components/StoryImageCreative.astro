@@ -1,0 +1,21 @@
+---
+import type { HomeStoryBlock } from '../data/home-story-blocks';
+import StoryVisual from './editorial/StoryVisual.astro';
+
+interface Props {
+  block: HomeStoryBlock;
+  loading: 'eager' | 'lazy';
+}
+
+const { block, loading } = Astro.props;
+---
+
+<StoryVisual
+  image={block.image}
+  imageAlt={block.imageAlt}
+  imageFocus={block.imageFocus}
+  reverse={block.reverse}
+  accent={block.creative.accent}
+  accentSoft={block.creative.accentSoft}
+  loading={loading}
+/>

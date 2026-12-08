@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeInstitutionalSection from '../../components/home/HomeInstitutionalSection.astro';
+import { LABORE_COMPANY } from '../../config/site.config';
+---
+
+<Layout
+  title={`A empresa | ${LABORE_COMPANY.name}`}
+  description={`${LABORE_COMPANY.name} em ${LABORE_COMPANY.city} - ${LABORE_COMPANY.state}. Missão, visão, valores e atendimento em ${LABORE_COMPANY.address}, ${LABORE_COMPANY.neighborhood}.`}
+  pageType="AboutPage"
+>
+  <HomeInstitutionalSection />
+</Layout>

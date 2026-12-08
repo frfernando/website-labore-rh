@@ -34,10 +34,16 @@ ${servicesList}
 - Apoio a eventos de SST no eSocial
 
 ## Páginas principais
-- ${siteUrl}/ — Institucional, vagas e contato
+- ${siteUrl}/ — Início, soluções e perguntas frequentes
+- ${siteUrl}/contato — Fale conosco (formulário, telefone e WhatsApp)
 - ${siteUrl}/cadastrar-curriculo — Portal do candidato (LGPD)
 - ${siteUrl}/vagas — Oportunidades em aberto
+- ${siteUrl}/servicos — Serviços de RH e engenharia
+- ${siteUrl}/a-empresa — Quem somos, missão, visão e valores
+- ${siteUrl}/duvidas — Perguntas frequentes de candidatos e empresas
 - ${siteUrl}/privacy — Política de privacidade
+- ${siteUrl}/rss.xml — Feed RSS das publicações
+- ${siteUrl}/sitemap.xml — Mapa do site
 `;
 
   return new Response(content, {

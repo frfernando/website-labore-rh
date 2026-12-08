@@ -1,0 +1,325 @@
+---
+import Turnstile from '../Turnstile.astro';
+import { LABORE_COMPANY } from '../../lib/types';
+
+const whatsappHref = `https://wa.me/${LABORE_COMPANY.whatsappClean}?text=${encodeURIComponent(
+  'Olá! Vim pelo site da Labore e gostaria de falar com a equipe.',
+)}`;
+
+const telGeral = `tel:+${LABORE_COMPANY.phoneClean}`;
+
+function phoneToTel(display: string): string {
+  const digits = display.replace(/\D/g, '');
+  const national = digits.startsWith('55') ? digits : `55${digits}`;
+  return `tel:+${national}`;
+}
+
+const telSelecao = phoneToTel(LABORE_COMPANY.phoneRecruitment);
+
+const serviceOptions = [
+  'Recrutamento & Seleção',
+  'Engenharia de Segurança do Trabalho',
+  'Laudos PGR e PCMSO',
+  'Treinamentos de NRs',
+  'Outros Assuntos',
+] as const;
+---
+
+<section
+  class="lab-section-contato--page layer-section-depth lab-scroll-mt lab-surface-white lab-gutter lab-section-y"
+  aria-labelledby="contato-title"
+>
+  <div class="layer-split-panel layer-section-inner mx-auto grid max-w-7xl lg:grid-cols-2">
+    <div class="layer-navy-luxe lab-panel-pad bg-[#044473] text-white">
+      <p class="type-eyebrow-on-dark">Fale conosco</p>
+      <h2 id="contato-title" class="lab-title mt-3 text-white">
+        Fale com a Labore
+      </h2>
+      <p class="type-sm mt-4 text-white/85">
+        Empresas: propostas de R&amp;S, laudos e consultoria em SST. Candidatos: dúvidas sobre vagas e cadastro — sem
+        taxa. Atendimento em Presidente Prudente.
+      </p>
+
+      <dl class="mt-10 space-y-6 border-y border-white/15 py-8">
+        <div>
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-white/55">Sede</dt>
+          <dd class="mt-1.5 text-sm leading-relaxed text-white">
+            {LABORE_COMPANY.address}, {LABORE_COMPANY.neighborhood}
+            <span class="mt-1 block text-white/75">
+              {LABORE_COMPANY.city} - {LABORE_COMPANY.state} • CEP {LABORE_COMPANY.cep}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-white/55">Telefones</dt>
+          <dd class="mt-1.5 space-y-1 text-sm">
+            <a href={telGeral} class="block font-semibold text-white hover:text-[#b9e0f6]">
+              {LABORE_COMPANY.phone}
+            </a>
+            <a href={telSelecao} class="block text-white/80 hover:text-[#b9e0f6]">
+              Seleção: {LABORE_COMPANY.phoneRecruitment}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-white/55">E-mail</dt>
+          <dd class="mt-1.5 space-y-1 text-sm">
+            <a href={`mailto:${LABORE_COMPANY.email}`} class="block font-semibold text-white hover:text-[#b9e0f6]">
+              {LABORE_COMPANY.email}
+            </a>
+            <a href={`mailto:${LABORE_COMPANY.emailSelecao}`} class="block text-white/80 hover:text-[#b9e0f6]">
+              Seleção: {LABORE_COMPANY.emailSelecao}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] font-bold uppercase tracking-wider text-white/55">Horário</dt>
+          <dd class="mt-1.5 text-sm text-white/85">{LABORE_COMPANY.workingHours}</dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="layer-btn-surface">
+          WhatsApp
+        </a>
+        <a
+          href={LABORE_COMPANY.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition hover:bg-white/10"
+        >
+          Como chegar
+        </a>
+      </div>
+
+      <nav class="mt-10 text-sm" aria-label="Atalhos antes de enviar mensagem">
+        <p class="text-[10px] font-bold uppercase tracking-wider text-white/50">Atalhos</p>
+        <ul class="mt-3 flex flex-col gap-2">
+          <li>
+            <a href="/cadastrar-curriculo" class="micro-link-draw font-semibold text-[#b9e0f6] hover:text-white">
+              Cadastrar currículo (gratuito)
+            </a>
+          </li>
+          <li>
+            <a href="/vagas" class="micro-link-draw font-semibold text-[#b9e0f6] hover:text-white">
+              Ver vagas abertas
+            </a>
+          </li>
+          <li>
+            <a href="/#duvidas-frequentes" class="micro-link-draw font-semibold text-[#b9e0f6] hover:text-white">
+              Perguntas frequentes
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="lab-panel-pad bg-white">
+      <p class="type-eyebrow text-slate-500">Mensagem para a equipe</p>
+      <p class="type-sm mt-2">
+        Resposta por e-mail ou telefone. Para candidatura, prefira o{' '}
+        <a href="/cadastrar-curriculo" class="font-semibold text-[#0284c7] hover:underline">cadastro de currículo</a>.
+      </p>
+
+      <fieldset class="mt-6 border-0 p-0">
+        <legend class="sr-only">Perfil de atendimento</legend>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Perfil" id="contato-intent">
+          <button type="button" data-intent="empresa" class="contato-intent lab-chip-idle min-h-10">
+            Sou empresa
+          </button>
+          <button type="button" data-intent="candidato" class="contato-intent lab-chip-idle min-h-10">
+            Sou candidato
+          </button>
+        </div>
+      </fieldset>
+
+      <form id="form-contato" class="mt-6 space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="contato-nome" class="lab-form-label">Nome completo *</label>
+            <input
+              id="contato-nome"
+              type="text"
+              name="name"
+              required
+              autocomplete="name"
+              class="lab-field layer-field-luxe"
+            />
+          </div>
+          <div>
+            <label for="contato-empresa" class="lab-form-label">Empresa</label>
+            <input
+              id="contato-empresa"
+              type="text"
+              name="company"
+              autocomplete="organization"
+              class="lab-field layer-field-luxe"
+            />
+          </div>
+          <div>
+            <label for="contato-email" class="lab-form-label">E-mail *</label>
+            <input
+              id="contato-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="lab-field layer-field-luxe"
+            />
+          </div>
+          <div>
+            <label for="contato-telefone" class="lab-form-label">Telefone *</label>
+            <input
+              id="contato-telefone"
+              type="tel"
+              name="phone"
+              required
+              autocomplete="tel"
+              inputmode="tel"
+              class="lab-field layer-field-luxe"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="contato-servico" class="lab-form-label">Assunto *</label>
+          <select id="contato-servico" name="service" required class="lab-field layer-field-luxe">
+            {serviceOptions.map((opt) => (
+              <option value={opt}>{opt}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="contato-mensagem" class="lab-form-label">Mensagem *</label>
+          <textarea
+            id="contato-mensagem"
+            name="message"
+            rows="4"
+            required
+            class="lab-field layer-field-luxe min-h-[7.5rem] py-2.5"
+          />
+        </div>
+
+        <Turnstile theme="light" />
+
+        <p class="text-xs leading-relaxed text-slate-500">
+          Dados tratados conforme a{' '}
+          <a href="/privacy" class="font-semibold text-[#0284c7] hover:underline">Política de Privacidade</a>.
+        </p>
+
+        <div id="contato-feedback" class="hidden rounded-xl p-3 text-sm font-semibold" role="status"></div>
+        <a
+          id="contato-whatsapp"
+          class="hidden min-h-11 items-center justify-center rounded-full bg-[#468a0a] px-5 text-sm font-bold text-white"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enviar esta mensagem no WhatsApp
+        </a>
+
+        <button type="submit" id="btn-enviar-contato" class="layer-btn-primary w-full sm:w-auto">
+          Enviar mensagem
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+  function initContato() {
+    const intents = document.querySelectorAll('.contato-intent');
+    const select = document.getElementById('contato-servico');
+    if (intents.length && select) {
+      const activeClasses = ['lab-chip-active'];
+      const idleClasses = ['lab-chip-idle'];
+
+      function setIntent(kind, pressedBtn) {
+        intents.forEach((btn) => {
+          const on = btn === pressedBtn;
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.classList.remove(...activeClasses, ...idleClasses);
+          btn.classList.add(on ? 'lab-chip-active' : 'lab-chip-idle');
+        });
+
+        if (kind === 'candidato') {
+          select.value = 'Recrutamento & Seleção';
+        } else if (kind === 'empresa') {
+          select.value = 'Engenharia de Segurança do Trabalho';
+        }
+      }
+
+      intents.forEach((btn) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => setIntent(btn.getAttribute('data-intent') || 'empresa', btn));
+      });
+    }
+
+    const formContato = document.getElementById('form-contato');
+    const feedback = document.getElementById('contato-feedback');
+    const whatsappFallback = document.getElementById('contato-whatsapp');
+    const btnEnviar = document.getElementById('btn-enviar-contato');
+
+    if (!formContato || !btnEnviar || !feedback) return;
+
+    const defaultLabel = btnEnviar.textContent || 'Enviar mensagem';
+
+    formContato.onsubmit = async (e) => {
+      e.preventDefault();
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = 'Enviando...';
+
+      const fd = new FormData(formContato);
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          body: fd,
+        });
+        const data = await res.json();
+        feedback.classList.remove('hidden');
+        if (whatsappFallback) whatsappFallback.classList.add('hidden');
+
+        if (data.success && data.delivered) {
+          feedback.className =
+            'rounded-xl p-3 text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300';
+          feedback.textContent = 'Mensagem enviada. A equipe responde por e-mail ou telefone.';
+          formContato.reset();
+        } else if (data.success && !data.delivered) {
+          const nome = fd.get('name') || '';
+          const telefone = fd.get('phone') || '';
+          const assunto = fd.get('service') || '';
+          const mensagem = fd.get('message') || '';
+          const texto = `Olá! Sou ${nome}. Telefone ${telefone}. Assunto: ${assunto}. ${mensagem}`;
+          feedback.className =
+            'rounded-xl p-3 text-sm font-semibold bg-amber-50 text-[#7d3409] border border-[#fbcfae]';
+          feedback.textContent =
+            'O e-mail do site ainda não está ativo. Envie a mesma mensagem no WhatsApp para a equipe receber agora.';
+          if (whatsappFallback) {
+            whatsappFallback.href = `https://wa.me/551832210105?text=${encodeURIComponent(String(texto))}`;
+            whatsappFallback.classList.remove('hidden');
+            whatsappFallback.classList.add('inline-flex');
+          }
+        } else {
+          feedback.className = 'rounded-xl p-3 text-sm font-semibold bg-rose-100 text-rose-800 border border-rose-300';
+          feedback.textContent = data.message || 'Erro ao enviar. Tente novamente ou use o WhatsApp.';
+        }
+      } catch {
+        feedback.classList.remove('hidden');
+        feedback.className = 'rounded-xl p-3 text-sm font-semibold bg-rose-100 text-rose-800 border border-rose-300';
+        feedback.textContent =
+          'Erro de conexão. Por favor, entre em contato diretamente pelo telefone (18) 3221-0105.';
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = defaultLabel;
+      }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContato);
+  } else {
+    initContato();
+  }
+  })();
+</script>
